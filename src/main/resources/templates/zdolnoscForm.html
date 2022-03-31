@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PPJK Bank</title>
+</head>
+<body>
+
+<h3>Witamy w formularzu służącym do obliczania zdolności kredytyowej. Proszę wypełnić poniższy formularz, aby poznać swoją zdolność kredytową:</h3>
+<form th:action="@{/sendCalculateRequest}" th:object="${person}" method="post">
+    <p>Wiek: <input type="number" th:field="*{wiek}"></p>
+    <p>Dochód: <input type="number" th:field="*{miesiecznyDochod}"></p>
+    <p><input type="submit" value="Oblicz zdolność"></p>
+</form>
+
+</body>
+</html>
