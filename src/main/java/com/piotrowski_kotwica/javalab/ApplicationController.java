@@ -14,20 +14,17 @@ public class ApplicationController {
         return "main";
     }
 
-    Person person = new Person();
+    ZdolnoscCalculator zdolnoscCalculator = new ZdolnoscCalculator();
 
-    @GetMapping("/zdolnoscForm")
-    public String getPerson(Model model) {
-        model.addAttribute("wiek", person.wiek);
-        model.addAttribute("miesiecznyDochod", person.miesiecznyDochod);
-        model.addAttribute("person", person);
-        return "zdolnoscForm";
+    @GetMapping("/calculateZdolnosc")
+    public String calculationZdolnoscForm(Model model) {
+        model.addAttribute("zdolnoscCalculator", zdolnoscCalculator);
+        return "calculateZdolnosc";
     }
 
     @PostMapping("/sendCalculateRequest")
-    public String addPerson(@ModelAttribute Person person) {
-        System.out.println("Podany wiek: " + person.wiek);
-        System.out.println("Podany dochód: " + person.miesiecznyDochod);
-        return "zdolnoscForm";
+    public String calculationZdolnoscResult(@ModelAttribute ZdolnoscCalculator zdolnoscCalculator) {
+        zdolnoscCalculator.calculate();
+        return "calculateZdolnosc";
     }
 }
