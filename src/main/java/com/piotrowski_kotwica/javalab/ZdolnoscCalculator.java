@@ -9,6 +9,11 @@ public class ZdolnoscCalculator {
     private double staleZobowiazania;
     private double miesiecznyDochod;
     private double maksymalnaKwotaKredytu;
+    private int wiekZyranta;
+    private double ratyInneZyranta;
+    private double staleZobowiazaniaZyranta;
+    private double miesiecznyDochodZyranta;
+    private boolean isZyrant = false;
     private boolean isErr = false;
     private String errorText;
 
@@ -70,6 +75,46 @@ public class ZdolnoscCalculator {
 
     public void setMiesiecznyDochod(double miesiecznyDochod) {
         this.miesiecznyDochod = miesiecznyDochod;
+    }
+
+    public int getWiekZyranta() {
+        return wiekZyranta;
+    }
+
+    public void setWiekZyranta(int wiekZyranta) {
+        this.wiekZyranta = wiekZyranta;
+    }
+
+    public double getRatyInneZyranta() {
+        return ratyInneZyranta;
+    }
+
+    public void setRatyInneZyranta(double ratyInneZyranta) {
+        this.ratyInneZyranta = ratyInneZyranta;
+    }
+
+    public double getStaleZobowiazaniaZyranta() {
+        return staleZobowiazaniaZyranta;
+    }
+
+    public void setStaleZobowiazaniaZyranta(double staleZobowiazaniaZyranta) {
+        this.staleZobowiazaniaZyranta = staleZobowiazaniaZyranta;
+    }
+
+    public double getMiesiecznyDochodZyranta() {
+        return miesiecznyDochodZyranta;
+    }
+
+    public void setMiesiecznyDochodZyranta(double miesiecznyDochodZyranta) {
+        this.miesiecznyDochodZyranta = miesiecznyDochodZyranta;
+    }
+
+    public boolean isZyrant() {
+        return isZyrant;
+    }
+
+    public void setZyrant(boolean isZyrant) {
+        this.isZyrant = isZyrant;
     }
 
     public boolean isErr() {
@@ -166,6 +211,52 @@ public class ZdolnoscCalculator {
             isErr = true;
         }
 
+        // ZYRANT start
+        if(isZyrant) {
+            if (wiekZyranta < 18) {
+                errorText = "Za młody wiek na bycie żyrantem kredytu.";
+                isErr = true;
+            }
+            if (wiekZyranta > 100) {
+                errorText = "Podaj prawidłowy wiek żyranta";
+                isErr = true;
+            }
+
+            if (ratyInneZyranta < 0) {
+                errorText = "Podaj prawidłową wartość.";
+                isErr = true;
+            }
+
+            if (staleZobowiazaniaZyranta < 0) {
+                errorText = "Podaj prawidłową wartość.";
+                isErr = true;
+            }
+
+            if (miesiecznyDochodZyranta < 0) {
+                errorText = "Podaj prawidłową wartość";
+                isErr = true;
+            }
+            if (miesiecznyDochodZyranta < 1500) {
+                errorText = "Minimalny miesięczny dochód przy którym można być żyrantem kredytu wynosi 1500zł. Podaj inną wartość lub nie uwzględniaj żyranta jeśli chcesz obliczyć zdolność.";
+                isErr = true;
+            }
+        }
+
+        double laczneZobowiazaniaZyranta = getRatyInneZyranta() + getStaleZobowiazaniaZyranta();
+        double miesiecznyRealnyDochodZyranta = getMiesiecznyDochodZyranta() - laczneZobowiazaniaZyranta;
+
+        double maksymalnaZajetaPensjaZyranta;
+        if (getWiekZyranta() <= 25) {
+            maksymalnaZajetaPensjaZyranta = 0.35;
+        } else if (getWiekZyranta() <= 55) {
+            maksymalnaZajetaPensjaZyranta = 0.55;
+        } else {
+            maksymalnaZajetaPensjaZyranta = 0.65;
+        }
+
+        double maksymalnaMiesiecznaRataZyranta = miesiecznyRealnyDochodZyranta * maksymalnaZajetaPensjaZyranta;
+        // ZYRANT end
+
         double laczneZobowiazania = ratyInne + staleZobowiazania;
         if (laczneZobowiazania >= miesiecznyDochod * 0.95) {
             errorText = "Dla osoby o podanych danych zdolność kredytowa nie istnieje";
@@ -184,8 +275,7 @@ public class ZdolnoscCalculator {
             maksymalnaZajetaPensja = 0.35;
         }
 
-        //final double maksymalnaMiesiecznaRata = miesiecznyRealnyDochod * maksymalnaZajetaPensja + maksymalnaMiesiecznaRataZyranta;
-        double maksymalnaMiesiecznaRata = miesiecznyRealnyDochod * maksymalnaZajetaPensja;
-        maksymalnaKwotaKredytu = (maksymalnaMiesiecznaRata - maksymalnaMiesiecznaRata * (oprocentowanie * 0.1) * miesiaceSplaty);
+        double maksymalnaMiesiecznaRata = miesiecznyRealnyDochod * maksymalnaZajetaPensja + maksymalnaMiesiecznaRataZyranta;
+        maksymalnaKwotaKredytu = (maksymalnaMiesiecznaRata - maksymalnaMiesiecznaRata * (oprocentowanie * 0.1)) * miesiaceSplaty;
     }
 }

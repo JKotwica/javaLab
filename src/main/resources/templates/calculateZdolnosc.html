@@ -15,6 +15,20 @@
     <p>Podaj swoje łączne miesięczne zobowiązania z innych kredytów: <input type="number" step="0.1" th:field="*{ratyInne}"></p>
     <p>Podaj swoje stałe łączne miesięczne zobowiązania (nie licząc rat innych kredytów): <input type="number" step="0.1" th:field="*{staleZobowiazania}"></p>
     <p>Podaj swój miesięczny dochód: <input type="number" step="0.1" th:field="*{miesiecznyDochod}"></p>
+    <p>
+        <label for="isZyrant">Czy chcesz uwzględnić żyranta?</label>
+        <select name="isZyrant" id="isZyrant" th:field="*{Zyrant}">
+            <option value="true" th:value="true">Tak</option>
+            <option value="false" th:value="false">Nie</option>
+        </select>
+    </p>
+    <!-- Tutaj coś innego wymyślić, bo to rozwiązanie chowa lub pokazuje pola od żyranta dopiero po klinęciu "Oblicz" -->
+    <div th:if="${zdolnoscCalculator.isZyrant()}">
+        <p>Podaj wiek żyranta (18-100): <input type="number" th:field="*{wiekZyranta}"></p>
+        <p>Podaj łączne miesięczne zobowiązania żyranta z innych kredytów: <input type="number" step="0.1" th:field="*{ratyInneZyranta}"></p>
+        <p>Podaj stałe łączne miesięczne zobowiązania żyranta (nie licząc rat innych kredytów): <input type="number" step="0.1" th:field="*{staleZobowiazaniaZyranta}"></p>
+        <p>Podaj miesięczny dochód żyranta: <input type="number" step="0.1" th:field="*{miesiecznyDochodZyranta}"></p>
+    </div>
     <p><input type="submit" value="Oblicz zdolność"></p>
     <button><a th:href="@{/calculateZdolnosc}">Resetuj</a></button>
 </form>
