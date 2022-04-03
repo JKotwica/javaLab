@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PPJK Bank</title>
+</head>
+<body>
+
+<tr th:each="client: ${clients}">
+    <td th:text="*{client.imie}"></td>
+    <td th:text="*{client.nazwisko}"></td>
+    <p>============================</p>
+</tr>
+
+</body>
+</html>

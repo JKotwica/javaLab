@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PPJK Bank</title>
+</head>
+<body>
+
+<h3>Witamy w formularzu służącym do zakładania nowych kont klientów. Wprowadź dane klienta:</h3>
+<form th:action="@{/sendAddRequest}" th:object="${newClient}" method="post">
+    <p>Imie: <input type="text" th:field="*{imie}"></p>
+    <p>Nazwisko: <input type="text" th:field="*{nazwisko}"></p>
+    <p>Data urodzenia: <input type="date" th:field="*{dataUrodzenia}"></p>
+    <p>PESEL: <input type="number" th:field="*{pesel}"></p>
+    <p>Miasto: <input type="text" th:field="*{miasto}"></p>
+    <p>Ulica: <input type="text" th:field="*{ulica}"></p>
+    <p>Nr domu: <input type="number" th:field="*{nrDomu}"></p>
+    <p>Nr mieszkania: <input type="number" th:field="*{nrMieszkania}"></p>
+    <p><input type="submit" value="Dodaj klienta"></p>
+    <button><a th:href="@{/addNewAccount}">Resetuj</a></button>
+</form>
+<button><a th:href="@{/}">Strona główna</a></button>
+
+<div th:if="${#httpServletRequest.requestURI == '/sendAddRequest'}">
+    <h3>
+        <p>Dodano nowego klienta</p>
+    </h3>
+</div>
+
+</body>
+</html>
