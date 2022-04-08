@@ -12,7 +12,7 @@ import static com.piotrowski_kotwica.javalab.JavaLabApplication.clients;
 @Controller
 public class ClientController {
 
-    Person loggedClient = new Person();
+    Person loggedClient;
 
     private boolean authenticateClient(LoginData loginData) {
         for(Person client : clients) {
@@ -20,6 +20,8 @@ public class ClientController {
                 loggedClient = client;
             }
         }
+
+        System.out.println(loggedClient.getImie());
 
         // to tak tymczasowo - potem zmienić, bo ułatwiłoby zgadywanie hasła
         if(loggedClient == null) {
@@ -41,10 +43,9 @@ public class ClientController {
 
         if(authenticateClient(loginData)) {
             loginData.setOk(true);
+            System.out.println(loggedClient.getImie());
             return "clientZone";
         }
-
-        //System.out.println(loggedClient.getImie());
 
         return "clientLoginScreen";
     }
