@@ -39,11 +39,11 @@ public class ClientController {
 
     @RequestMapping("/clientZone")
     public String clientZone(@ModelAttribute("loginData") LoginData loginData, Model model) {
-        model.addAttribute("loggedClient", loggedClient);
 
         if(authenticateClient(loginData)) {
             loginData.setOk(true);
             System.out.println(loggedClient.getImie());
+            model.addAttribute("loggedClient", loggedClient);
             return "clientZone";
         }
 
