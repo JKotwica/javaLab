@@ -2,7 +2,9 @@ package com.piotrowski_kotwica.javalab;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.util.Calendar;
 import java.util.Date;
+import java.util.Random;
 
 public class Person {
     private String imie;
@@ -14,7 +16,39 @@ public class Person {
     private String ulica;
     private int nrDomu;
     private int nrMieszkania;
+    //private int waluta;
     private double stanKonta;
+
+    private String errorText;
+
+    private String login;
+    private String password;
+
+    public String getLogin() {
+        return login;
+    }
+
+    public void setLogin(String login) {
+        this.login = login;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public boolean isOk() {
+        return isOk;
+    }
+
+    public void setOk(boolean ok) {
+        isOk = ok;
+    }
+
+    private boolean isOk = false;
 
     public String getImie() {
         return imie;
@@ -86,5 +120,54 @@ public class Person {
 
     public void setStanKonta(double stanKonta) {
         this.stanKonta = stanKonta;
+    }
+
+    public String getErrorText() {
+        return errorText;
+    }
+
+    public void setErrorText(String errorText) {
+        this.errorText = errorText;
+    }
+
+    // należy rozbudować tę funkcję, ale to potem bo teraz utrudniłoby testy
+    public boolean validatePerson() {
+        long dateDifference = System.currentTimeMillis() - dataUrodzenia.getTime();
+        Calendar tempCal = Calendar.getInstance();
+        tempCal.setTimeInMillis(dateDifference);
+        int years = tempCal.get(Calendar.YEAR) - 1970;
+
+        if (years < 18) {
+            errorText = "Za młody wiek na wzięcie kredytu.";
+            return false;
+        }
+        if (years > 100) {
+            errorText = "Podaj prawidłowy wiek";
+            return false;
+        }
+
+        return true;
+    }
+
+    public void generatePass() {
+        Random rand = new Random();
+
+        StringBuffer loginBuffer = new StringBuffer();
+        loginBuffer.append("client");
+        loginBuffer.append(rand.nextInt(9000) + 1000);
+        login = loginBuffer.toString();
+
+        int charLeftLimit = 48;
+        int charRightLimit = 122;
+        int passwordLength = 4;
+        StringBuilder buffer = new StringBuilder(passwordLength);
+        for(int i = 0; i < passwordLength; i++) {
+            int randomizedChar = rand.nextInt(charRightLimit);
+            if (randomizedChar < charLeftLimit) {
+                randomizedChar += charLeftLimit;
+            }
+            buffer.append((char)randomizedChar);
+        }
+        password = buffer.toString();
     }
 }

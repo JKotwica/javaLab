@@ -4,13 +4,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import static com.piotrowski_kotwica.javalab.JavaLabApplication.clients;
 
 @Controller
 public class StaffController {
-
-    List<Person> clients = new ArrayList<>();
 
     @RequestMapping("/addNewAccount")
     public String addNewClient(Model model) {
@@ -27,8 +24,12 @@ public class StaffController {
 
     @RequestMapping("/sendAddRequest")
     public String newClientValidate(@ModelAttribute("newClient") Person newClient) {
-        //newCl();
-        clients.add(newClient);
+        if(newClient.validatePerson()) {
+            clients.add(newClient);
+            newClient.generatePass();
+            newClient.setOk(true);
+        }
+
         return "addNewAccount";
     }
 }

@@ -1,5 +1,6 @@
 package com.piotrowski_kotwica.javalab;
 
+import org.springframework.boot.Banner;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,5 +32,12 @@ public class ApplicationController {
     @GetMapping("/staffOnly")
     public String goStaffPanel(Model model) {
         return "staffOnly";
+    }
+
+    @GetMapping("/clientLoginScreen")
+    public String goClientLoginPanel(Model model) {
+        LoginData loginData = new LoginData();
+        model.addAttribute("loginData", loginData);
+        return "clientLoginScreen";
     }
 }

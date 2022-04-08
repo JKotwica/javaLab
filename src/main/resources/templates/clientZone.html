@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PPJK Bank</title>
+</head>
+<body>
+
+<h1 th:text="'Witamy ' + ${loggedClient.getImie()}">Witamy user</h1>
+
+<button><a th:href="@{/}">Strona główna</a></button>
+
+</body>
+</html>

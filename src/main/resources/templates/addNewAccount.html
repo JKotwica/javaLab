@@ -23,7 +23,14 @@
 
 <div th:if="${#httpServletRequest.requestURI == '/sendAddRequest'}">
     <h3>
-        <p>Dodano nowego klienta</p>
+        <div th:if="*{newClient.isOk()}">
+            <p>Pomyślnie utworzono nowe konto klienta</p>
+            <p>Dane logowania - proszę podać klientowi i zalecić zmianę hasła:</p>
+            <p th:text="'Login: ' + *{newClient.getLogin()}">Login</p>
+            <p th:text="'Hasło: ' + *{newClient.getPassword()}">Hasło</p>
+        </div>
+
+        <p th:text="*{newClient.getErrorText()}"></p>
     </h3>
 </div>
 
