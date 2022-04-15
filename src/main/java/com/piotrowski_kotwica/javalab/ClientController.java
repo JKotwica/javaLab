@@ -41,10 +41,10 @@ public class ClientController {
         if(authenticateClient(loginData)) {
             loginData.setOk(true);
             model.addAttribute("loggedClient", loggedClient);
-            return "clientZone";
+            return "client/clientZone";
         }
 
-        return "clientLoginScreen";
+        return "client/clientLoginScreen";
     }
 
     @RequestMapping("/sendMoney")
@@ -53,7 +53,7 @@ public class ClientController {
 
         model.addAttribute("transactionObject", transaction);
 
-        return "sendMoney";
+        return "client/sendMoney";
     }
 
     @RequestMapping("/sendMoneyRequest")
@@ -88,7 +88,7 @@ public class ClientController {
         }
 
 
-        return "sendMoney";
+        return "client/sendMoney";
     }
 
     @RequestMapping("/logout")

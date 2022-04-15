@@ -162,13 +162,27 @@ public class Person implements Serializable {
         return true;
     }
 
-    public void generatePass() {
+    public void generateLogin() {
         Random rand = new Random();
 
         StringBuffer loginBuffer = new StringBuffer();
         loginBuffer.append("client");
         loginBuffer.append(rand.nextInt(9000) + 1000);
         login = loginBuffer.toString();
+    }
+
+    public void generateAccountNumber() {
+        Random rand = new Random();
+
+        StringBuilder accountNumberBuf = new StringBuilder();
+        for(int i = 0; i < 26; i++) {
+            accountNumberBuf.append(rand.nextInt(10));
+        }
+        nrKonta = accountNumberBuf.toString();
+    }
+
+    public void generatePass() {
+        Random rand = new Random();
 
         int charLeftLimit = 48;
         int charRightLimit = 122;
@@ -182,12 +196,5 @@ public class Person implements Serializable {
             buffer.append((char)randomizedChar);
         }
         password = buffer.toString();
-
-        // generowanie numeru konta
-        StringBuilder accountNumberBuf = new StringBuilder();
-        for(int i = 0; i < 26; i++) {
-            accountNumberBuf.append(rand.nextInt(10));
-        }
-        nrKonta = accountNumberBuf.toString();
     }
 }

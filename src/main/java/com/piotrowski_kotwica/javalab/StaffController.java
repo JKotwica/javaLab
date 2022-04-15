@@ -1,5 +1,6 @@
 package com.piotrowski_kotwica.javalab;
 
+import org.springframework.boot.Banner;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -16,13 +17,13 @@ public class StaffController implements Serializable {
     public String addNewClient(Model model) {
         Person newClient = new Person();
         model.addAttribute("newClient", newClient);
-        return "addNewAccount";
+        return "staff/addNewAccount";
     }
 
     @RequestMapping("/clientsList")
     public String clientsList(Model model) {
         model.addAttribute("clients", clients);
-        return "clientsList";
+        return "staff/clientsList";
     }
 
     @RequestMapping("/chargeAccount")
@@ -31,7 +32,7 @@ public class StaffController implements Serializable {
 
         model.addAttribute("transactionObject", transaction);
 
-        return "chargeAccount";
+        return "staff/chargeAccount";
     }
 
     @RequestMapping("/sendChargeRequest")
@@ -53,19 +54,44 @@ public class StaffController implements Serializable {
         }
 
 
-        return "chargeAccount";
+        return "staff/chargeAccount";
     }
 
     @RequestMapping("/sendAddRequest")
     public String newClientValidate(@ModelAttribute("newClient") Person newClient) {
         if(newClient.validatePerson()) {
             clients.add(newClient);
+            newClient.generateLogin();
+            newClient.generateAccountNumber();
             newClient.generatePass();
             newClient.setOk(true);
 
             serializeClientsFile();
         }
 
-        return "addNewAccount";
+        return "staff/addNewAccount";
+    }
+
+    @RequestMapping("/resetUserPassword")
+    public String resetUserPassword(@RequestParam("id") String id, Model model) {
+
+        for (Person client : clients) {
+            if (Objects.equals(id, client.getLogin())) {
+                model.addAttribute("client", client);
+                break;
+            }
+        }
+
+        return "staff/resetUserPassword";
+    }
+
+    @RequestMapping("/sendResetUserPasswordRequest")
+    public String sendResetUserPasswordRequest(@ModelAttribute("client") Person client, Model model) {
+
+        client.generatePass();
+        serializeClientsFile();
+        model.addAttribute("client", client);
+
+        return "staff/resetUserPassword";
     }
 }
