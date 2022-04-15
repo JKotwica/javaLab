@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PPJK Bank</title>
+</head>
+<body>
+
+<h3>Witamy w formularzu służącym do wykonywania przelewów. Wprowadź numer konta odbiorcy i kwotę:</h3>
+<form th:action="@{/sendMoneyRequest}" th:object="${transactionObject}" method="post">
+    <p>Nr konta: <input type="text" th:field="*{nrKonta}"></p>
+    <p>Kwota wpłaty: <input type="number" th:field="*{kwota}"></p>
+    <p><input type="submit" value="Wpłać"></p>
+    <button><a th:href="@{/sendMoney}">Resetuj</a></button>
+</form>
+<button><a th:href="@{/}">Strona główna</a></button>
+<button><a th:href="@{/clientZone}">Powrót do panelu klienta</a></button>
+
+<div th:if="${#httpServletRequest.requestURI == '/sendMoneyRequest'}">
+    <h3>
+        <div th:if="*{transactionObject.isSucceed}">
+            <p>Przelew wykonany pomyślnie</p>
+        </div>
+
+        <p th:text="*{transactionObject.errorText}"></p>
+    </h3>
+</div>
+
+</body>
+</html>

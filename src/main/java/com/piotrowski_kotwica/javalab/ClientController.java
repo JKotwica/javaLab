@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.Objects;
 
 import static com.piotrowski_kotwica.javalab.JavaLabApplication.clients;
+import static com.piotrowski_kotwica.javalab.JavaLabApplication.serializeClientsFile;
 
 @Controller
 public class ClientController {
@@ -21,14 +22,11 @@ public class ClientController {
             }
         }
 
-        System.out.println(loggedClient.getImie());
-
         // to tak tymczasowo - potem zmienić, bo ułatwiłoby zgadywanie hasła
         if(loggedClient == null) {
             loginData.errorInfo = "Błędny login.";
             return false;
         }
-
         if(!Objects.equals(loginData.getPassword(), loggedClient.getPassword())) {
             loginData.errorInfo = "Błędne hasło.";
             return false;
@@ -42,11 +40,62 @@ public class ClientController {
 
         if(authenticateClient(loginData)) {
             loginData.setOk(true);
-            System.out.println(loggedClient.getImie());
             model.addAttribute("loggedClient", loggedClient);
             return "clientZone";
         }
 
         return "clientLoginScreen";
+    }
+
+    @RequestMapping("/sendMoney")
+    public String chargeAccount(Model model) {
+        Transaction transaction = new Transaction();
+
+        model.addAttribute("transactionObject", transaction);
+
+        return "sendMoney";
+    }
+
+    @RequestMapping("/sendMoneyRequest")
+    public String requestChargeAccount(@ModelAttribute("transactionObject") Transaction transaction) {
+
+        if(transaction.validadateKwota()) {
+            for(Person client : clients) {
+                if(Objects.equals(transaction.getNrKonta(), client.getNrKonta())) {
+                    if(Objects.equals(transaction.getNrKonta(), loggedClient.getNrKonta())) {
+                        transaction.errorText = "Nie możesz wykonać przelewu na konto z którego go wykonujesz";
+                        transaction.isSucceed = false;
+                        break;
+                    }
+                    if(!transaction.checkAccountState(loggedClient.getStanKonta())) {
+                        transaction.errorText = "Posiadasz za mało pieniędzy do wykonania tej transakcji";
+                        transaction.isSucceed = false;
+                        break;
+                    } else {
+                        loggedClient.setStanKonta(loggedClient.getStanKonta() - transaction.getKwota());
+                        client.setStanKonta(client.getStanKonta() + transaction.getKwota());
+                        transaction.errorText = null;
+                        transaction.isSucceed = true;
+                        serializeClientsFile();
+                        break;
+                    }
+                } else {
+                    transaction.errorText = "Nie znaleziono konta o podanym numerze";
+                }
+            }
+        } else {
+            transaction.errorText = "Podaj poprawną kwotę";
+        }
+
+
+        return "sendMoney";
+    }
+
+    @RequestMapping("/logout")
+    public String logoutClient() {
+
+        loggedClient = null;
+
+        return "main";
     }
 }

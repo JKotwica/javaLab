@@ -7,7 +7,11 @@
 <body>
 
 <h1 th:text="'Witamy ' + ${loggedClient.imie}">Witamy user</h1>
+<p th:text="'Twój numer konta: ' + ${loggedClient.nrKonta}">Numer konta</p>
+<p th:text="'Twój stan konta: ' + ${loggedClient.stanKonta}">Stan konta</p>
 
+<button><a th:href="@{/sendMoney}">Wykonaj przelew</a></button>
+<button><a th:href="@{/logout}">Wyloguj</a></button>
 <button><a th:href="@{/}">Strona główna</a></button>
 
 </body>

@@ -2,11 +2,12 @@ package com.piotrowski_kotwica.javalab;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Random;
 
-public class Person {
+public class Person implements Serializable {
     private String imie;
     private String nazwisko;
     @DateTimeFormat(pattern = "yyyy-MM-dd")
@@ -16,6 +17,9 @@ public class Person {
     private String ulica;
     private int nrDomu;
     private int nrMieszkania;
+
+    private String nrKonta;
+
     //private int waluta;
     private double stanKonta;
 
@@ -23,6 +27,15 @@ public class Person {
 
     private String login;
     private String password;
+
+
+    public String getNrKonta() {
+        return nrKonta;
+    }
+
+    public void setNrKonta(String nrKonta) {
+        this.nrKonta = nrKonta;
+    }
 
     public String getLogin() {
         return login;
@@ -169,5 +182,12 @@ public class Person {
             buffer.append((char)randomizedChar);
         }
         password = buffer.toString();
+
+        // generowanie numeru konta
+        StringBuilder accountNumberBuf = new StringBuilder();
+        for(int i = 0; i < 26; i++) {
+            accountNumberBuf.append(rand.nextInt(10));
+        }
+        nrKonta = accountNumberBuf.toString();
     }
 }
