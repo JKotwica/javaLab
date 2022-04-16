@@ -20,7 +20,7 @@ public class Person implements Serializable {
 
     private String nrKonta;
 
-    //private int waluta;
+    private int waluta = 0;
     private double stanKonta;
 
     private String errorText;
@@ -141,6 +141,23 @@ public class Person implements Serializable {
 
     public void setErrorText(String errorText) {
         this.errorText = errorText;
+    }
+
+    public int getWaluta() {
+        return waluta;
+    }
+
+    public void setWaluta(int waluta) {
+        this.waluta = waluta;
+    }
+
+    public String getWalutaName() {
+        return switch (waluta) {
+            case 0 -> "PLN";
+            case 1 -> "EUR";
+            case 3 -> "USD";
+            default -> "";
+        };
     }
 
     // należy rozbudować tę funkcję, ale to potem bo teraz utrudniłoby testy

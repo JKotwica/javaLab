@@ -7,10 +7,10 @@
 <body>
 
 <tr th:each="client: ${clients}">
-    <td th:text="*{client.imie}"></td>
-    <td th:text="*{client.nazwisko}"></td>
-    <td th:text="*{client.nrKonta}"></td>
-    <td th:text="*{client.stanKonta}"></td>
+    <p>Imię: <td th:text="*{client.imie}"></td>
+    <p>Nazwisko: <td th:text="*{client.nazwisko}"></td>
+    <p>Numer konta: <td th:text="*{client.nrKonta}"></td>
+    <p>Stan konta: <td th:text="*{client.stanKonta} + ' ' + *{client.getWalutaName}"></td><br />
     <button><a th:href="@{'/resetUserPassword?id=' + ${client.login}}">Zmiana hasła</a></button>
     <p>============================</p>
 </tr>

@@ -10,8 +10,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import java.util.Objects;
 
-import static com.piotrowski_kotwica.javalab.JavaLabApplication.clients;
-import static com.piotrowski_kotwica.javalab.JavaLabApplication.serializeClientsFile;
+import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
 
 @Controller
 public class ClientController {
@@ -64,12 +63,15 @@ public class ClientController {
     @RequestMapping("/sendMoney")
     public ModelAndView chargeAccount(Model model) {
         Transaction transaction = new Transaction();
+        transaction.setWaluta(loggedClient.getWaluta());
+        //transaction.setWalutaName(loggedClient.getWalutaName());
 
         model.addAttribute("transactionObject", transaction);
 
-        return new ModelAndView("client/sendMoney", "loggedClient", loggedClient);
+        return new ModelAndView("client/sendMoney", "transactionObject", transaction);
     }
 
+    // tu ewidentnie potrzebny refactor
     @RequestMapping("/sendMoneyRequest")
     public ModelAndView requestChargeAccount(@ModelAttribute("transactionObject") Transaction transaction) {
 
@@ -84,15 +86,15 @@ public class ClientController {
                     if(!transaction.checkAccountState(loggedClient.getStanKonta())) {
                         transaction.errorText = "Posiadasz za mało pieniędzy do wykonania tej transakcji";
                         transaction.isSucceed = false;
-                        break;
                     } else {
                         loggedClient.setStanKonta(loggedClient.getStanKonta() - transaction.getKwota());
-                        client.setStanKonta(client.getStanKonta() + transaction.getKwota());
+                        Double kwotaDodana = walutaConverter.convertWalutaToAnother(loggedClient.getWaluta(), transaction.getKwota(), client.getWaluta());
+                        client.setStanKonta(client.getStanKonta() + kwotaDodana);
                         transaction.errorText = null;
                         transaction.isSucceed = true;
                         serializeClientsFile();
-                        break;
                     }
+                    break;
                 } else {
                     transaction.errorText = "Nie znaleziono konta o podanym numerze";
                 }
@@ -102,7 +104,7 @@ public class ClientController {
         }
 
 
-        return new ModelAndView("client/sendMoney", "loggedClient", loggedClient);
+        return new ModelAndView("client/sendMoney", "transactionObject", transaction);
     }
 
     @RequestMapping("/changePassword")

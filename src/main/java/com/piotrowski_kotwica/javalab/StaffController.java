@@ -39,12 +39,13 @@ public class StaffController implements Serializable {
     }
 
     @RequestMapping("/sendChargeRequest")
-    public String requestChargeAccount(@ModelAttribute("transactionObject") Transaction transaction) {
+    public ModelAndView requestChargeAccount(@ModelAttribute("transactionObject") Transaction transaction) {
 
         if(transaction.validadateKwota()) {
             for(Person client : clients) {
                 if(Objects.equals(transaction.getNrKonta(), client.getNrKonta())) {
-                    client.setStanKonta(client.getStanKonta() + transaction.getKwota());
+                    double kwota = transaction.getKwota() * walutaConverter.convertWalutaToAnother(transaction.getWaluta(), transaction.getKwota(), client.getWaluta());
+                    client.setStanKonta(client.getStanKonta() + kwota);
                     transaction.isSucceed = true;
                     serializeClientsFile();
                     break;
@@ -56,8 +57,7 @@ public class StaffController implements Serializable {
             transaction.errorText = "Podaj poprawną kwotę";
         }
 
-
-        return "staff/chargeAccount";
+        return new ModelAndView("staff/chargeAccount", "transactionObject", transaction);
     }
 
     @RequestMapping("/sendAddRequest")

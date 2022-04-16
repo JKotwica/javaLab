@@ -11,6 +11,7 @@ public class JavaLabApplication {
 
     private static final String pathToListFile = "data\\clients.data";
     public static ArrayList<Person> clients = new ArrayList<>();
+    public static WalutaConverter walutaConverter = new WalutaConverter();
 
     public static boolean serializeClientsFile() {
         try {

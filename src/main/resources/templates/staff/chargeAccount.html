@@ -10,6 +10,14 @@
 <form th:action="@{/sendChargeRequest}" th:object="${transactionObject}" method="post">
     <p>Nr konta: <input type="text" th:field="*{nrKonta}"></p>
     <p>Kwota wpłaty: <input type="number" th:field="*{kwota}"></p>
+    <p>
+        <label for="waluta">Waluta: </label>
+        <select name="waluta" id="waluta" th:field="*{waluta}">
+            <option value="0" th:value="0">PLN</option>
+            <option value="1" th:value="1">EUR</option>
+            <option value="2" th:value="2">USD</option>
+        </select>
+    </p>
     <p><input type="submit" value="Wpłać"></p>
     <button><a th:href="@{/chargeAccount}">Resetuj</a></button>
 </form>

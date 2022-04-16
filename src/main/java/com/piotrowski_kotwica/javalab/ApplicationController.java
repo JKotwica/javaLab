@@ -1,6 +1,5 @@
 package com.piotrowski_kotwica.javalab;
 
-import org.springframework.boot.Banner;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
