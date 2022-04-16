@@ -4,6 +4,7 @@ import org.springframework.boot.Banner;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.io.*;
 import java.util.Objects;
@@ -12,6 +13,8 @@ import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
 
 @Controller
 public class StaffController implements Serializable {
+
+    Person temp = null;
 
     @RequestMapping("/addNewAccount")
     public String addNewClient(Model model) {
@@ -77,7 +80,8 @@ public class StaffController implements Serializable {
 
         for (Person client : clients) {
             if (Objects.equals(id, client.getLogin())) {
-                model.addAttribute("client", client);
+                temp = client;
+                model.addAttribute("client", temp);
                 break;
             }
         }
@@ -86,12 +90,11 @@ public class StaffController implements Serializable {
     }
 
     @RequestMapping("/sendResetUserPasswordRequest")
-    public String sendResetUserPasswordRequest(@ModelAttribute("client") Person client, Model model) {
+    public ModelAndView sendResetUserPasswordRequest() {
 
-        client.generatePass();
+        temp.generatePass();
         serializeClientsFile();
-        model.addAttribute("client", client);
 
-        return "staff/resetUserPassword";
+        return new ModelAndView("staff/resetUserPassword", "client", temp);
     }
 }

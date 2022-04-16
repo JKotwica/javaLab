@@ -13,7 +13,6 @@
     <p><input type="submit" value="Wpłać"></p>
     <button><a th:href="@{/sendMoney}">Resetuj</a></button>
 </form>
-<button><a th:href="@{/}">Strona główna</a></button>
 <button><a th:href="@{/clientZone}">Powrót do panelu klienta</a></button>
 
 <div th:if="${#httpServletRequest.requestURI == '/sendMoneyRequest'}">

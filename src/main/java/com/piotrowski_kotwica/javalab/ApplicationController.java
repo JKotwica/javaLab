@@ -33,11 +33,4 @@ public class ApplicationController {
     public String goStaffPanel(Model model) {
         return "staff/staffOnly";
     }
-
-    @GetMapping("/clientLoginScreen")
-    public String goClientLoginPanel(Model model) {
-        LoginData loginData = new LoginData();
-        model.addAttribute("loginData", loginData);
-        return "client/clientLoginScreen";
-    }
 }

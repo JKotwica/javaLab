@@ -11,7 +11,6 @@
     <td th:text="*{client.nazwisko}"></td>
     <td th:text="*{client.nrKonta}"></td>
     <td th:text="*{client.stanKonta}"></td>
-    <!--<button><a th:href="@{/changePassword/id=client}">Zmiana hasła</a></button>-->
     <button><a th:href="@{'/resetUserPassword?id=' + ${client.login}}">Zmiana hasła</a></button>
     <p>============================</p>
 </tr>

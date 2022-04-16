@@ -2,8 +2,11 @@ package com.piotrowski_kotwica.javalab;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.util.Objects;
 
@@ -35,29 +38,40 @@ public class ClientController {
         }
     }
 
-    @RequestMapping("/clientZone")
-    public String clientZone(@ModelAttribute("loginData") LoginData loginData, Model model) {
-
-        if(authenticateClient(loginData)) {
-            loginData.setOk(true);
-            model.addAttribute("loggedClient", loggedClient);
-            return "client/clientZone";
-        }
-
+    @GetMapping("/clientLoginScreen")
+    public String goClientLoginPanel(Model model) {
+        LoginData loginData = new LoginData();
+        model.addAttribute("loginData", loginData);
         return "client/clientLoginScreen";
     }
 
+    @RequestMapping("/clientZone")
+    public ModelAndView clientZone(@ModelAttribute("loginData") LoginData loginData, Model model) {
+
+        if(loggedClient == null) {
+            if(authenticateClient(loginData)) {
+                loginData.setOk(true);
+                model.addAttribute("loggedClient", loggedClient);
+                return new ModelAndView("client/clientZone", "loggedClient", loggedClient);
+            }
+
+            return new ModelAndView("client/clientLoginScreen");
+        }
+
+        return new ModelAndView("client/clientZone", "loggedClient", loggedClient);
+    }
+
     @RequestMapping("/sendMoney")
-    public String chargeAccount(Model model) {
+    public ModelAndView chargeAccount(Model model) {
         Transaction transaction = new Transaction();
 
         model.addAttribute("transactionObject", transaction);
 
-        return "client/sendMoney";
+        return new ModelAndView("client/sendMoney", "loggedClient", loggedClient);
     }
 
     @RequestMapping("/sendMoneyRequest")
-    public String requestChargeAccount(@ModelAttribute("transactionObject") Transaction transaction) {
+    public ModelAndView requestChargeAccount(@ModelAttribute("transactionObject") Transaction transaction) {
 
         if(transaction.validadateKwota()) {
             for(Person client : clients) {
@@ -88,7 +102,28 @@ public class ClientController {
         }
 
 
-        return "client/sendMoney";
+        return new ModelAndView("client/sendMoney", "loggedClient", loggedClient);
+    }
+
+    @RequestMapping("/changePassword")
+    public String resetUserPassword(Model model) {
+
+        ChangePassword changePasswordObject = new ChangePassword();
+
+        model.addAttribute("changePasswordObject", changePasswordObject);
+
+        return "client/changePassword";
+    }
+
+    @RequestMapping("/sendChangePasswordRequest")
+    public ModelAndView sendResetUserPasswordRequest(@ModelAttribute("changePasswordObject") ChangePassword changePasswordObject) {
+
+        if(changePasswordObject.validateRequest(loggedClient.getLogin(), loggedClient.getPassword())) {
+            loggedClient.setPassword(changePasswordObject.newPassword);
+            serializeClientsFile();
+        }
+
+        return new ModelAndView("client/changePassword", "loggedClient", loggedClient);
     }
 
     @RequestMapping("/logout")
