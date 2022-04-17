@@ -20,6 +20,8 @@ public class Person implements Serializable {
 
     private String nrKonta;
 
+    private int personOperationIterator = 0;
+
     private int waluta = 0;
     private double stanKonta;
 
@@ -28,6 +30,13 @@ public class Person implements Serializable {
     private String login;
     private String password;
 
+    public int getPersonOperationIterator() {
+        return personOperationIterator;
+    }
+
+    public void setPersonOperationIterator(int personOperationIterator) {
+        this.personOperationIterator = personOperationIterator;
+    }
 
     public String getNrKonta() {
         return nrKonta;

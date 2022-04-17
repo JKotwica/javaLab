@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.io.*;
+import java.util.ArrayList;
 import java.util.Objects;
 
 import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
@@ -15,6 +16,7 @@ import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
 public class StaffController implements Serializable {
 
     Person temp = null;
+    ArrayList<OperationsHistory> personHistory = new ArrayList<>();
 
     @RequestMapping("/addNewAccount")
     public String addNewClient(Model model) {
@@ -47,7 +49,10 @@ public class StaffController implements Serializable {
                     double kwota = transaction.getKwota() * walutaConverter.convertWalutaToAnother(transaction.getWaluta(), transaction.getKwota(), client.getWaluta());
                     client.setStanKonta(client.getStanKonta() + kwota);
                     transaction.isSucceed = true;
+                    client.setPersonOperationIterator(client.getPersonOperationIterator() + 1);
+                    operationsHistory.add(new OperationsHistory(client.getLogin(), 0, client.getPersonOperationIterator(), client.getStanKonta() - kwota, kwota, client.getStanKonta()));
                     serializeClientsFile();
+                    serializeOperationsHistoryFile();
                     break;
                 } else {
                     transaction.errorText = "Nie znaleziono konta o podanym numerze";
@@ -69,10 +74,29 @@ public class StaffController implements Serializable {
             newClient.generatePass();
             newClient.setOk(true);
 
+            newClient.setPersonOperationIterator(newClient.getPersonOperationIterator() + 1);
+            operationsHistory.add(new OperationsHistory(newClient.getLogin(), 5, newClient.getPersonOperationIterator()));
             serializeClientsFile();
+            serializeOperationsHistoryFile();
         }
 
         return "staff/addNewAccount";
+    }
+
+    @RequestMapping("/userHistory")
+    public String showUserHistory(@RequestParam("id") String id, Model model) {
+
+        personHistory.clear();
+
+        for (OperationsHistory operation : operationsHistory) {
+            if (Objects.equals(id, operation.getAccountLogin())) {
+                personHistory.add(operation);
+            }
+        }
+
+        model.addAttribute("personHistory", personHistory);
+
+        return "staff/clientHistory";
     }
 
     @RequestMapping("/resetUserPassword")
@@ -93,7 +117,11 @@ public class StaffController implements Serializable {
     public ModelAndView sendResetUserPasswordRequest() {
 
         temp.generatePass();
+
+        temp.setPersonOperationIterator(temp.getPersonOperationIterator() + 1);
+        operationsHistory.add(new OperationsHistory(temp.getLogin(), 4, temp.getPersonOperationIterator()));
         serializeClientsFile();
+        serializeOperationsHistoryFile();
 
         return new ModelAndView("staff/resetUserPassword", "client", temp);
     }

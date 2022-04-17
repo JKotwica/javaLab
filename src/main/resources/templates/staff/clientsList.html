@@ -11,6 +11,7 @@
     <p>Nazwisko: <td th:text="*{client.nazwisko}"></td>
     <p>Numer konta: <td th:text="*{client.nrKonta}"></td>
     <p>Stan konta: <td th:text="*{client.stanKonta} + ' ' + *{client.getWalutaName}"></td><br />
+    <button><a th:href="@{'/userHistory?id=' + ${client.login}}">Historia transakcji</a></button>
     <button><a th:href="@{'/resetUserPassword?id=' + ${client.login}}">Zmiana hasła</a></button>
     <p>============================</p>
 </tr>

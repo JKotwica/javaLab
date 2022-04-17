@@ -11,6 +11,7 @@
 <p th:text="'Twój stan konta: ' + ${loggedClient.stanKonta}">Stan konta</p>
 
 <button><a th:href="@{/sendMoney}">Wykonaj przelew</a></button>
+<button><a th:href="@{/accountHistory}">Historia transakcji</a></button>
 <button><a th:href="@{/changePassword}">Zmiana hasła</a></button>
 <button><a th:href="@{/logout}">Wyloguj</a></button>
 

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
@@ -16,6 +17,7 @@ import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
 public class ClientController {
 
     Person loggedClient;
+    ArrayList<OperationsHistory> loggedClientHistory = new ArrayList<>();
 
     private boolean authenticateClient(LoginData loginData) {
         for(Person client : clients) {
@@ -92,7 +94,12 @@ public class ClientController {
                         client.setStanKonta(client.getStanKonta() + kwotaDodana);
                         transaction.errorText = null;
                         transaction.isSucceed = true;
+                        loggedClient.setPersonOperationIterator(loggedClient.getPersonOperationIterator() + 1);
+                        client.setPersonOperationIterator(client.getPersonOperationIterator() + 1);
+                        operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 1, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() - kwotaDodana, kwotaDodana, loggedClient.getStanKonta(), client.getNrKonta()));
+                        operationsHistory.add(new OperationsHistory(client.getLogin(), 2, client.getPersonOperationIterator(), client.getStanKonta() - kwotaDodana, kwotaDodana, client.getStanKonta(), loggedClient.getNrKonta()));
                         serializeClientsFile();
+                        serializeOperationsHistoryFile();
                     }
                     break;
                 } else {
@@ -122,10 +129,29 @@ public class ClientController {
 
         if(changePasswordObject.validateRequest(loggedClient.getLogin(), loggedClient.getPassword())) {
             loggedClient.setPassword(changePasswordObject.newPassword);
+            loggedClient.setPersonOperationIterator(loggedClient.getPersonOperationIterator() + 1);
+            operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 3, loggedClient.getPersonOperationIterator()));
             serializeClientsFile();
+            serializeOperationsHistoryFile();
         }
 
         return new ModelAndView("client/changePassword", "loggedClient", loggedClient);
+    }
+
+    @RequestMapping("/accountHistory")
+    public String showUserHistory(Model model) {
+
+        loggedClientHistory.clear();
+
+        for (OperationsHistory operation : operationsHistory) {
+            if (Objects.equals(loggedClient.getLogin(), operation.getAccountLogin())) {
+                loggedClientHistory.add(operation);
+            }
+        }
+
+        model.addAttribute("accountHistory", loggedClientHistory);
+
+        return "client/accountHistory";
     }
 
     @RequestMapping("/logout")
