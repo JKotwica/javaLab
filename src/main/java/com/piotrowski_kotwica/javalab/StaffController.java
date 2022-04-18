@@ -8,6 +8,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Objects;
 
 import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
@@ -97,6 +98,73 @@ public class StaffController implements Serializable {
         model.addAttribute("personHistory", personHistory);
 
         return "staff/clientHistory";
+    }
+
+    @RequestMapping("/grantCredit")
+    public String grantCredit(@RequestParam("id") String id, Model model) {
+
+        for (Person client : clients) {
+            if (Objects.equals(id, client.getLogin())) {
+                temp = client;
+                //model.addAttribute("client", temp);
+                break;
+            }
+        }
+
+        GrantCredit grantCredit = new GrantCredit();
+
+        model.addAttribute("grantCreditObject", grantCredit);
+
+        return "staff/grantCredit";
+    }
+
+    @RequestMapping(value = "/sendGrantCreditRequest", params = "grantCredit")
+    public ModelAndView sendGrantCreditRequest(@ModelAttribute GrantCredit grantCreditObject) {
+
+        long dateDifference = System.currentTimeMillis() - temp.getDataUrodzenia().getTime();
+        Calendar tempCal = Calendar.getInstance();
+        tempCal.setTimeInMillis(dateDifference);
+        int years = tempCal.get(Calendar.YEAR) - 1970;
+        grantCreditObject.setWiek(years);
+
+        grantCreditObject.calculate();
+
+        if(grantCreditObject.getPercentageRisk() > 75) {
+            return new ModelAndView("staff/grantCredit", "grantCreditObject", grantCreditObject);
+        }
+
+        return new ModelAndView("staff/confirmateCredit");
+    }
+
+    @RequestMapping(value = "/sendGrantCreditRequest", params = "calculateRisk")
+    public ModelAndView analizeRiskcResult(@ModelAttribute GrantCredit grantCreditObject) {
+
+        // to inaczej rozwiązać, bo zduplikowany kod
+        long dateDifference = System.currentTimeMillis() - temp.getDataUrodzenia().getTime();
+        Calendar tempCal = Calendar.getInstance();
+        tempCal.setTimeInMillis(dateDifference);
+        int years = tempCal.get(Calendar.YEAR) - 1970;
+        grantCreditObject.setWiek(years);
+
+        grantCreditObject.calculate();
+
+        return new ModelAndView("staff/grantCredit", "grantCreditObject", grantCreditObject);
+    }
+
+    @RequestMapping(value = "/confirmateCredit")
+    public String confirmationCreditScreen(@ModelAttribute GrantCredit grantCreditObject) {
+
+        return "staff/confirmateCredit";
+        //return new ModelAndView("staff/confirmateCredit", "grantCreditObject", grantCreditObject);
+    }
+
+    @RequestMapping(value = "/authorizeCredit")
+    public String authorizeCredit(@ModelAttribute GrantCredit grantCreditObject) {
+
+        // zapisz kredyt, wydaj pieniądze
+
+        return "staff/confirmateCredit";
+        //return new ModelAndView("staff/confirmateCredit", "grantCreditObject", grantCreditObject);
     }
 
     @RequestMapping("/resetUserPassword")

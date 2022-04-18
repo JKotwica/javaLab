@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PPJK Bank</title>
+</head>
+<body>
+
+<h3>Witamy w formularzu służącym do udzielania kredytu i analizy ryzyka związanego z jego udzieleniem.</h3>
+<form th:action="@{/sendGrantCreditRequest}" th:object="${grantCreditObject}" method="post">
+    <p>Podaj kwotę kredytu o jaką wnioskuje klient: <input type="number" th:field="*{wnioskowanaKwota}"></p>
+    <p>Podaj preferowany okres spłaty kredytu (1-30 lat): <input type="number" th:field="*{okresSplaty}"></p>
+    <p>Podaj preferowany wkład własny klienta dla kredytu hipotecznego, jeśli klienta interesuje kredyt gotówkowy to wpisz 0: <input type="number" step="0.1" th:field="*{wkladWlasny}"></p>
+    <p>Podaj preferowane oprocentowanie (0.5%-15%): <input type="number" step="0.1" th:field="*{oprocentowanie}"></p>
+    <p>Podaj łączne miesięczne zobowiązania klienta z innych kredytów: <input type="number" step="0.1" th:field="*{ratyInne}"></p>
+    <p>Podaj stałe łączne miesięczne zobowiązania klienta (nie licząc rat innych kredytów): <input type="number" step="0.1" th:field="*{staleZobowiazania}"></p>
+    <p>Podaj miesięczny dochód klienta: <input type="number" step="0.1" th:field="*{miesiecznyDochod}"></p>
+
+    <p><input type="submit" name="calculateRisk" value="Oblicz ryzyko"></p>
+    <p><input type="submit" name="grantCredit" value="Udziel kredytu"></p>
+    <button><a th:href="@{/grantCredit}">Resetuj</a></button>
+</form>
+
+<div th:if="${grantCreditObject.okresSplaty != 0}">
+    <div th:if="${!grantCreditObject.isErr()}">
+        <h3>
+            <p th:text="${grantCreditObject.printZdolnosc()}"></p>
+            <p th:text="'Ryzyko udzielenia kredytu wynosi: ' + ${grantCreditObject.getPercentageRisk()} + '%'"></p>
+        </h3>
+    </div>
+    <div th:if="${grantCreditObject.isErr()}">
+        <h3>Błąd:
+            <p th:text="${grantCreditObject.getErrorText()}"></p>
+        </h3>
+    </div>
+    <div th:if="${grantCreditObject.getPercentageRisk() > 75}">
+        <h3>Błąd:
+            <p>Za duże ryzyko udzielenia kredytu</p>
+        </h3>
+    </div>
+</div>
+
+<button><a th:href="@{/}">Strona główna</a></button>
+</body>
+</html>
