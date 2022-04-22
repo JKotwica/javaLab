@@ -113,7 +113,7 @@ public class StaffController implements Serializable {
 
     public void authorizeCredit(GrantCredit grantCreditObject) {
         // zapisz kredyt, wydaj pieniądze
-        temp.setPozostaloDoSplaty(grantCreditObject.getWnioskowanaKwota());
+        temp.setPozostaloDoSplaty(temp.getPozostaloDoSplaty() + grantCreditObject.getWnioskowanaKwota());
         temp.setStanKonta(temp.getStanKonta() + grantCreditObject.getWnioskowanaKwota());
         temp.setPersonCreditsIterator(temp.getPersonCreditsIterator() + 1);
         temp.setPersonOperationIterator(temp.getPersonOperationIterator() + 1);

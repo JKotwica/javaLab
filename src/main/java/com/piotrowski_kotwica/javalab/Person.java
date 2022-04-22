@@ -5,7 +5,10 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.io.Serializable;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Objects;
 import java.util.Random;
+
+import static com.piotrowski_kotwica.javalab.JavaLabApplication.clients;
 
 public class Person implements Serializable {
     private String imie;
@@ -206,38 +209,63 @@ public class Person implements Serializable {
         return true;
     }
 
+    private boolean searchForDuplicatedLogin(String toCompare) {
+        for (Person client : clients) {
+            if (Objects.equals(toCompare, client.getLogin())) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private boolean searchForDuplicatedNrKonta(String toCompare) {
+        for (Person client : clients) {
+            if (Objects.equals(toCompare, client.getNrKonta())) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public void generateLogin() {
         Random rand = new Random();
+        String tempLogin = "";
 
-        StringBuffer loginBuffer = new StringBuffer();
-        loginBuffer.append("client");
-        loginBuffer.append(rand.nextInt(9000) + 1000);
-        login = loginBuffer.toString();
+        do {
+            StringBuffer loginBuffer = new StringBuffer();
+            loginBuffer.append("client");
+            loginBuffer.append(rand.nextInt(9000) + 1000);
+            tempLogin = loginBuffer.toString();
+        } while(!searchForDuplicatedLogin(tempLogin));
+
+        login = tempLogin;
     }
 
     public void generateAccountNumber() {
         Random rand = new Random();
+        String tempAccountNumber = "";
 
-        StringBuilder accountNumberBuf = new StringBuilder();
-        for(int i = 0; i < 26; i++) {
-            accountNumberBuf.append(rand.nextInt(10));
-        }
-        nrKonta = accountNumberBuf.toString();
+        do {
+            StringBuilder accountNumberBuf = new StringBuilder();
+            for(int i = 0; i < 26; i++) {
+                accountNumberBuf.append(rand.nextInt(10));
+            }
+            tempAccountNumber = accountNumberBuf.toString();
+        } while(!searchForDuplicatedNrKonta(tempAccountNumber));
+
+        nrKonta = tempAccountNumber;
     }
 
     public void generatePass() {
         Random rand = new Random();
 
-        int charLeftLimit = 48;
-        int charRightLimit = 122;
-        int passwordLength = 4;
+        String charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        int passwordLength = 8;
         StringBuilder buffer = new StringBuilder(passwordLength);
         for(int i = 0; i < passwordLength; i++) {
-            int randomizedChar = rand.nextInt(charRightLimit);
-            if (randomizedChar < charLeftLimit) {
-                randomizedChar += charLeftLimit;
-            }
-            buffer.append((char)randomizedChar);
+            buffer.append(charset.charAt(rand.nextInt(charset.length())));
         }
         password = buffer.toString();
     }

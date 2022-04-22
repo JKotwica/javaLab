@@ -171,6 +171,35 @@ public class ClientController {
         return "client/ratyDoSplaty";
     }
 
+    @RequestMapping("/splataNajbliszejRaty")
+    public String splacRate(Model model) {
+
+        if(!loggedClientRaty.isEmpty()) {
+            loggedClient.setPersonOperationIterator(loggedClient.getPersonOperationIterator() + 1);
+            operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 7, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() + loggedClientRaty.get(0).getWartoscRaty(), loggedClientRaty.get(0).getWartoscRaty(), loggedClient.getStanKonta(), loggedClient.getPersonCreditsIterator()));
+            loggedClient.setPozostaloDoSplaty(loggedClient.getPozostaloDoSplaty() - loggedClientRaty.get(0).getWartoscRaty());
+            loggedClient.setStanKonta(loggedClient.getStanKonta() - loggedClientRaty.get(0).getWartoscRaty());
+
+            if(loggedClientRaty.get(0).getWartoscRaty() <= loggedClient.getStanKonta()) {
+                for (CreditsHistory rataKredytu : creditsHistory) {
+                    if (Objects.equals(loggedClientRaty.get(0), rataKredytu)) {
+                        creditsHistory.remove(rataKredytu);
+                        loggedClientRaty.remove(0);
+                        break;
+                    }
+                }
+            }
+        }
+
+        serializeCreditsFile();
+        serializeClientsFile();
+        serializeOperationsHistoryFile();
+
+        model.addAttribute("clientRaty", loggedClientRaty);
+
+        return "client/ratyDoSplaty";
+    }
+
     @RequestMapping("/logout")
     public String logoutClient() {
 

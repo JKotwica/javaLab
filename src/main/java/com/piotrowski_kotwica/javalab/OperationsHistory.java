@@ -5,7 +5,7 @@ import java.util.Date;
 
 public class OperationsHistory implements Serializable {
     private String accountLogin;
-    // 0-wpłata z banku, 1-przelew wychodzący, 2-przelew przychodzący, 3-zmiana hasła, 4-zresetowanie hasła, 5-utworzenie konta, 6-wzięcie kredytu
+    // 0-wpłata z banku, 1-przelew wychodzący, 2-przelew przychodzący, 3-zmiana hasła, 4-zresetowanie hasła, 5-utworzenie konta, 6-wzięcie kredytu, 7-spłata raty
     private int operationType;
     private int operationNumber;
     private Date operationDate = new Date();
@@ -142,6 +142,7 @@ public class OperationsHistory implements Serializable {
             case 4 -> "Operacja numer: " + operationNumber + ". Data operacji: " + operationDate + ". Zresetowano hasło";
             case 5 -> "Operacja numer: " + operationNumber + ". Data operacji: " + operationDate + ". Utworzono konto";
             case 6 -> "Operacja numer: " + operationNumber + ". Data operacji: " + operationDate + ". Udzielono kredytu w wysokości " + kwota + ". Stan konta przed udzieleniem kredytu: " + stanKontaPrzed + ". Stan konta po udzieleniu kredytu: " + stanKontaPo;
+            case 7 -> "Operacja numer: " + operationNumber + ". Data operacji: " + operationDate + ". Spłacono ratę kredytu numer " + idKredytu + " w wysokości " + kwota + ". Stan konta przed spłatą raty: " + stanKontaPrzed + ". Stan konta po spłacie raty: " + stanKontaPo;
             default -> "";
         };
     }
