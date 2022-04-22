@@ -1,0 +1,55 @@
+package com.piotrowski_kotwica.javalab;
+
+import java.io.Serializable;
+import java.util.Date;
+
+public class CreditsHistory implements Serializable {
+    private String accountLogin;
+    private int creditNumber;
+    private Double wartoscRaty;
+    private Date terminSplaty = new Date();
+
+    public CreditsHistory(String accountLogin, int creditNumber, Double wartoscRaty, Date terminSplaty) {
+        this.accountLogin = accountLogin;
+        this.creditNumber = creditNumber;
+        this.wartoscRaty = wartoscRaty;
+        this.terminSplaty = terminSplaty;
+    }
+
+    public String getAccountLogin() {
+        return accountLogin;
+    }
+
+    public void setAccountLogin(String accountLogin) {
+        this.accountLogin = accountLogin;
+    }
+
+    public int getCreditNumber() {
+        return creditNumber;
+    }
+
+    public void setCreditNumber(int creditNumber) {
+        this.creditNumber = creditNumber;
+    }
+
+    public Double getWartoscRaty() {
+        return wartoscRaty;
+    }
+
+    public void setWartoscRaty(Double wartoscRaty) {
+        this.wartoscRaty = wartoscRaty;
+    }
+
+    public Date getTerminSplaty() {
+        return terminSplaty;
+    }
+
+    public void setTerminSplaty(Date terminSplaty) {
+        this.terminSplaty = terminSplaty;
+    }
+
+    @Override
+    public String toString() {
+        return "Rata kredytu numer: " + creditNumber + ". Wysokość raty: " + wartoscRaty + ". Termin spłaty: " + terminSplaty;
+    }
+}

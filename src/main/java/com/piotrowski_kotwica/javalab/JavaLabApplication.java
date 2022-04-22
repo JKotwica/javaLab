@@ -11,8 +11,10 @@ public class JavaLabApplication {
 
     private static final String pathToListFile = "data\\clients.data";
     private static final String pathToHistoryFile = "data\\history.data";
+    private static final String pathToCreditsFile = "data\\credits.data";
     public static ArrayList<Person> clients = new ArrayList<>();
     public static ArrayList<OperationsHistory> operationsHistory = new ArrayList<>();
+    public static ArrayList<CreditsHistory> creditsHistory = new ArrayList<>();
     public static WalutaConverter walutaConverter = new WalutaConverter();
 
     public static boolean serializeClientsFile() {
@@ -127,10 +129,67 @@ public class JavaLabApplication {
         return true;
     }
 
+    public static boolean serializeCreditsFile() {
+        try {
+            FileOutputStream fos = new FileOutputStream(pathToCreditsFile);
+            ObjectOutputStream oos = new ObjectOutputStream(fos);
+            oos.writeObject(creditsHistory);
+            oos.close();
+            fos.close();
+        }
+        catch (IOException ioe) {
+            ioe.printStackTrace();
+        }
+
+        return true;
+    }
+
+    public static boolean deserializeCreditsFile() {
+        try {
+            FileInputStream fis = new FileInputStream(pathToCreditsFile);
+            ObjectInputStream ois = new ObjectInputStream(fis);
+
+            creditsHistory = (ArrayList) ois.readObject();
+
+            ois.close();
+            fis.close();
+        }
+        catch (EOFException eof) {
+            System.out.println("Plik z ratami kredytów jest pusty");
+            return false;
+        }
+        catch (FileNotFoundException fnf) {
+            System.out.println("Plik z ratami kredytów nie istnieje. Zostanie utworzony");
+
+            try {
+                File file = new File(pathToCreditsFile);
+                file.createNewFile();
+            }
+            catch (IOException ioe) {
+                ioe.printStackTrace();
+                return false;
+            }
+
+            return false;
+        }
+        catch (IOException ioe) {
+            ioe.printStackTrace();
+            return false;
+        }
+        catch (ClassNotFoundException c) {
+            System.out.println("Class not found");
+            c.printStackTrace();
+            return false;
+        }
+
+        return true;
+    }
+
     public static void main(String[] args) {
         SpringApplication.run(JavaLabApplication.class, args);
-        deserializeClientsFile();
 
+        deserializeClientsFile();
         deserializeOperationsHistoryFile();
+        deserializeCreditsFile();
     }
 }

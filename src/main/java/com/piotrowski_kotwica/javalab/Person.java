@@ -21,9 +21,11 @@ public class Person implements Serializable {
     private String nrKonta;
 
     private int personOperationIterator = 0;
+    private int personCreditsIterator = 0;
 
     private int waluta = 0;
     private double stanKonta;
+    private double pozostaloDoSplaty;
 
     private String errorText;
 
@@ -36,6 +38,22 @@ public class Person implements Serializable {
 
     public void setPersonOperationIterator(int personOperationIterator) {
         this.personOperationIterator = personOperationIterator;
+    }
+
+    public int getPersonCreditsIterator() {
+        return personCreditsIterator;
+    }
+
+    public void setPersonCreditsIterator(int personCreditsIterator) {
+        this.personCreditsIterator = personCreditsIterator;
+    }
+
+    public double getPozostaloDoSplaty() {
+        return pozostaloDoSplaty;
+    }
+
+    public void setPozostaloDoSplaty(double pozostaloDoSplaty) {
+        this.pozostaloDoSplaty = pozostaloDoSplaty;
     }
 
     public String getNrKonta() {

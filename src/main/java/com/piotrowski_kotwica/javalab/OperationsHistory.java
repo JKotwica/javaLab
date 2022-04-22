@@ -5,7 +5,7 @@ import java.util.Date;
 
 public class OperationsHistory implements Serializable {
     private String accountLogin;
-    // 0-wpłata z banku, 1-przelew wychodzący, 2-przelew przychodzący, 3-zmiana hasła, 4-zresetowanie hasła, 5-utworzenie konta
+    // 0-wpłata z banku, 1-przelew wychodzący, 2-przelew przychodzący, 3-zmiana hasła, 4-zresetowanie hasła, 5-utworzenie konta, 6-wzięcie kredytu
     private int operationType;
     private int operationNumber;
     private Date operationDate = new Date();
@@ -17,6 +17,9 @@ public class OperationsHistory implements Serializable {
 
     // dla przelewów
     private String numerKonta;
+
+    // dla kredytów
+    private int idKredytu;
 
     // konstruktor dla wpłaty
     OperationsHistory(String accountLogin, int operationType, int operationNumber, Double stanKontaPrzed, Double kwota, Double stanKontaPo) {
@@ -46,6 +49,24 @@ public class OperationsHistory implements Serializable {
         this.operationNumber = operationNumber;
     }
 
+    // konstruktor dla kredytów
+    OperationsHistory(String accountLogin, int operationType, int operationNumber, Double stanKontaPrzed, Double kwota, Double stanKontaPo, int idKredytu) {
+        this.accountLogin = accountLogin;
+        this.operationType = operationType;
+        this.operationNumber = operationNumber;
+        this.stanKontaPrzed = stanKontaPrzed;
+        this.kwota = kwota;
+        this.stanKontaPo = stanKontaPo;
+        this.idKredytu = idKredytu;
+    }
+
+    public int getIdKredytu() {
+        return idKredytu;
+    }
+
+    public void setIdKredytu(int idKredytu) {
+        this.idKredytu = idKredytu;
+    }
 
     public Date getOperationDate() {
         return operationDate;
@@ -120,6 +141,7 @@ public class OperationsHistory implements Serializable {
             case 3 -> "Operacja numer: " + operationNumber + ". Data operacji: " + operationDate + ". Zmieniono hasło";
             case 4 -> "Operacja numer: " + operationNumber + ". Data operacji: " + operationDate + ". Zresetowano hasło";
             case 5 -> "Operacja numer: " + operationNumber + ". Data operacji: " + operationDate + ". Utworzono konto";
+            case 6 -> "Operacja numer: " + operationNumber + ". Data operacji: " + operationDate + ". Udzielono kredytu w wysokości " + kwota + ". Stan konta przed udzieleniem kredytu: " + stanKontaPrzed + ". Stan konta po udzieleniu kredytu: " + stanKontaPo;
             default -> "";
         };
     }

@@ -1,6 +1,5 @@
 package com.piotrowski_kotwica.javalab;
 
-import org.springframework.boot.Banner;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -9,6 +8,7 @@ import org.springframework.web.servlet.ModelAndView;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Objects;
 
 import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
@@ -17,6 +17,7 @@ import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
 public class StaffController implements Serializable {
 
     Person temp = null;
+    GrantCredit grantCreditObject = null;
     ArrayList<OperationsHistory> personHistory = new ArrayList<>();
 
     @RequestMapping("/addNewAccount")
@@ -101,7 +102,7 @@ public class StaffController implements Serializable {
     }
 
     @RequestMapping("/grantCredit")
-    public String grantCredit(@RequestParam("id") String id, Model model) {
+    public ModelAndView grantCredit(@RequestParam("id") String id, Model model) {
 
         for (Person client : clients) {
             if (Objects.equals(id, client.getLogin())) {
@@ -111,33 +112,35 @@ public class StaffController implements Serializable {
             }
         }
 
-        GrantCredit grantCredit = new GrantCredit();
+        grantCreditObject = new GrantCredit();
 
-        model.addAttribute("grantCreditObject", grantCredit);
+        //model.addAttribute("grantCreditObject", grantCreditObject);
 
-        return "staff/grantCredit";
+        return new ModelAndView ("staff/grantCredit", "grantCreditObject", grantCreditObject);
     }
 
     @RequestMapping(value = "/sendGrantCreditRequest", params = "grantCredit")
-    public ModelAndView sendGrantCreditRequest(@ModelAttribute GrantCredit grantCreditObject) {
+    public ModelAndView sendGrantCreditRequest(@ModelAttribute GrantCredit grantCreditObject, Model model) {
 
         long dateDifference = System.currentTimeMillis() - temp.getDataUrodzenia().getTime();
         Calendar tempCal = Calendar.getInstance();
         tempCal.setTimeInMillis(dateDifference);
         int years = tempCal.get(Calendar.YEAR) - 1970;
         grantCreditObject.setWiek(years);
+        grantCreditObject.setRatyInne(temp.getPozostaloDoSplaty());
 
         grantCreditObject.calculate();
+        //model.addAttribute("grantCreditObject", grantCreditObject);
 
         if(grantCreditObject.getPercentageRisk() > 75) {
             return new ModelAndView("staff/grantCredit", "grantCreditObject", grantCreditObject);
         }
 
-        return new ModelAndView("staff/confirmateCredit");
+        return new ModelAndView("staff/confirmateCredit", "grantCreditObject", grantCreditObject);
     }
 
     @RequestMapping(value = "/sendGrantCreditRequest", params = "calculateRisk")
-    public ModelAndView analizeRiskcResult(@ModelAttribute GrantCredit grantCreditObject) {
+    public ModelAndView analizeRiskcResult(@ModelAttribute GrantCredit grantCreditObject, Model model) {
 
         // to inaczej rozwiązać, bo zduplikowany kod
         long dateDifference = System.currentTimeMillis() - temp.getDataUrodzenia().getTime();
@@ -145,26 +148,51 @@ public class StaffController implements Serializable {
         tempCal.setTimeInMillis(dateDifference);
         int years = tempCal.get(Calendar.YEAR) - 1970;
         grantCreditObject.setWiek(years);
+        grantCreditObject.setRatyInne(temp.getPozostaloDoSplaty());
 
         grantCreditObject.calculate();
+        //model.addAttribute("grantCreditObject", grantCreditObject);
 
         return new ModelAndView("staff/grantCredit", "grantCreditObject", grantCreditObject);
     }
 
     @RequestMapping(value = "/confirmateCredit")
-    public String confirmationCreditScreen(@ModelAttribute GrantCredit grantCreditObject) {
+    public ModelAndView confirmationCreditScreen(@ModelAttribute GrantCredit grantCreditObject, Model model) {
 
-        return "staff/confirmateCredit";
-        //return new ModelAndView("staff/confirmateCredit", "grantCreditObject", grantCreditObject);
+        //model.addAttribute("grantCreditObject", grantCreditObject);
+
+        return new ModelAndView("staff/confirmateCredit", "grantCreditObject", grantCreditObject);
     }
 
     @RequestMapping(value = "/authorizeCredit")
-    public String authorizeCredit(@ModelAttribute GrantCredit grantCreditObject) {
+    public ModelAndView authorizeCredit(@ModelAttribute GrantCredit grantCreditObject, Model model) {
 
         // zapisz kredyt, wydaj pieniądze
+        temp.setPozostaloDoSplaty(grantCreditObject.getWnioskowanaKwota());
+        temp.setStanKonta(temp.getStanKonta() + grantCreditObject.getWnioskowanaKwota());
+        temp.setPersonCreditsIterator(temp.getPersonCreditsIterator() + 1);
+        temp.setPersonOperationIterator(temp.getPersonOperationIterator() + 1);
+        operationsHistory.add(new OperationsHistory(temp.getLogin(), 6, temp.getPersonOperationIterator(), temp.getStanKonta() - grantCreditObject.getWnioskowanaKwota(), grantCreditObject.getWnioskowanaKwota(), temp.getStanKonta(), temp.getPersonCreditsIterator()));
 
-        return "staff/confirmateCredit";
-        //return new ModelAndView("staff/confirmateCredit", "grantCreditObject", grantCreditObject);
+        // obliczanie i zapis rat
+        int iloscRat = grantCreditObject.getOkresSplaty() * 12;
+        Double wysokoscRaty = grantCreditObject.getWnioskowanaKwota() / iloscRat;
+        Date dataSplaty = new Date();
+        Calendar tempCalendar = Calendar.getInstance();
+        tempCalendar.setTime(dataSplaty);
+
+        for(int i = 0; i < iloscRat; i++) {
+            creditsHistory.add(new CreditsHistory(temp.getLogin(), temp.getPersonCreditsIterator(), wysokoscRaty, dataSplaty));
+
+            tempCalendar.add(Calendar.MONTH, 1);
+            dataSplaty = tempCalendar.getTime();
+        }
+
+        serializeCreditsFile();
+        serializeClientsFile();
+        serializeOperationsHistoryFile();
+
+        return new ModelAndView("staff/confirmateCredit", "grantCreditObject", grantCreditObject);
     }
 
     @RequestMapping("/resetUserPassword")
