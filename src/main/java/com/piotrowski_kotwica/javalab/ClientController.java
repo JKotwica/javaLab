@@ -18,6 +18,7 @@ public class ClientController {
 
     Person loggedClient;
     ArrayList<OperationsHistory> loggedClientHistory = new ArrayList<>();
+    ArrayList<CreditsHistory> loggedClientRaty = new ArrayList<>();
 
     private boolean authenticateClient(LoginData loginData) {
         for(Person client : clients) {
@@ -152,6 +153,22 @@ public class ClientController {
         model.addAttribute("accountHistory", loggedClientHistory);
 
         return "client/accountHistory";
+    }
+
+    @RequestMapping("/ratyDoSplaty")
+    public String showRatyDoSplaty(Model model) {
+
+        loggedClientRaty.clear();
+
+        for (CreditsHistory rataKredytu : creditsHistory) {
+            if (Objects.equals(loggedClient.getLogin(), rataKredytu.getAccountLogin())) {
+                loggedClientRaty.add(rataKredytu);
+            }
+        }
+
+        model.addAttribute("clientRaty", loggedClientRaty);
+
+        return "client/ratyDoSplaty";
     }
 
     @RequestMapping("/logout")

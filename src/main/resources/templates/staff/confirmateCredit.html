@@ -6,17 +6,8 @@
 </head>
 <body>
 
-<div th:if="${#httpServletRequest.requestURI == '/sendGrantCreditRequest'}">
-    <h3>Czy na pewno chcesz udzielić kredytu?</h3>
-    <form th:action="@{/authorizeCredit}" th:object="${grantCreditObject}" method="post">
-        <p><input type="submit" value="Tak"></p>
-        <button><a th:href="@{/staffOnly}">Nie</a></button>
-    </form>
-</div>
-<div th:if="${#httpServletRequest.requestURI == '/authorizeCredit'}">
-    <h2>Udzielono kredytu</h2>
-    <button><a th:href="@{/staffOnly}">Powrót do panelu pracownika</a></button>
-</div>
+<h2>Udzielono kredytu</h2>
+<button><a th:href="@{/staffOnly}">Powrót do panelu pracownika</a></button>
 
 </body>
 </html>

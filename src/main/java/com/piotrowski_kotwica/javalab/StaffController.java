@@ -17,7 +17,6 @@ import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
 public class StaffController implements Serializable {
 
     Person temp = null;
-    GrantCredit grantCreditObject = null;
     ArrayList<OperationsHistory> personHistory = new ArrayList<>();
 
     @RequestMapping("/addNewAccount")
@@ -101,27 +100,7 @@ public class StaffController implements Serializable {
         return "staff/clientHistory";
     }
 
-    @RequestMapping("/grantCredit")
-    public ModelAndView grantCredit(@RequestParam("id") String id, Model model) {
-
-        for (Person client : clients) {
-            if (Objects.equals(id, client.getLogin())) {
-                temp = client;
-                //model.addAttribute("client", temp);
-                break;
-            }
-        }
-
-        grantCreditObject = new GrantCredit();
-
-        //model.addAttribute("grantCreditObject", grantCreditObject);
-
-        return new ModelAndView ("staff/grantCredit", "grantCreditObject", grantCreditObject);
-    }
-
-    @RequestMapping(value = "/sendGrantCreditRequest", params = "grantCredit")
-    public ModelAndView sendGrantCreditRequest(@ModelAttribute GrantCredit grantCreditObject, Model model) {
-
+    public void validateData(GrantCredit grantCreditObject) {
         long dateDifference = System.currentTimeMillis() - temp.getDataUrodzenia().getTime();
         Calendar tempCal = Calendar.getInstance();
         tempCal.setTimeInMillis(dateDifference);
@@ -130,43 +109,9 @@ public class StaffController implements Serializable {
         grantCreditObject.setRatyInne(temp.getPozostaloDoSplaty());
 
         grantCreditObject.calculate();
-        //model.addAttribute("grantCreditObject", grantCreditObject);
-
-        if(grantCreditObject.getPercentageRisk() > 75) {
-            return new ModelAndView("staff/grantCredit", "grantCreditObject", grantCreditObject);
-        }
-
-        return new ModelAndView("staff/confirmateCredit", "grantCreditObject", grantCreditObject);
     }
 
-    @RequestMapping(value = "/sendGrantCreditRequest", params = "calculateRisk")
-    public ModelAndView analizeRiskcResult(@ModelAttribute GrantCredit grantCreditObject, Model model) {
-
-        // to inaczej rozwiązać, bo zduplikowany kod
-        long dateDifference = System.currentTimeMillis() - temp.getDataUrodzenia().getTime();
-        Calendar tempCal = Calendar.getInstance();
-        tempCal.setTimeInMillis(dateDifference);
-        int years = tempCal.get(Calendar.YEAR) - 1970;
-        grantCreditObject.setWiek(years);
-        grantCreditObject.setRatyInne(temp.getPozostaloDoSplaty());
-
-        grantCreditObject.calculate();
-        //model.addAttribute("grantCreditObject", grantCreditObject);
-
-        return new ModelAndView("staff/grantCredit", "grantCreditObject", grantCreditObject);
-    }
-
-    @RequestMapping(value = "/confirmateCredit")
-    public ModelAndView confirmationCreditScreen(@ModelAttribute GrantCredit grantCreditObject, Model model) {
-
-        //model.addAttribute("grantCreditObject", grantCreditObject);
-
-        return new ModelAndView("staff/confirmateCredit", "grantCreditObject", grantCreditObject);
-    }
-
-    @RequestMapping(value = "/authorizeCredit")
-    public ModelAndView authorizeCredit(@ModelAttribute GrantCredit grantCreditObject, Model model) {
-
+    public void authorizeCredit(GrantCredit grantCreditObject) {
         // zapisz kredyt, wydaj pieniądze
         temp.setPozostaloDoSplaty(grantCreditObject.getWnioskowanaKwota());
         temp.setStanKonta(temp.getStanKonta() + grantCreditObject.getWnioskowanaKwota());
@@ -191,8 +136,48 @@ public class StaffController implements Serializable {
         serializeCreditsFile();
         serializeClientsFile();
         serializeOperationsHistoryFile();
+    }
 
-        return new ModelAndView("staff/confirmateCredit", "grantCreditObject", grantCreditObject);
+    @RequestMapping("/grantCredit")
+    public ModelAndView grantCredit(@RequestParam("id") String id, Model model) {
+
+        for (Person client : clients) {
+            if (Objects.equals(id, client.getLogin())) {
+                temp = client;
+                break;
+            }
+        }
+
+        GrantCredit grantCreditObject = new GrantCredit();
+
+        return new ModelAndView ("staff/grantCredit", "grantCreditObject", grantCreditObject);
+    }
+
+    @RequestMapping(value = "/sendGrantCreditRequest", params = "grantCredit")
+    public ModelAndView sendGrantCreditRequest(@ModelAttribute GrantCredit grantCreditObject, Model model) {
+
+        validateData(grantCreditObject);
+
+        if(grantCreditObject.getPercentageRisk() > 75) {
+            return new ModelAndView("staff/grantCredit", "grantCreditObject", grantCreditObject);
+        }
+
+        authorizeCredit(grantCreditObject);
+        return new ModelAndView("staff/confirmateCredit");
+    }
+
+    @RequestMapping(value = "/sendGrantCreditRequest", params = "calculateRisk")
+    public ModelAndView analizeRiskcResult(@ModelAttribute GrantCredit grantCreditObject, Model model) {
+
+        validateData(grantCreditObject);
+
+        return new ModelAndView("staff/grantCredit", "grantCreditObject", grantCreditObject);
+    }
+
+    @RequestMapping(value = "/confirmateCredit")
+    public String showConfirmationScreen() {
+
+        return "staff/confirmateCredit";
     }
 
     @RequestMapping("/resetUserPassword")

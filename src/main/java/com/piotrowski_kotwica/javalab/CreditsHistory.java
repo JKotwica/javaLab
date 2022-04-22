@@ -1,13 +1,16 @@
 package com.piotrowski_kotwica.javalab;
 
 import java.io.Serializable;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class CreditsHistory implements Serializable {
     private String accountLogin;
     private int creditNumber;
     private Double wartoscRaty;
-    private Date terminSplaty = new Date();
+    private Date terminSplaty;
+
+    SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy");
 
     public CreditsHistory(String accountLogin, int creditNumber, Double wartoscRaty, Date terminSplaty) {
         this.accountLogin = accountLogin;
@@ -50,6 +53,7 @@ public class CreditsHistory implements Serializable {
 
     @Override
     public String toString() {
-        return "Rata kredytu numer: " + creditNumber + ". Wysokość raty: " + wartoscRaty + ". Termin spłaty: " + terminSplaty;
+        String terminSplatyString = dateFormat.format(terminSplaty);
+        return "Rata kredytu numer: " + creditNumber + ". Wysokość raty: " + wartoscRaty + ". Termin spłaty: " + terminSplatyString;
     }
 }
