@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PPJK Bank</title>
+</head>
+<body>
+
+<h1>Witamy w panelu logowania do banku</h1>
+<form th:action="@{/staffOnly}" th:object="${loginData}" method="post">
+    <p>Login: <input type="text" th:field="*{login}"></p>
+    <p>Hasło: <input type="password" th:field="*{password}"></p>
+    <p><input type="submit" value="Zaloguj"></p>
+</form>
+
+<div th:if="${!loginData.isOk()}">
+    <h3>
+        <p th:text="${loginData.errorInfo}"></p>
+    </h3>
+</div>
+
+<button><a th:href="@{/}">Strona główna</a></button>
+
+</body>
+</html>

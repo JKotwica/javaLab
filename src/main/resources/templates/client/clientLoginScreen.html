@@ -9,7 +9,7 @@
 <h1>Witamy w panelu logowania do banku</h1>
 <form th:action="@{/clientZone}" th:object="${loginData}" method="post">
     <p>Login: <input type="text" th:field="*{login}"></p>
-    <p>Hasło: <input type="text" th:field="*{password}"></p>
+    <p>Hasło: <input type="password" th:field="*{password}"></p>
     <p><input type="submit" value="Zaloguj"></p>
 </form>
 

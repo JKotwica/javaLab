@@ -27,9 +27,4 @@ public class ApplicationController {
         zdolnoscCalculator.calculate();
         return "calculateZdolnosc";
     }
-
-    @GetMapping("/staffOnly")
-    public String goStaffPanel(Model model) {
-        return "staff/staffOnly";
-    }
 }

@@ -27,13 +27,12 @@ public class ClientController {
             }
         }
 
-        // to tak tymczasowo - potem zmienić, bo ułatwiłoby zgadywanie hasła
         if(loggedClient == null) {
-            loginData.errorInfo = "Błędny login.";
+            loginData.errorInfo = "Błędne dane logowania.";
             return false;
         }
         if(!Objects.equals(loginData.getPassword(), loggedClient.getPassword())) {
-            loginData.errorInfo = "Błędne hasło.";
+            loginData.errorInfo = "Błędne dane logowania.";
             return false;
         } else {
             return true;

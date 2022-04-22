@@ -16,8 +16,35 @@ import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
 @Controller
 public class StaffController implements Serializable {
 
+    boolean staffLogged = false;
     Person temp = null;
     ArrayList<OperationsHistory> personHistory = new ArrayList<>();
+
+    @GetMapping("/staffLoginScreen")
+    public String goStaffLoginPanel(Model model) {
+        LoginData loginData = new LoginData();
+        model.addAttribute("loginData", loginData);
+        return "staff/staffLoginScreen";
+    }
+
+    @RequestMapping("/staffOnly")
+    public ModelAndView clientZone(@ModelAttribute("loginData") LoginData loginData) {
+
+        if(!staffLogged) {
+            if(Objects.equals(loginData.getLogin(), "admin") && Objects.equals(loginData.getPassword(), "password")) {
+                loginData.setOk(true);
+                staffLogged = true;
+                return new ModelAndView("staff/staffOnly");
+            }
+
+            loginData.setOk(false);
+            loginData.errorInfo = "Błędne dane logowania";
+
+            return new ModelAndView("staff/staffLoginScreen");
+        }
+
+        return new ModelAndView("staff/staffOnly");
+    }
 
     @RequestMapping("/addNewAccount")
     public String addNewClient(Model model) {
@@ -205,5 +232,13 @@ public class StaffController implements Serializable {
         serializeOperationsHistoryFile();
 
         return new ModelAndView("staff/resetUserPassword", "client", temp);
+    }
+
+    @RequestMapping("/logoutStaff")
+    public String logoutStaff() {
+
+        staffLogged = false;
+
+        return "main";
     }
 }
