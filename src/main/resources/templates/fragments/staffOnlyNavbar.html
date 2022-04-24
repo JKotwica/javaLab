@@ -1,0 +1,28 @@
+<nav th:fragment="staffOnlyNavbar" class="navbar navbar-expand-sm bg-dark navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Panel pracownika banku</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Strona główna</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/chargeAccount}">Wpłata na konto klienta</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/addNewAccount}">Dodaj nowego klienta</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/clientsList}">Lista klientów</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/logoutStaff}">Wyloguj</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

@@ -1,24 +1,41 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
     <title>PPJK Bank</title>
+    <th:block th:include="fragments/documentHeader :: documentHeader">
+    </th:block>
 </head>
 <body>
 
-<tr th:each="client: ${clients}">
-    <p>Imię: <td th:text="*{client.imie}"></td>
-    <p>Nazwisko: <td th:text="*{client.nazwisko}"></td>
-    <p>Numer konta: <td th:text="*{client.nrKonta}"></td>
-    <p>Stan konta: <td th:text="*{client.stanKonta} + ' ' + *{client.getWalutaName}"></td><br />
-    <button><a th:href="@{'/userHistory?id=' + ${client.login}}">Historia transakcji</a></button>
-    <button><a th:href="@{'/grantCredit?id=' + ${client.login}}">Udziel kredytu</a></button>
-    <button><a th:href="@{'/resetUserPassword?id=' + ${client.login}}">Zmiana hasła</a></button>
-    <p>============================</p>
-</tr>
+<nav th:include="fragments/staffOnlyNavbar :: staffOnlyNavbar" class="navbar navbar-expand-sm bg-dark navbar-dark">
+</nav>
 
-<button><a th:href="@{/staffOnly}">Powrót do panelu pracownika</a></button>
-<button><a th:href="@{/}">Strona główna</a></button>
+<div class="container">
+
+    <h3 class="mt-3">Lista klientów:</h3>
+    <table class="table table-dark table-striped">
+        <tr>
+            <td>Imię:</td>
+            <td>Nazwisko:</td>
+            <td>Numer konta:</td>
+            <td>Stan konta:</td>
+            <td>Akcja:</td>
+        </tr>
+        <tr th:each="client: ${clients}">
+            <td th:text="*{client.imie}"></td>
+            <td th:text="*{client.nazwisko}"></td>
+             <td th:text="*{client.nrKonta}"></td>
+            <td th:text="*{client.stanKonta} + ' ' + *{client.getWalutaName}"></td>
+            <td><button class="btn btn-outline-secondary"><a class="text-light link-none-decoration" th:href="@{'/userHistory?id=' + ${client.login}}">Historia transakcji</a></button>
+            <button class="btn btn-outline-secondary"><a class="text-light link-none-decoration" th:href="@{'/grantCredit?id=' + ${client.login}}">Udziel kredytu</a></button>
+                <button class="btn btn-outline-secondary"><a class="text-light link-none-decoration" th:href="@{'/resetUserPassword?id=' + ${client.login}}">Zmiana hasła</a></button></td>
+        </tr>
+    </table>
+
+    <div class="mt-4 text-center text-muted"> Jakub Kotwica, Paweł Piotrowski - PŚk &copy; 2022 </div>
+</div>
+
+
 
 </body>
 </html>

@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
     <title>PPJK Bank</title>
+    <th:block th:include="fragments/documentHeader :: documentHeader">
+    </th:block>
 </head>
 <body>
 
-<h1>Witamy w panelu pracownika banku</h1>
-<button><a th:href="@{/chargeAccount}">Wpłata na konto klienta</a></button><br />
-<button><a th:href="@{/addNewAccount}">Dodaj nowego klienta</a></button><br />
-<button><a th:href="@{/clientsList}">Lista klientów</a></button><br />
-<button><a th:href="@{/logoutStaff}">Wyloguj</a></button>
-<button><a th:href="@{/}">Strona główna</a></button>
+<nav th:include="fragments/staffOnlyNavbar :: staffOnlyNavbar" class="navbar navbar-expand-sm bg-dark navbar-dark">
+</nav>
+
+<div class="container">
+    <h1 class="mt-3">Witamy w panelu pracownika banku</h1>
+    <button class="btn btn-lg"><a class="link-none-decoration" th:href="@{/chargeAccount}">Wpłata na konto klienta</a></button><br />
+    <button class="btn btn-lg"><a class="link-none-decoration" th:href="@{/addNewAccount}">Dodaj nowego klienta</a></button><br />
+    <button class="btn btn-lg"><a class="link-none-decoration" th:href="@{/clientsList}">Lista klientów</a></button><br />
+    <div class="mt-4 text-center text-muted"> Jakub Kotwica, Paweł Piotrowski - PŚk &copy; 2022 </div>
+</div>
 
 </body>
 </html>
