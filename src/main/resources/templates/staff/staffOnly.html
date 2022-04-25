@@ -15,7 +15,8 @@
     <button class="btn btn-lg"><a class="link-none-decoration" th:href="@{/chargeAccount}">Wpłata na konto klienta</a></button><br />
     <button class="btn btn-lg"><a class="link-none-decoration" th:href="@{/addNewAccount}">Dodaj nowego klienta</a></button><br />
     <button class="btn btn-lg"><a class="link-none-decoration" th:href="@{/clientsList}">Lista klientów</a></button><br />
-    <div class="mt-4 text-center text-muted"> Jakub Kotwica, Paweł Piotrowski - PŚk &copy; 2022 </div>
+    <footer th:include="fragments/footer :: footer">
+    </footer>
 </div>
 
 </body>

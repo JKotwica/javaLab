@@ -15,11 +15,11 @@
     <p>Wprowadź numer konta i przeliczoną kwotę:</p>
     <div class="w-25">
         <form th:action="@{/sendChargeRequest}" th:object="${transactionObject}" method="post">
-            <div class="row"><p class="col-sm-5 mt-2">Nr konta:</p> <input class="col my-2 mr-2" type="text" th:field="*{nrKonta}"></p></div>
-            <div class="row"><p class="col-sm-5 mt-2">Kwota wpłaty:</p> <input class="col my-2 mr-2" type="number" th:field="*{kwota}"></p></div>
-            <div class="row">
-                <label class="col-sm-5 mt-2" for="waluta">Waluta: </label>
-                <select class="col my-2 mr-2" name="waluta" id="waluta" th:field="*{waluta}">
+            <div class="d-flex"><p class="col-sm-4 mt-2">Nr konta:</p> <input class="col my-2 mr-2" type="text" th:field="*{nrKonta}"></p></div>
+            <div class="d-flex"><p class="col-sm-4 mt-2">Kwota wpłaty:</p> <input class="col my-2 mr-2" type="number" th:field="*{kwota}"></p></div>
+            <div class="d-flex">
+                <label class="col-sm-4 mt-2" for="waluta">Waluta: </label>
+                <select class="col my-2 mr-2 flex-fill" name="waluta" id="waluta" th:field="*{waluta}">
                     <option value="0" th:value="0">PLN</option>
                     <option value="1" th:value="1">EUR</option>
                     <option value="2" th:value="2">USD</option>
@@ -43,7 +43,8 @@
         </div>
     </div>
 
-    <div class="mt-4 text-center text-muted"> Jakub Kotwica, Paweł Piotrowski - PŚk &copy; 2022 </div>
+    <footer th:include="fragments/footer :: footer">
+    </footer>
 </div>
 
 </body>

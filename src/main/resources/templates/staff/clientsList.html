@@ -24,15 +24,16 @@
         <tr th:each="client: ${clients}">
             <td th:text="*{client.imie}"></td>
             <td th:text="*{client.nazwisko}"></td>
-             <td th:text="*{client.nrKonta}"></td>
+            <td th:text="*{client.nrKonta}"></td>
             <td th:text="*{client.stanKonta} + ' ' + *{client.getWalutaName}"></td>
-            <td><button class="btn btn-outline-secondary"><a class="text-light link-none-decoration" th:href="@{'/userHistory?id=' + ${client.login}}">Historia transakcji</a></button>
-            <button class="btn btn-outline-secondary"><a class="text-light link-none-decoration" th:href="@{'/grantCredit?id=' + ${client.login}}">Udziel kredytu</a></button>
-                <button class="btn btn-outline-secondary"><a class="text-light link-none-decoration" th:href="@{'/resetUserPassword?id=' + ${client.login}}">Zmiana hasła</a></button></td>
+            <td><button class="btn btn-sm btn-outline-secondary"><a class="text-light link-none-decoration" th:href="@{'/userHistory?id=' + ${client.login}}">Historia transakcji</a></button>
+            <button class="btn btn-sm btn-outline-secondary"><a class="text-light link-none-decoration" th:href="@{'/grantCredit?id=' + ${client.login}}">Udziel kredytu</a></button>
+                <button class="btn btn-sm btn-outline-secondary"><a class="text-light link-none-decoration" th:href="@{'/resetUserPassword?id=' + ${client.login}}">Zmiana hasła</a></button></td>
         </tr>
     </table>
 
-    <div class="mt-4 text-center text-muted"> Jakub Kotwica, Paweł Piotrowski - PŚk &copy; 2022 </div>
+    <footer th:include="fragments/footer :: footer">
+    </footer>
 </div>
 
 

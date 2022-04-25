@@ -13,29 +13,36 @@
 <div class="container">
     <h3 class="mt-3">Witamy w formularzu służącym do zakładania nowych kont klientów.</h3>
     <p>Wprowadź dane klienta:</p>
-    <form th:action="@{/sendAddRequest}" th:object="${newClient}" method="post">
-        <p>Imie: <input type="text" th:field="*{imie}"></p>
-        <p>Nazwisko: <input type="text" th:field="*{nazwisko}"></p>
-        <p>Data urodzenia: <input type="date" th:field="*{dataUrodzenia}"></p>
-        <p>PESEL: <input type="number" th:field="*{pesel}"></p>
-        <p>Miasto: <input type="text" th:field="*{miasto}"></p>
-        <p>Ulica: <input type="text" th:field="*{ulica}"></p>
-        <p>Nr domu: <input type="number" th:field="*{nrDomu}"></p>
-        <p>Nr mieszkania: <input type="number" th:field="*{nrMieszkania}"></p>
-        <p>
-            <label for="waluta">Waluta: </label>
-            <select name="waluta" id="waluta" th:field="*{waluta}">
-                <option value="0" th:value="0">PLN</option>
-                <option value="1" th:value="1">EUR</option>
-                <option value="2" th:value="2">USD</option>
-            </select>
-        </p>
+    <div class="w-25">
 
-        <div class="mt-3">
-            <input class="btn btn-primary" type="submit" value="Dodaj klienta">
-            <button class="btn btn-secondary"><a class="text-light link-none-decoration" th:href="@{/addNewAccount}">Resetuj</a></button>
-        </div>
-    </form>
+        <form th:action="@{/sendAddRequest}" th:object="${newClient}" method="post">
+            <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Imie:</p> <div class="col my-2"> <input type="text" th:field="*{imie}"></div></div>
+            <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Nazwisko:</p> <div class="col my-2"> <input type="text" th:field="*{nazwisko}"></div></div>
+            <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Data urodzenia:</p> <div class="col my-2"> <input class="flex-fill" type="date" th:field="*{dataUrodzenia}"></div></div>
+            <div class="d-flex"><p class="col-sm-4 mt-2 md-0">PESEL:</p> <div class="col my-2"> <input type="number" th:field="*{pesel}"></div></div>
+            <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Miasto:</p> <div class="col my-2"> <input type="text" th:field="*{miasto}"></div></div>
+            <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Ulica:</p> <div class="col my-2"> <input type="text" th:field="*{ulica}"></div></div>
+            <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Nr domu:</p> <div class="col my-2"> <input type="number" th:field="*{nrDomu}"></div></div>
+            <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Nr mieszkania:</p> <div class="col my-2"> <input type="number" th:field="*{nrMieszkania}"></div></div>
+            <div class="d-flex">
+                <label class="col-sm-4 mt-2 md-0" for="waluta">Waluta: </label>
+                <div class="col my-2">
+                <select class="flex-fill" name="waluta" id="waluta" th:field="*{waluta}">
+                    <option value="0" th:value="0">PLN</option>
+                    <option value="1" th:value="1">EUR</option>
+                    <option value="2" th:value="2">USD</option>
+                </select>
+                </div>
+            </div>
+
+            <div class="d-flex mt-3">
+                <input class="btn btn-primary" type="submit" value="Dodaj klienta">
+                <button class="btn btn-secondary ms-2"><a class="text-light link-none-decoration" th:href="@{/addNewAccount}">Resetuj</a></button>
+            </div>
+        </form>
+
+    </div>
+
 
     <div th:if="${#httpServletRequest.requestURI == '/sendAddRequest'}">
         <h3>
@@ -50,7 +57,8 @@
         </h3>
     </div>
 
-    <div class="mt-4 text-center text-muted"> Jakub Kotwica, Paweł Piotrowski - PŚk &copy; 2022 </div>
+    <footer th:include="fragments/footer :: footer">
+    </footer>
 </div>
 
 

@@ -15,7 +15,8 @@
         <button class="btn btn-primary m-2 w-25"><a class="text-light link-none-decoration" th:href="@{/staffLoginScreen}">Logowanie - pracownik</a></button><br />
         <button class="btn btn-success m-2 w-25"><a class="text-light link-none-decoration" th:href="@{/clientLoginScreen}">Logowanie - klient</a></button><br />
         <button class="btn btn-secondary m-2 w-25"><a class="text-light link-none-decoration" th:href="@{/calculateZdolnosc}">Obliczanie zdolności kredytyowej</a></button>
-        <div class="mt-4 text-center text-muted"> Jakub Kotwica, Paweł Piotrowski - PŚk &copy; 2022 </div>
+        <footer th:include="fragments/footer :: footer">
+        </footer>
     </div>
 
 </div>
