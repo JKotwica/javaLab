@@ -35,10 +35,14 @@
         <div th:if="${#httpServletRequest.requestURI == '/sendChargeRequest'}">
             <h3>
                 <div th:if="*{transactionObject.isSucceed}">
-                    <p class="text-success">Pomyślnie wpłacono pieniądze na konto klienta</p>
+                    <div class="alert alert-success">
+                        <strong>Sukces:</strong> <p>Pomyślnie wpłacono pieniądze na konto klienta</p>
+                    </div>
                 </div>
 
-                <p class="text-danger" th:text="*{transactionObject.errorText}"></p>
+                <div class="alert alert-danger">
+                    <strong>Błąd:</strong> <p th:text="*{transactionObject.errorText}"></p>
+                </div>
             </h3>
         </div>
     </div>

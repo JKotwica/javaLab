@@ -18,9 +18,9 @@
         </form>
 
         <div th:if="${!loginData.isOk()}">
-            <h3>
-                <p class="text-danger" style="font-size: 1.1rem" th:text="${loginData.errorInfo}"></p>
-            </h3>
+            <div class="alert alert-danger">
+                <p class="m-0" th:text="${loginData.errorInfo}"></p>
+            </div>
         </div>
 
         <button class="btn btn-secondary m-2 w-25"><a class="text-light link-none-decoration" th:href="@{/}">Strona główna</a></button>

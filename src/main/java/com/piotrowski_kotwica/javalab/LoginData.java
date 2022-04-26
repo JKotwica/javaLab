@@ -4,7 +4,7 @@ public class LoginData {
     private String login;
     private String password;
     public String errorInfo;
-    public boolean isOk = false;
+    public boolean isOk = true;
 
     public boolean isOk() {
         return isOk;

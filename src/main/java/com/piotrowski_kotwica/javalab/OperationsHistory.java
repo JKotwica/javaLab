@@ -132,6 +132,20 @@ public class OperationsHistory implements Serializable {
         this.numerKonta = numerKonta;
     }
 
+    public String getOperationDesc() {
+        return switch (operationType) {
+            case 0 -> "Wpłata. Wpłacono " + kwota + ". Stan konta przed wpłatą: " + stanKontaPrzed + ". Stan konta po wpłacie: " + stanKontaPo;
+            case 1 -> "Przelew wychodzący. Numer konta odbiorcy: " + numerKonta + ". Stan konta przed wykonaniem przelewu: " + stanKontaPrzed + ". Stan konta po wykonaniu przelewu: " + stanKontaPo;
+            case 2 -> "Przelew przychodzący. Numer konta nadawcy: " + numerKonta + ". Stan konta przed odebraniem przelewu: " + stanKontaPrzed + ". Stan konta po odebraniu przelewu: " + stanKontaPo;
+            case 3 -> "Zmieniono hasło";
+            case 4 -> "Zresetowano hasło";
+            case 5 -> "Utworzono konto";
+            case 6 -> "Udzielono kredytu w wysokości " + kwota + ". Stan konta przed udzieleniem kredytu: " + stanKontaPrzed + ". Stan konta po udzieleniu kredytu: " + stanKontaPo;
+            case 7 -> "Spłacono ratę kredytu numer " + idKredytu + " w wysokości " + kwota + ". Stan konta przed spłatą raty: " + stanKontaPrzed + ". Stan konta po spłacie raty: " + stanKontaPo;
+            default -> "";
+        };
+    }
+
     @Override
     public String toString() {
         return switch (operationType) {
