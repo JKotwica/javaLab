@@ -41,6 +41,9 @@ public class ClientController {
 
     @GetMapping("/clientLoginScreen")
     public String goClientLoginPanel(Model model) {
+
+        // tutaj też coś trzeba wymyślić, bo będąc zalogowanym można wejść na ekran logowania
+
         LoginData loginData = new LoginData();
         model.addAttribute("loginData", loginData);
         return "client/clientLoginScreen";
@@ -64,6 +67,12 @@ public class ClientController {
 
     @RequestMapping("/sendMoney")
     public ModelAndView chargeAccount(Model model) {
+
+        if(loggedClient == null) {
+            goClientLoginPanel(model);
+            return new ModelAndView("client/clientLoginScreen");
+        }
+
         Transaction transaction = new Transaction();
         transaction.setWaluta(loggedClient.getWaluta());
         //transaction.setWalutaName(loggedClient.getWalutaName());
@@ -75,7 +84,12 @@ public class ClientController {
 
     // tu ewidentnie potrzebny refactor
     @RequestMapping("/sendMoneyRequest")
-    public ModelAndView requestChargeAccount(@ModelAttribute("transactionObject") Transaction transaction) {
+    public ModelAndView requestChargeAccount(@ModelAttribute("transactionObject") Transaction transaction, Model model) {
+
+        if(loggedClient == null) {
+            goClientLoginPanel(model);
+            return new ModelAndView("client/clientLoginScreen");
+        }
 
         if(transaction.validadateKwota()) {
             for(Person client : clients) {
@@ -117,6 +131,10 @@ public class ClientController {
     @RequestMapping("/changePassword")
     public String resetUserPassword(Model model) {
 
+        if(loggedClient == null) {
+            return goClientLoginPanel(model);
+        }
+
         ChangePassword changePasswordObject = new ChangePassword();
 
         model.addAttribute("changePasswordObject", changePasswordObject);
@@ -125,7 +143,12 @@ public class ClientController {
     }
 
     @RequestMapping("/sendChangePasswordRequest")
-    public ModelAndView sendResetUserPasswordRequest(@ModelAttribute("changePasswordObject") ChangePassword changePasswordObject) {
+    public ModelAndView sendResetUserPasswordRequest(@ModelAttribute("changePasswordObject") ChangePassword changePasswordObject, Model model) {
+
+        if(loggedClient == null) {
+            goClientLoginPanel(model);
+            return new ModelAndView("client/clientLoginScreen");
+        }
 
         if(changePasswordObject.validateRequest(loggedClient.getLogin(), loggedClient.getPassword())) {
             loggedClient.setPassword(changePasswordObject.newPassword);
@@ -140,6 +163,10 @@ public class ClientController {
 
     @RequestMapping("/accountHistory")
     public String showUserHistory(Model model) {
+
+        if(loggedClient == null) {
+            return goClientLoginPanel(model);
+        }
 
         loggedClientHistory.clear();
 
@@ -157,6 +184,10 @@ public class ClientController {
     @RequestMapping("/ratyDoSplaty")
     public String showRatyDoSplaty(Model model) {
 
+        if(loggedClient == null) {
+            return goClientLoginPanel(model);
+        }
+
         loggedClientRaty.clear();
 
         for (CreditsHistory rataKredytu : creditsHistory) {
@@ -172,6 +203,10 @@ public class ClientController {
 
     @RequestMapping("/splataNajbliszejRaty")
     public String splacRate(Model model) {
+
+        if(loggedClient == null) {
+            return goClientLoginPanel(model);
+        }
 
         if(!loggedClientRaty.isEmpty()) {
             loggedClient.setPersonOperationIterator(loggedClient.getPersonOperationIterator() + 1);

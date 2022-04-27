@@ -28,7 +28,7 @@ public class StaffController implements Serializable {
     }
 
     @RequestMapping("/staffOnly")
-    public ModelAndView clientZone(@ModelAttribute("loginData") LoginData loginData) {
+    public ModelAndView staffZone(@ModelAttribute("loginData") LoginData loginData) {
 
         if(!staffLogged) {
             if(Objects.equals(loginData.getLogin(), "admin") && Objects.equals(loginData.getPassword(), "password")) {
@@ -48,6 +48,11 @@ public class StaffController implements Serializable {
 
     @RequestMapping("/addNewAccount")
     public String addNewClient(Model model) {
+
+        if(!staffLogged) {
+            return goStaffLoginPanel(model);
+        }
+
         Person newClient = new Person();
         model.addAttribute("newClient", newClient);
         return "staff/addNewAccount";
@@ -55,26 +60,40 @@ public class StaffController implements Serializable {
 
     @RequestMapping("/clientsList")
     public String clientsList(Model model) {
+
+        if(!staffLogged) {
+            return goStaffLoginPanel(model);
+        }
+
         model.addAttribute("clients", clients);
         return "staff/clientsList";
     }
 
     @RequestMapping("/chargeAccount")
     public String chargeAccount(Model model) {
-        Transaction transaction = new Transaction();
 
+        if(!staffLogged) {
+            return goStaffLoginPanel(model);
+        }
+
+        Transaction transaction = new Transaction();
         model.addAttribute("transactionObject", transaction);
 
         return "staff/chargeAccount";
     }
 
     @RequestMapping("/sendChargeRequest")
-    public ModelAndView requestChargeAccount(@ModelAttribute("transactionObject") Transaction transaction) {
+    public ModelAndView requestChargeAccount(@ModelAttribute("transactionObject") Transaction transaction, Model model) {
+
+        if(!staffLogged) {
+            goStaffLoginPanel(model);
+            return new ModelAndView ("staff/staffLoginScreen");
+        }
 
         if(transaction.validadateKwota()) {
             for(Person client : clients) {
                 if(Objects.equals(transaction.getNrKonta(), client.getNrKonta())) {
-                    double kwota = transaction.getKwota() * walutaConverter.convertWalutaToAnother(transaction.getWaluta(), transaction.getKwota(), client.getWaluta());
+                    double kwota = walutaConverter.convertWalutaToAnother(transaction.getWaluta(), transaction.getKwota(), client.getWaluta());
                     client.setStanKonta(client.getStanKonta() + kwota);
                     transaction.isSucceed = true;
                     client.setPersonOperationIterator(client.getPersonOperationIterator() + 1);
@@ -94,7 +113,12 @@ public class StaffController implements Serializable {
     }
 
     @RequestMapping("/sendAddRequest")
-    public String newClientValidate(@ModelAttribute("newClient") Person newClient) {
+    public String newClientValidate(@ModelAttribute("newClient") Person newClient, Model model) {
+
+        if(!staffLogged) {
+            return goStaffLoginPanel(model);
+        }
+
         if(newClient.validatePerson()) {
             clients.add(newClient);
             newClient.generateLogin();
@@ -113,6 +137,10 @@ public class StaffController implements Serializable {
 
     @RequestMapping("/userHistory")
     public String showUserHistory(@RequestParam("id") String id, Model model) {
+
+        if(!staffLogged) {
+            return goStaffLoginPanel(model);
+        }
 
         personHistory.clear();
 
@@ -168,6 +196,11 @@ public class StaffController implements Serializable {
     @RequestMapping("/grantCredit")
     public ModelAndView grantCredit(@RequestParam("id") String id, Model model) {
 
+        if(!staffLogged) {
+            goStaffLoginPanel(model);
+            return new ModelAndView ("staff/staffLoginScreen");
+        }
+
         for (Person client : clients) {
             if (Objects.equals(id, client.getLogin())) {
                 temp = client;
@@ -183,6 +216,11 @@ public class StaffController implements Serializable {
     @RequestMapping(value = "/sendGrantCreditRequest", params = "grantCredit")
     public ModelAndView sendGrantCreditRequest(@ModelAttribute GrantCredit grantCreditObject, Model model) {
 
+        if(!staffLogged) {
+            goStaffLoginPanel(model);
+            return new ModelAndView ("staff/staffLoginScreen");
+        }
+
         validateData(grantCreditObject);
 
         if(grantCreditObject.getPercentageRisk() > 75) {
@@ -195,6 +233,11 @@ public class StaffController implements Serializable {
 
     @RequestMapping(value = "/sendGrantCreditRequest", params = "calculateRisk")
     public ModelAndView analizeRiskcResult(@ModelAttribute GrantCredit grantCreditObject, Model model) {
+
+        if(!staffLogged) {
+            goStaffLoginPanel(model);
+            return new ModelAndView ("staff/staffLoginScreen");
+        }
 
         validateData(grantCreditObject);
 
@@ -210,6 +253,10 @@ public class StaffController implements Serializable {
     @RequestMapping("/resetUserPassword")
     public String resetUserPassword(@RequestParam("id") String id, Model model) {
 
+        if(!staffLogged) {
+            return goStaffLoginPanel(model);
+        }
+
         for (Person client : clients) {
             if (Objects.equals(id, client.getLogin())) {
                 temp = client;
@@ -222,7 +269,12 @@ public class StaffController implements Serializable {
     }
 
     @RequestMapping("/sendResetUserPasswordRequest")
-    public ModelAndView sendResetUserPasswordRequest() {
+    public ModelAndView sendResetUserPasswordRequest(Model model) {
+
+        if(!staffLogged) {
+            goStaffLoginPanel(model);
+            return new ModelAndView ("staff/staffLoginScreen");
+        }
 
         temp.generatePass();
 
