@@ -55,7 +55,7 @@
         <div class="d-flex mb-4">
             <input class="btn btn-success" type="submit" name="calculateRisk" value="Oblicz ryzyko">
             <input class="btn btn-primary ms-2" type="submit" name="grantCredit" value="Udziel kredytu">
-            <button class="btn btn-secondary ms-2"><a class="text-light link-none-decoration" th:href="@{/grantCredit}">Resetuj</a></button>
+            <a class="btn btn-secondary ms-2" th:href="@{/grantCredit}">Resetuj</a>
         </div>
     </form>
 
@@ -78,9 +78,10 @@
         </div>
     </div>
 
-    <button class="btn btn-secondary"><a class="text-light link-none-decoration" th:href="@{/clientsList}">Powrót do listy klientów</a></button>
+    <a class="btn btn-secondary" th:href="@{/clientsList}">Powrót do listy klientów</a>
 
     <footer th:include="fragments/footer :: footer">
+    </footer>
 </div>
 
 </body>

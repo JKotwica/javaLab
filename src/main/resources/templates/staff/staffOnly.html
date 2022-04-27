@@ -12,9 +12,9 @@
 
 <div class="container">
     <h1 class="mt-3">Witamy w panelu pracownika banku</h1>
-    <button class="btn btn-lg"><a class="link-none-decoration" th:href="@{/chargeAccount}">Wpłata na konto klienta</a></button><br />
-    <button class="btn btn-lg"><a class="link-none-decoration" th:href="@{/addNewAccount}">Dodaj nowego klienta</a></button><br />
-    <button class="btn btn-lg mb-3"><a class="link-none-decoration" th:href="@{/clientsList}">Lista klientów</a></button><br />
+    <a class="btn btn-lg" th:href="@{/chargeAccount}">Wpłata na konto klienta</a><br />
+    <a class="btn btn-lg" th:href="@{/addNewAccount}">Dodaj nowego klienta</a><br />
+    <a class="btn btn-lg mb-3" th:href="@{/clientsList}">Lista klientów</a><br />
     <footer th:include="fragments/footer :: footer">
     </footer>
 </div>

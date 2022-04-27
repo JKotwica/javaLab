@@ -12,9 +12,9 @@
 
     <div class="d-flex align-items-center flex-column">
         <h5 class="text-left w-25">Wybierz opcje:</h5>
-        <button class="btn btn-primary m-2 w-25"><a class="text-light link-none-decoration" th:href="@{/staffLoginScreen}">Logowanie - pracownik</a></button><br />
-        <button class="btn btn-success m-2 w-25"><a class="text-light link-none-decoration" th:href="@{/clientLoginScreen}">Logowanie - klient</a></button><br />
-        <button class="btn btn-secondary m-2 w-25"><a class="text-light link-none-decoration" th:href="@{/calculateZdolnosc}">Obliczanie zdolności kredytyowej</a></button>
+        <a class="btn btn-primary m-2 w-25" th:href="@{/staffLoginScreen}">Logowanie - pracownik</a><br />
+        <a class="btn btn-success m-2 w-25" th:href="@{/clientLoginScreen}">Logowanie - klient</a><br />
+        <a class="btn btn-secondary m-2 w-25" th:href="@{/calculateZdolnosc}">Obliczanie zdolności kredytyowej</a>
         <footer th:include="fragments/footer :: footer">
         </footer>
     </div>

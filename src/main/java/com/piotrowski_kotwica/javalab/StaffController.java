@@ -290,6 +290,7 @@ public class StaffController implements Serializable {
     public String logoutStaff() {
 
         staffLogged = false;
+        temp = null;
 
         return "main";
     }
