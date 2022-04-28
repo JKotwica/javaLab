@@ -1,18 +1,26 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
     <title>PPJK Bank</title>
+    <th:block th:include="fragments/documentHeader :: documentHeader">
+    </th:block>
 </head>
 <body>
 
-<tr th:each="operation: ${clientRaty}">
-    <p><td th:text="*{operation.toString}"></td></p>
-    <p>============================</p>
-</tr>
+<nav th:include="fragments/staffOnlyNavbar :: staffOnlyNavbar" class="navbar navbar-expand-sm bg-success navbar-dark">
+</nav>
 
-<button><a th:href="@{/splataNajbliszejRaty}">Spłać najbliższą ratę</a></button>
-<button><a th:href="@{/clientZone}">Powrót do panelu klienta</a></button>
+<div class="container">
+    <tr th:each="operation: ${clientRaty}">
+        <p><td th:text="*{operation.toString}"></td></p>
+        <p>============================</p>
+    </tr>
+
+    <a class="btn btn-primary" th:href="@{/splataNajbliszejRaty}">Spłać najbliższą ratę</a>
+    <div><a class="btn btn-secondary mt-3" th:href="@{/clientZone}">Powrót do panelu klienta</a></div>
+    <footer th:include="fragments/footer :: footer">
+    </footer>
+</div>
 
 </body>
 </html>

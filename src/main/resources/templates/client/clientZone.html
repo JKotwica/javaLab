@@ -1,20 +1,31 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
     <title>PPJK Bank</title>
+    <th:block th:include="fragments/documentHeader :: documentHeader">
+    </th:block>
 </head>
 <body>
 
-<h1 th:text="'Witamy ' + ${loggedClient.imie}">Witamy user</h1>
-<p th:text="'Twój numer konta: ' + ${loggedClient.nrKonta}">Numer konta</p>
-<p th:text="'Twój stan konta: ' + ${loggedClient.stanKonta}">Stan konta</p>
+<nav th:include="fragments/clientNavbar :: clientNavbar" class="navbar navbar-expand-sm bg-success navbar-dark">
+</nav>
 
-<button><a th:href="@{/sendMoney}">Wykonaj przelew</a></button>
-<button><a th:href="@{/accountHistory}">Historia transakcji</a></button>
-<button><a th:href="@{/ratyDoSplaty}">Raty kredytów</a></button>
-<button><a th:href="@{/changePassword}">Zmiana hasła</a></button>
-<button><a th:href="@{/logout}">Wyloguj</a></button>
+<div class="container">
+    <h1 class="mt-3" th:text="'Witamy ' + ${loggedClient.imie}">Witamy user</h1>
+
+    <div class="alert alert-info mt-4">
+        <p class="m-0">Twój numer konta:</p><b th:text="' ' + ${loggedClient.nrKonta}">Numer konta</b>
+        <p class="mt-2 mb-0">Twój stan konta:</p><b th:text="' ' + ${loggedClient.stanKonta}">Stan konta</b>
+    </div>
+
+    <a class="btn btn-outline-primary" th:href="@{/sendMoney}">Wykonaj przelew</a>
+    <a class="btn btn-outline-primary" th:href="@{/accountHistory}">Historia transakcji</a>
+    <a class="btn btn-outline-primary" th:href="@{/ratyDoSplaty}">Raty kredytów</a>
+    <a class="btn btn-outline-primary" th:href="@{/changePassword}">Zmiana hasła</a>
+
+    <footer th:include="fragments/footer :: footer">
+    </footer>
+</div>
 
 </body>
 </html>
