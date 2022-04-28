@@ -9,7 +9,7 @@
 <h3>Witamy w formularzu służącym do wykonywania przelewów. Wprowadź numer konta odbiorcy i kwotę:</h3>
 <form th:action="@{/sendMoneyRequest}" th:object="${transactionObject}" method="post">
     <p>Nr konta: <input type="text" th:field="*{nrKonta}"></p>
-    <p>Kwota wpłaty: <input type="number" th:field="*{kwota}"><span th:text="' ' + *{walutaName}"></span></p>
+    <p>Kwota wpłaty: <input type="number" step="0.01" th:field="*{kwota}"><span th:text="' ' + *{walutaName}"></span></p>
     <p><input type="submit" value="Wpłać"></p>
     <button><a th:href="@{/sendMoney}">Resetuj</a></button>
 </form>
