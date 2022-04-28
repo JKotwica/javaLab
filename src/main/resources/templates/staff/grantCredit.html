@@ -16,10 +16,9 @@
     <p>Służy on również do analizy ryzyka związanego z jego udzieleniem.</p>
 
     <form th:action="@{/sendGrantCreditRequest}" th:object="${grantCreditObject}" method="post">
-
         <div class="d-flex">
             <p class="col-sm-4 mt-2 md-0">Podaj kwotę kredytu o jaką wnioskuje klient:</p>
-            <div class="col my-2"><input type="number" step="0.1" th:field="*{wnioskowanaKwota}"></div>
+            <div class="col my-2"><input type="number" step="0.01" th:field="*{wnioskowanaKwota}"></div>
         </div>
 
         <div class="d-flex">
@@ -29,33 +28,33 @@
 
         <div class="d-flex">
             <p class="col-sm-4 mt-2 md-0">Podaj preferowany wkład własny klienta dla kredytu hipotecznego, jeśli klienta interesuje kredyt gotówkowy to wpisz 0:</p>
-            <div class="col my-2"><input type="number" step="0.1" th:field="*{wkladWlasny}"></div>
+            <div class="col my-2"><input type="number" step="0.01" th:field="*{wkladWlasny}"></div>
         </div>
 
         <div class="d-flex">
             <p class="col-sm-4 mt-2 md-0">Podaj preferowane oprocentowanie (0.5%-15%):</p>
-            <div class="col my-2"><input type="number" step="0.1" th:field="*{oprocentowanie}"></div>
+            <div class="col my-2"><input type="number" step="0.01" th:field="*{oprocentowanie}"></div>
         </div>
 
         <div class="d-flex">
             <p class="col-sm-4 mt-2 md-0">Podaj łączne miesięczne zobowiązania klienta z innych kredytów:</p>
-            <div class="col my-2"><input type="number" step="0.1" th:field="*{ratyInne}"></div>
+            <div class="col my-2"><input type="number" step="0.01" th:field="*{ratyInne}"></div>
         </div>
 
         <div class="d-flex">
             <p class="col-sm-4 mt-2 md-0">Podaj stałe łączne miesięczne zobowiązania klienta (nie licząc rat innych kredytów):</p>
-            <div class="col my-2"><input type="number" step="0.1" th:field="*{staleZobowiazania}"></div>
+            <div class="col my-2"><input type="number" step="0.01" th:field="*{staleZobowiazania}"></div>
         </div>
 
         <div class="d-flex">
             <p class="col-sm-4 mt-2 md-0">Podaj miesięczny dochód klienta:</p>
-            <div class="col my-2"><input type="number" step="0.1" th:field="*{miesiecznyDochod}"></div>
+            <div class="col my-2"><input type="number" step="0.01" th:field="*{miesiecznyDochod}"></div>
         </div>
 
         <div class="d-flex mb-4">
             <input class="btn btn-success" type="submit" name="calculateRisk" value="Oblicz ryzyko">
             <input class="btn btn-primary ms-2" type="submit" name="grantCredit" value="Udziel kredytu">
-            <a class="btn btn-secondary ms-2" th:href="@{/grantCredit}">Resetuj</a>
+            <!--<a class="btn btn-secondary ms-2" th:href="">Resetuj</a>-->
         </div>
     </form>
 

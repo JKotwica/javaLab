@@ -15,7 +15,7 @@
     <p>Wprowadź numer konta odbiorcy i kwotę:</p>
     <form th:action="@{/sendMoneyRequest}" th:object="${transactionObject}" method="post">
         <div class="d-flex"><p class="col-sm-2 mt-2 md-0">Nr konta:</p> <div class="col my-2"><input type="text" th:field="*{nrKonta}"></div></div>
-        <div class="d-flex"><p class="col-sm-2 mt-2 md-0">Kwota wpłaty:</p> <div class="col my-2"><input type="number" th:field="*{kwota}"><span th:text="' ' + *{walutaName}"></span></div></div>
+        <div class="d-flex"><p class="col-sm-2 mt-2 md-0">Kwota wpłaty:</p> <div class="col my-2"><input type="number" step="0.01" th:field="*{kwota}"><span th:text="' ' + *{walutaName}"></span></div></div>
         <input class="btn btn-primary" type="submit" value="Wpłać">
         <a class="btn btn-secondary ms-2" th:href="@{/sendMoney}">Resetuj</a>
     </form>

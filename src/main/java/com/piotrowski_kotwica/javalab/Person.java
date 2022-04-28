@@ -1,6 +1,7 @@
 package com.piotrowski_kotwica.javalab;
 
 import org.springframework.format.annotation.DateTimeFormat;
+import org.thymeleaf.util.StringUtils;
 
 import java.io.Serializable;
 import java.util.Calendar;
@@ -15,11 +16,11 @@ public class Person implements Serializable {
     private String nazwisko;
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date dataUrodzenia;
-    private long pesel;
+    private String pesel;
     private String miasto;
     private String ulica;
-    private int nrDomu;
-    private int nrMieszkania;
+    private String nrDomu;
+    private String nrMieszkania;
 
     private String nrKonta;
 
@@ -117,11 +118,11 @@ public class Person implements Serializable {
         this.dataUrodzenia = dataUrodzenia;
     }
 
-    public long getPesel() {
+    public String getPesel() {
         return pesel;
     }
 
-    public void setPesel(long pesel) {
+    public void setPesel(String pesel) {
         this.pesel = pesel;
     }
 
@@ -141,19 +142,19 @@ public class Person implements Serializable {
         this.ulica = ulica;
     }
 
-    public int getNrDomu() {
+    public String getNrDomu() {
         return nrDomu;
     }
 
-    public void setNrDomu(int nrDomu) {
+    public void setNrDomu(String nrDomu) {
         this.nrDomu = nrDomu;
     }
 
-    public int getNrMieszkania() {
+    public String getNrMieszkania() {
         return nrMieszkania;
     }
 
-    public void setNrMieszkania(int nrMieszkania) {
+    public void setNrMieszkania(String nrMieszkania) {
         this.nrMieszkania = nrMieszkania;
     }
 
@@ -185,24 +186,61 @@ public class Person implements Serializable {
         return switch (waluta) {
             case 0 -> "PLN";
             case 1 -> "EUR";
-            case 3 -> "USD";
+            case 2 -> "USD";
             default -> "";
         };
     }
 
-    // należy rozbudować tę funkcję, ale to potem bo teraz utrudniłoby testy
     public boolean validatePerson() {
+
+        if(imie.length()<2 || imie.matches(".*[0-9].*")) {
+            errorText = "Należy podać prawidłowe imię";
+            return false;
+        }
+        if(nazwisko.length()<3 || nazwisko.matches(".*[0-9].*")) {
+            errorText = "Należy podać prawidłowe nazwisko";
+            return false;
+        }
+        if(dataUrodzenia == null) {
+            errorText = "Należy podać datę urodzenia";
+            return false;
+        }
+        if(!pesel.matches("([0-9]{11})")) {
+            errorText = "Należy podać prawidłowy PESEL";
+            return false;
+        }
+
         long dateDifference = System.currentTimeMillis() - dataUrodzenia.getTime();
         Calendar tempCal = Calendar.getInstance();
         tempCal.setTimeInMillis(dateDifference);
         int years = tempCal.get(Calendar.YEAR) - 1970;
 
         if (years < 18) {
-            errorText = "Za młody wiek na wzięcie kredytu.";
+            errorText = "Za młody wiek na założenie konta";
             return false;
         }
         if (years > 100) {
-            errorText = "Podaj prawidłowy wiek";
+            errorText = "Należy podać prawidłowy wiek";
+            return false;
+        }
+
+        if(miasto.isEmpty() || miasto.matches(".*[0-9].*")) {
+            errorText = "Należy podać prawidłową nazwę miasta";
+            return false;
+        }
+
+        if(ulica.isEmpty()) {
+            errorText = "Należy podać prawidłową nazwę ulicy";
+            return false;
+        }
+
+        if(!nrDomu.matches("([1-9][0-9]{0,2}(?:[A-Z])?)")) {
+            errorText = "Należy podać prawidłowy numer domu";
+            return false;
+        }
+
+        if(!nrMieszkania.isEmpty() && !nrMieszkania.matches("([1-9][0-9]{0,2}(?:[A-Z])?)")) {
+            errorText = "Należy podać prawidłowy numer mieszkania";
             return false;
         }
 
