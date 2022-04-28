@@ -1,0 +1,12 @@
+1. Pesel nie ma dokładnej walidacji powiązanej z wpisaną datą urodzenia, sprawdzanie unikalności
+2. Duza ilość na koncie zapisywana w formacie naukowym (nieprawidłowe)
+3. Przycisk resetu formularza udzielania kredytu nie działa poprawnie
+4. Pole numer konta żeby było podzielone
+5. Zaokrąglanie do dwóch miejsc po przecinku wszędzie ma być
+6. Zdolność kredytowa może wyjść na minusie
+7. Zrobić żeby dało się spłacić wszystkie raty danego kredytu jednym kliknięciem
+8. Usuwanie konta klienta dodać
+9. Adres klienta itd zrobić żeby gdzieś pokazywało
+10. Udzielanie kredytu bez podania żadnych danych i dla małych sum (nie może tak być)
+
+11. Przy przelewach nie pobiera kasy z konta nadawcy (sprawdzić, bo nie zaobserwowałem występowania tego błędu)
