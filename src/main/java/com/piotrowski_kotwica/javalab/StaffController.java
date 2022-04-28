@@ -176,7 +176,8 @@ public class StaffController implements Serializable {
 
         // obliczanie i zapis rat
         int iloscRat = grantCreditObject.getOkresSplaty() * 12;
-        Double wysokoscRaty = grantCreditObject.getWnioskowanaKwota() / iloscRat;
+        // przy wysokości raty uwzględniane jest oprocentowanie, mnożenie razy 0.01 przekształca oprocentowanie zapisane na postać użyteczną w obliczeniach (np. 6.5% w oblliczeniach wynosi 0,065)
+        Double wysokoscRaty = (grantCreditObject.getWnioskowanaKwota() + grantCreditObject.getWnioskowanaKwota() * 0.01 * grantCreditObject.getOprocentowanie()) / iloscRat;
         Date dataSplaty = new Date();
         Calendar tempCalendar = Calendar.getInstance();
         tempCalendar.setTime(dataSplaty);

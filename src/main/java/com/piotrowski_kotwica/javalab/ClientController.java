@@ -75,7 +75,6 @@ public class ClientController {
 
         Transaction transaction = new Transaction();
         transaction.setWaluta(loggedClient.getWaluta());
-        //transaction.setWalutaName(loggedClient.getWalutaName());
 
         model.addAttribute("transactionObject", transaction);
 
@@ -90,6 +89,8 @@ public class ClientController {
             goClientLoginPanel(model);
             return new ModelAndView("client/clientLoginScreen");
         }
+
+        transaction.setWaluta(loggedClient.getWaluta());
 
         if(transaction.validadateKwota()) {
             for(Person client : clients) {
@@ -209,14 +210,14 @@ public class ClientController {
         }
 
         if(!loggedClientRaty.isEmpty()) {
-            loggedClient.setPersonOperationIterator(loggedClient.getPersonOperationIterator() + 1);
-            operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 7, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() + loggedClientRaty.get(0).getWartoscRaty(), loggedClientRaty.get(0).getWartoscRaty(), loggedClient.getStanKonta(), loggedClient.getPersonCreditsIterator()));
-            loggedClient.setPozostaloDoSplaty(loggedClient.getPozostaloDoSplaty() - loggedClientRaty.get(0).getWartoscRaty());
-            loggedClient.setStanKonta(loggedClient.getStanKonta() - loggedClientRaty.get(0).getWartoscRaty());
-
             if(loggedClientRaty.get(0).getWartoscRaty() <= loggedClient.getStanKonta()) {
                 for (CreditsHistory rataKredytu : creditsHistory) {
                     if (Objects.equals(loggedClientRaty.get(0), rataKredytu)) {
+                        loggedClient.setPersonOperationIterator(loggedClient.getPersonOperationIterator() + 1);
+                        operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 7, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() + loggedClientRaty.get(0).getWartoscRaty(), loggedClientRaty.get(0).getWartoscRaty(), loggedClient.getStanKonta(), loggedClient.getPersonCreditsIterator()));
+                        loggedClient.setPozostaloDoSplaty(loggedClient.getPozostaloDoSplaty() - loggedClientRaty.get(0).getWartoscRaty());
+                        loggedClient.setStanKonta(loggedClient.getStanKonta() - loggedClientRaty.get(0).getWartoscRaty());
+
                         creditsHistory.remove(rataKredytu);
                         loggedClientRaty.remove(0);
                         break;
