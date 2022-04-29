@@ -17,7 +17,7 @@
         <tr>
             <td>Nr operacji:</td>
             <td>Data:</td>
-            <td>Nazwa operacji:</td>
+            <td>Opis:</td>
         </tr>
         <tr th:each="operation: ${personHistory}">
             <td th:text="*{operation.getOperationNumber()}"></td>
@@ -26,7 +26,7 @@
         </tr>
     </table>
 
-    <a class="btn btn-secondary" th:href="@{/clientsList}">Powrót do listy klientów</a>
+    <a class="btn btn-secondary mt-2" th:href="@{/clientsList}">Powrót do listy klientów</a>
 
     <footer th:include="fragments/footer :: footer">
     </footer>
