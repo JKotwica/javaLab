@@ -17,6 +17,8 @@
         <tr>
             <td>Imię:</td>
             <td>Nazwisko:</td>
+            <td>PESEL:</td>
+            <td>Adres:</td>
             <td>Numer konta:</td>
             <td>Stan konta:</td>
             <td>Akcja:</td>
@@ -24,6 +26,8 @@
         <tr th:each="client: ${clients}">
             <td th:text="*{client.imie}"></td>
             <td th:text="*{client.nazwisko}"></td>
+            <td th:text="*{client.pesel}"></td>
+            <td th:text="*{client.getAdres()}"></td>
             <td th:text="*{client.nrKonta}"></td>
             <td th:text="*{client.outputFormat.format(client.stanKonta)} + ' ' + *{client.getWalutaName}"></td>
             <td>

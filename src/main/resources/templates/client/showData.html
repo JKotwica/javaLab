@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PPJK Bank</title>
+    <th:block th:include="fragments/documentHeader :: documentHeader">
+    </th:block>
+</head>
+<body>
+
+<nav th:include="fragments/clientNavbar :: clientNavbar" class="navbar navbar-expand-sm bg-success navbar-dark">
+</nav>
+
+<div class="container">
+
+    <h3 class="mt-3">Twoje dane osobowe przechowywane przez bank:</h3>
+    <div class="alert alert-info mt-4">
+        <p class="m-0">Imię i nazwisko:</p><b th:text="${loggedClient.imie} + ' ' + ${loggedClient.nazwisko}"></b>
+        <p class="m-0">Data urodzenia:</p><b th:text="${loggedClient.getFormattedBirthDate}"></b>
+        <p class="m-0">Numer PESEL:</p><b th:text="${loggedClient.pesel}"></b>
+        <p class="m-0">Adres:</p><b th:text="${loggedClient.getAdres()}"></b>
+    </div>
+
+    <a class="btn btn-secondary mt-2" th:href="@{/clientZone}">Powrót do panelu klienta</a>
+
+    <footer th:include="fragments/footer :: footer">
+    </footer>
+</div>
+
+
+
+</body>
+</html>

@@ -3,7 +3,6 @@
 3. Zdolność kredytowa może wyjść na minusie
 4. Zrobić żeby dało się spłacić wszystkie raty danego kredytu jednym kliknięciem
 5. Usuwanie konta klienta dodać
-6. Adres klienta itd zrobić żeby gdzieś pokazywało
-7. Udzielanie kredytu bez podania żadnych danych i dla bardzo małych lub gigantycznych sum (nie może tak być)
+6. Udzielanie kredytu bez podania żadnych danych i dla bardzo małych lub gigantycznych sum (nie może tak być)
 
-8. Przy przelewach nie pobiera kasy z konta nadawcy (sprawdzić, bo nie zaobserwowałem występowania tego błędu)
+7. Przy przelewach nie pobiera kasy z konta nadawcy (sprawdzić, bo nie zaobserwowałem występowania tego błędu)

@@ -52,16 +52,17 @@ public class Transaction {
     }
 
     public boolean validateKwota() {
-        if(this.getKwota() > 0 && this.getKwota() <= 50000) {
+        if(this.getKwota() >= 10 && this.getKwota() <= 50000) {
             return true;
-        } else if(this.getKwota() < 0) {
-            this.isSucceed = false;
+        } else if(this.getKwota() <= 0) {
             this.errorText = "Podaj poprawną kwotę";
+        } else if(this.getKwota() < 10) {
+            this.errorText = "Minimalna kwota transakcji wynosi 10";
         } else if(this.getKwota() > 50000) {
-            this.isSucceed = false;
-            this.errorText = "Maksymalna możliwa kwota wpłaty wynosi 50 000";
+            this.errorText = "Maksymalna możliwa kwota transakcji wynosi 50 000";
         }
 
+        this.isSucceed = false;
         return false;
     }
 

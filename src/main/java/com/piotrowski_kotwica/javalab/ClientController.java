@@ -59,6 +59,9 @@ public class ClientController {
                 return new ModelAndView("client/clientZone", "loggedClient", loggedClient);
             }
 
+            loginData.setOk(false);
+            loginData.errorInfo = "Błędne dane logowania";
+
             return new ModelAndView("client/clientLoginScreen");
         }
 
@@ -121,10 +124,7 @@ public class ClientController {
                     transaction.errorText = "Nie znaleziono konta o podanym numerze";
                 }
             }
-        } else {
-            transaction.errorText = "Podaj poprawną kwotę";
         }
-
 
         return new ModelAndView("client/sendMoney", "transactionObject", transaction);
     }
@@ -180,6 +180,18 @@ public class ClientController {
         model.addAttribute("accountHistory", loggedClientHistory);
 
         return "client/accountHistory";
+    }
+
+    @RequestMapping("/showData")
+    public String showClientData(Model model) {
+
+        if(loggedClient == null) {
+            return goClientLoginPanel(model);
+        }
+
+        model.addAttribute("loggedClient", loggedClient);
+
+        return "client/showData";
     }
 
     @RequestMapping("/ratyDoSplaty")

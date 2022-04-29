@@ -55,10 +55,11 @@
                 </div>
             </div>
 
-            <div class="alert alert-danger">
-                <p class="m-0" th:text="*{newClient.getErrorText()}"></p>
+            <div th:if="*{!newClient.isOk()}">
+                <div class="alert alert-danger">
+                    <p class="m-0" th:text="*{newClient.getErrorText()}"></p>
+                </div>
             </div>
-
         </h3>
     </div>
 

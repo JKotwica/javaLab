@@ -5,6 +5,7 @@ import org.thymeleaf.util.StringUtils;
 
 import java.io.Serializable;
 import java.text.DecimalFormat;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 import static com.piotrowski_kotwica.javalab.JavaLabApplication.clients;
@@ -330,5 +331,18 @@ public class Person implements Serializable {
             buffer.append(charset.charAt(rand.nextInt(charset.length())));
         }
         password = buffer.toString();
+    }
+
+    public String getAdres() {
+        if(nrMieszkania != null) {
+            return miasto + ", ul. " + ulica + " " + nrDomu + "/" + nrMieszkania;
+        }
+
+        return miasto + ", ul. " + ulica + " " + nrDomu;
+    }
+
+    public String getFormattedBirthDate() {
+        SimpleDateFormat pattern = new SimpleDateFormat("dd.MM.yyyy");
+        return pattern.format(dataUrodzenia);
     }
 }
