@@ -92,7 +92,7 @@ public class ClientController {
 
         transaction.setWaluta(loggedClient.getWaluta());
 
-        if(transaction.validadateKwota()) {
+        if(transaction.validateKwota()) {
             for(Person client : clients) {
                 if(Objects.equals(transaction.getNrKonta(), client.getNrKonta())) {
                     if(Objects.equals(transaction.getNrKonta(), loggedClient.getNrKonta())) {

@@ -4,10 +4,8 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.thymeleaf.util.StringUtils;
 
 import java.io.Serializable;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Objects;
-import java.util.Random;
+import java.text.DecimalFormat;
+import java.util.*;
 
 import static com.piotrowski_kotwica.javalab.JavaLabApplication.clients;
 
@@ -35,6 +33,8 @@ public class Person implements Serializable {
 
     private String login;
     private String password;
+
+    public final DecimalFormat outputFormat = new DecimalFormat("0.00");
 
     public int getPersonOperationIterator() {
         return personOperationIterator;
@@ -207,6 +207,30 @@ public class Person implements Serializable {
         }
         if(!pesel.matches("([0-9]{11})")) {
             errorText = "Należy podać prawidłowy PESEL";
+            return false;
+        }
+
+        // wyciągnięcie składowych daty urodzenia z podanego numeru PESEL
+        int yearFromPesel = Integer.parseInt(pesel.substring(0, 2));
+        int monthFromPesel = Integer.parseInt(pesel.substring(2, 4));
+        int dayFromPesel = Integer.parseInt(pesel.substring(4, 6));
+        if(monthFromPesel > 12) {
+            yearFromPesel += 2000;
+            monthFromPesel -= 20;
+        } else {
+            yearFromPesel += 1900;
+        }
+
+        // wyciągnięcie składowych daty urodzenia z podanej daty
+        Calendar dateValidation = Calendar.getInstance();
+        dateValidation.setTime(dataUrodzenia);
+        int yearFromDate = dateValidation.get(Calendar.YEAR);
+        int monthFromDate = dateValidation.get(Calendar.MONTH) + 1;
+        int dayFromDate = dateValidation.get(Calendar.DAY_OF_MONTH);
+
+        // walidacja zgodności podanej daty urodzenia z numerem PESEL
+        if(yearFromPesel != yearFromDate || monthFromPesel != monthFromDate || dayFromPesel != dayFromDate) {
+            errorText = "Podana data urodzenia nie zgadza się z podanym numerem PESEL";
             return false;
         }
 

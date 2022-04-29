@@ -7,7 +7,7 @@ public class Transaction {
     private String walutaName;
 
     public boolean isSucceed;
-    // potrzebne będzie przy walidacji
+    // potrzebne przy walidacji
     public String errorText;
 
     public double getKwota() {
@@ -51,13 +51,18 @@ public class Transaction {
         this.walutaName = walutaName;
     }
 
-    public boolean validadateKwota() {
-        if(this.getKwota() > 0) {
+    public boolean validateKwota() {
+        if(this.getKwota() > 0 && this.getKwota() <= 50000) {
             return true;
-        } else {
+        } else if(this.getKwota() < 0) {
             this.isSucceed = false;
-            return false;
+            this.errorText = "Podaj poprawną kwotę";
+        } else if(this.getKwota() > 50000) {
+            this.isSucceed = false;
+            this.errorText = "Maksymalna możliwa kwota wpłaty wynosi 50 000";
         }
+
+        return false;
     }
 
     public boolean checkAccountState(Double senderClientState) {

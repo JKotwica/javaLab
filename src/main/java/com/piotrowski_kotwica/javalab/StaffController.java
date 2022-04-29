@@ -90,7 +90,7 @@ public class StaffController implements Serializable {
             return new ModelAndView ("staff/staffLoginScreen");
         }
 
-        if(transaction.validadateKwota()) {
+        if(transaction.validateKwota()) {
             for(Person client : clients) {
                 if(Objects.equals(transaction.getNrKonta(), client.getNrKonta())) {
                     double kwota = walutaConverter.convertWalutaToAnother(transaction.getWaluta(), transaction.getKwota(), client.getWaluta());
@@ -105,8 +105,6 @@ public class StaffController implements Serializable {
                     transaction.errorText = "Nie znaleziono konta o podanym numerze";
                 }
             }
-        } else {
-            transaction.errorText = "Podaj poprawną kwotę";
         }
 
         return new ModelAndView("staff/chargeAccount", "transactionObject", transaction);
