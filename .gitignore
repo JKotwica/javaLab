@@ -31,3 +31,5 @@ build/
 
 ### VS Code ###
 .vscode/
+data/clients.data
+data/history.data
