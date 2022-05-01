@@ -1,10 +1,9 @@
 BUGI I RZECZY DO ZROBIENIA:
-1. Przycisk resetu formularza udzielania kredytu nie działa poprawnie
-2. Pole numer konta żeby było podzielone
-3. Zrobić żeby dało się spłacić wszystkie raty danego kredytu jednym kliknięciem
-4. Usuwanie konta klienta dodać
-5. Kwestia walut - wyświetlanie ich wszędzie oraz uwzględnianie odpowiedniej waluty np. przy udzielaniu kredytu
-6. Dodać eksport potwierdzeń transakcji i rat kredytów do PDF.
+1. Pole numer konta żeby było podzielone
+2. Zrobić żeby dało się spłacić wszystkie raty danego kredytu jednym kliknięciem
+3. Usuwanie konta klienta dodać
+4. Kwestia walut - wyświetlanie ich wszędzie oraz uwzględnianie odpowiedniej waluty np. przy udzielaniu kredytu
+5. Dodać eksport potwierdzeń transakcji i rat kredytów do PDF.
 
 SPRAWDZIĆ:
 1. System przelewów - czy na pewno zawsze prawidłowo pobiera pieniądze z konta nadawcy.

@@ -206,6 +206,7 @@ public class StaffController implements Serializable {
         }
 
         GrantCredit grantCreditObject = new GrantCredit();
+        addPersonData(grantCreditObject);
 
         return new ModelAndView ("staff/grantCredit", "grantCreditObject", grantCreditObject);
     }
