@@ -23,6 +23,9 @@
             <td th:text="*{operation.getOperationNumber()}"></td>
             <td th:text="*{operation.getOperationDate()}"></td>
             <td th:text="*{operation.getOperationDesc()}"></td>
+            <td th:if="*{operation.getOperationType() == 1}">
+                <a th:href="@{'/downloadPotwierdzenieTransakcji?operationNumber=' + ${operation.getOperationNumber()}}">Pobierz potwierdzenie</a>
+            </td>
         </tr>
     </table>
 

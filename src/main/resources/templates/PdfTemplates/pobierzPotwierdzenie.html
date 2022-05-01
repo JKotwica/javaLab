@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PPJK Bank</title>
+</head>
+<body>
+
+<div class="container">
+
+    <h1 style="text-align:center">PPJK Bank</h1>
+    <h3 th:text="'Potwierdzenie transakcji numer ' + ${operation.getOperationNumber()}"></h3>
+    <p th:text="'Numer konta odbiorcy: ' + ${operation.getNumerKonta()}"></p>
+    <p th:text="'Data wykonania transakcji: ' + ${operation.getOperationDate()}"></p>
+    <p th:text="'Kwota transakcji: ' + ${operation.getKwota()}"></p>
+    <p th:text="'Stan konta przed wykonaniem transakcji: ' + ${operation.getStanKontaPrzed()}"></p>
+    <p th:text="'Stan konta po wykonaniu transakcji: ' + ${operation.getStanKontaPo()}"></p>
+
+    <footer th:include="fragments/footer :: footer">
+    </footer>
+</div>
+
+</body>
+</html>

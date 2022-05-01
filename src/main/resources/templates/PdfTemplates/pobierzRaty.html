@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PPJK Bank</title>
+</head>
+<body>
+
+<div class="container">
+
+    <h1 style="text-align:center">PPJK Bank</h1>
+    <h3>Raty kredytów:</h3>
+    <table>
+        <tr>
+            <td>Nr kredytu:</td>
+            <td>Wysokość raty:</td>
+            <td>Termin spłaty:</td>
+        </tr>
+        <tr th:each="operation: ${clientRaty}">
+            <td th:text="*{operation.getCreditNumber()}"></td>
+            <td th:text="*{operation.getWartoscRaty()}"></td>
+            <td th:text="*{operation.getTerminSplaty()}"></td>
+        </tr>
+    </table>
+
+    <footer th:include="fragments/footer :: footer">
+    </footer>
+</div>
+
+</body>
+</html>

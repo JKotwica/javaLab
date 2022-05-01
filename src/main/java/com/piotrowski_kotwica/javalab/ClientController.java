@@ -5,7 +5,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.ArrayList;
@@ -16,9 +15,9 @@ import static com.piotrowski_kotwica.javalab.JavaLabApplication.*;
 @Controller
 public class ClientController {
 
-    Person loggedClient;
-    ArrayList<OperationsHistory> loggedClientHistory = new ArrayList<>();
-    ArrayList<CreditsHistory> loggedClientRaty = new ArrayList<>();
+    static Person loggedClient;
+    static ArrayList<OperationsHistory> loggedClientHistory = new ArrayList<>();
+    static ArrayList<CreditsHistory> loggedClientRaty = new ArrayList<>();
 
     private boolean authenticateClient(LoginData loginData) {
         for(Person client : clients) {
@@ -42,7 +41,8 @@ public class ClientController {
     @GetMapping("/clientLoginScreen")
     public String goClientLoginPanel(Model model) {
 
-        // tutaj też coś trzeba wymyślić, bo będąc zalogowanym można wejść na ekran logowania
+        // tutaj można coś wymyślić, bo będąc zalogowanym można wejść na ekran logowania i de facto się wylogować
+        // ale czy to bug?
 
         LoginData loginData = new LoginData();
         model.addAttribute("loginData", loginData);
