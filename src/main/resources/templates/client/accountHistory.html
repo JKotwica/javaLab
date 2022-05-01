@@ -18,13 +18,14 @@
             <td>Nr operacji:</td>
             <td>Data operacji:</td>
             <td>Opis:</td>
+            <td></td>
         </tr>
         <tr th:each="operation: ${accountHistory}">
             <td th:text="*{operation.getOperationNumber()}"></td>
             <td th:text="*{operation.getOperationDate()}"></td>
             <td th:text="*{operation.getOperationDesc()}"></td>
-            <td th:if="*{operation.getOperationType() == 1}">
-                <a th:href="@{'/downloadPotwierdzenieTransakcji?operationNumber=' + ${operation.getOperationNumber()}}">Pobierz potwierdzenie</a>
+            <td>
+                <a th:if="*{operation.getOperationType() == 1}" th:href="@{'/downloadPotwierdzenieTransakcji?operationNumber=' + ${operation.getOperationNumber()}}" class="btn btn-light">Pobierz potwierdzenie</a>
             </td>
         </tr>
     </table>
