@@ -27,7 +27,7 @@
     <div th:if="${#httpServletRequest.requestURI == '/sendCalculateRequest'}">
         <div th:if="${!zdolnoscCalculator.isErr()}">
             <div class="alert alert-info mt-3">
-                <h4 th:text="${zdolnoscCalculator.printZdolnosc()}"></h4>
+                <h4 th:text="${zdolnoscCalculator}"></h4>
             </div>
         </div>
         <div th:if="${zdolnoscCalculator.isErr()}">

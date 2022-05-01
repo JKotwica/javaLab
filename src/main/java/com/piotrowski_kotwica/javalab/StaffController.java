@@ -153,11 +153,12 @@ public class StaffController implements Serializable {
         return "staff/clientHistory";
     }
 
-    public void validateData(GrantCredit grantCreditObject) {
+    public void addPersonData(GrantCredit grantCreditObject) {
         long dateDifference = System.currentTimeMillis() - temp.getDataUrodzenia().getTime();
         Calendar tempCal = Calendar.getInstance();
         tempCal.setTimeInMillis(dateDifference);
         int years = tempCal.get(Calendar.YEAR) - 1970;
+
         grantCreditObject.setWiek(years);
         grantCreditObject.setRatyInne(temp.getPozostaloDoSplaty());
 
@@ -172,16 +173,13 @@ public class StaffController implements Serializable {
         temp.setPersonOperationIterator(temp.getPersonOperationIterator() + 1);
         operationsHistory.add(new OperationsHistory(temp.getLogin(), 6, temp.getPersonOperationIterator(), temp.getStanKonta() - grantCreditObject.getWnioskowanaKwota(), grantCreditObject.getWnioskowanaKwota(), temp.getStanKonta(), temp.getPersonCreditsIterator()));
 
-        // obliczanie i zapis rat
-        int iloscRat = grantCreditObject.getOkresSplaty() * 12;
-        // przy wysokości raty uwzględniane jest oprocentowanie, mnożenie razy 0.01 przekształca oprocentowanie zapisane na postać użyteczną w obliczeniach (np. 6.5% w oblliczeniach wynosi 0,065)
-        Double wysokoscRaty = (grantCreditObject.getWnioskowanaKwota() + grantCreditObject.getWnioskowanaKwota() * 0.01 * grantCreditObject.getOprocentowanie()) / iloscRat;
+        // zapisywanie rat
         Date dataSplaty = new Date();
         Calendar tempCalendar = Calendar.getInstance();
         tempCalendar.setTime(dataSplaty);
 
-        for(int i = 0; i < iloscRat; i++) {
-            creditsHistory.add(new CreditsHistory(temp.getLogin(), temp.getPersonCreditsIterator(), wysokoscRaty, dataSplaty));
+        for(int i = 0; i < grantCreditObject.getIloscRat(); i++) {
+            creditsHistory.add(new CreditsHistory(temp.getLogin(), temp.getPersonCreditsIterator(), grantCreditObject.getWysokoscRaty(), dataSplaty));
 
             tempCalendar.add(Calendar.MONTH, 1);
             dataSplaty = tempCalendar.getTime();
@@ -220,9 +218,10 @@ public class StaffController implements Serializable {
             return new ModelAndView ("staff/staffLoginScreen");
         }
 
-        validateData(grantCreditObject);
+        addPersonData(grantCreditObject);
+        grantCreditObject.calculate();
 
-        if(grantCreditObject.getPercentageRisk() > 75) {
+        if(grantCreditObject.isErr()) {
             return new ModelAndView("staff/grantCredit", "grantCreditObject", grantCreditObject);
         }
 
@@ -238,7 +237,8 @@ public class StaffController implements Serializable {
             return new ModelAndView ("staff/staffLoginScreen");
         }
 
-        validateData(grantCreditObject);
+        addPersonData(grantCreditObject);
+        grantCreditObject.calculate();
 
         return new ModelAndView("staff/grantCredit", "grantCreditObject", grantCreditObject);
     }

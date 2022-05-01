@@ -1,6 +1,9 @@
 package com.piotrowski_kotwica.javalab;
 
+import java.text.DecimalFormat;
+
 public class GrantCredit {
+    private boolean publicCalculation = false;
     private int wiek;
     private int okresSplaty;
     private double wkladWlasny;
@@ -13,11 +16,40 @@ public class GrantCredit {
     private double wnioskowanaKwota;
     private double percentageRisk;
 
+    private int iloscRat;
+    private Double wysokoscRaty;
+
     private boolean isErr = false;
     private String errorText;
 
+    public final DecimalFormat outputFormat = new DecimalFormat("0.00");
+
     public GrantCredit(){
 
+    }
+
+    public int getIloscRat() {
+        return iloscRat;
+    }
+
+    public void setIloscRat(int iloscRat) {
+        this.iloscRat = iloscRat;
+    }
+
+    public Double getWysokoscRaty() {
+        return wysokoscRaty;
+    }
+
+    public void setWysokoscRaty(Double wysokoscRaty) {
+        this.wysokoscRaty = wysokoscRaty;
+    }
+
+    public boolean isPublicCalculation() {
+        return publicCalculation;
+    }
+
+    public void setPublicCalculation(boolean publicCalculation) {
+        this.publicCalculation = publicCalculation;
     }
 
     public double getWnioskowanaKwota() {
@@ -100,87 +132,98 @@ public class GrantCredit {
         return errorText;
     }
 
-    public String printZdolnosc() {
-        String returnedText;
-
-        if (wkladWlasny == 0) {
-            returnedText = "Dla podanego klienta zdolność kredytowa dla kredytu gotówkowego wynosi: " + maksymalnaKwotaKredytu + "zł";
-        } else {
-            double maksymalnaMozliwaKwota = wkladWlasny * 10;
-
-            if (maksymalnaMozliwaKwota < maksymalnaKwotaKredytu) {
-                returnedText = "Dla kredytów hipotecznych wymagany jest wkład własny w wysokości co najmniej 10% kwoty kredytu. Z tego powodu zdolność kredytowa dla podanego klienta wynosi: " +
-                        maksymalnaMozliwaKwota + "zł. Jeśli zwiększysz wkład własny to zdolność kredytowa dla kredytu hipotecznego może wzrosnąć do: " + maksymalnaKwotaKredytu + "zł.";
-            } else {
-                returnedText = "Dla osoby podanego klienta zdolność kredytowa dla kredytu hipotecznego wynosi: " + maksymalnaKwotaKredytu + "zł";
-            }
-        }
-
-        return returnedText;
-    }
-
-    public void calculate() {
+    public boolean calculate() {
         isErr = false;
 
+        // walidacja wieku służy obliczaniu zdolności kredytowej w kalkulatorze dostępnym dla każdego na głównej stronie banku
+        // podczas wyliczania zdolności kredytowej przez pracownika dla konkretnego klienta wiek pobierany jest automatycznie
         if (wiek < 18) {
             errorText = "Za młody wiek na wzięcie kredytu.";
             isErr = true;
+            return false;
         }
         if (wiek > 100) {
             errorText = "Podaj prawidłowy wiek";
             isErr = true;
+            return false;
+        }
+
+        // walidacja wnioskowanej kwoty kredytu wykonywana jest tylko podczas wyliczania zdolności kredytowej przez pracownika dla konkretnego klienta
+        if(!publicCalculation) {
+            if(wnioskowanaKwota < 500) {
+                errorText = "Minimalna możliwa kwota kredytu wynosi 500";
+                isErr = true;
+                return false;
+            }
+
+            if(wnioskowanaKwota > 1000000) {
+                errorText = "Maksymalna możliwa kwota kredytu wynosi 1000000";
+                isErr = true;
+                return false;
+            }
         }
 
         if (okresSplaty < 1) {
             errorText = "Minimalny okres spłaty kredytu wynosi jeden rok. Podaj inną wartość.";
             isErr = true;
+            return false;
         }
         if (okresSplaty > 30) {
             errorText = "Maksymalny okres spłaty kredytu wynosi 30 lat. Podaj inną wartość.";
             isErr = true;
+            return false;
         }
 
         if (wkladWlasny < 0) {
             errorText = "Podaj prawidłową liczbę.";
             isErr = true;
+            return false;
         }
         if (wkladWlasny > 0 && wkladWlasny < 1000) {
-            errorText = "Dla kredytu hipotecznego minimalny możliwy wkład własny wynosi 1000 zł. Podaj inną wartość jeśli chcesz obliczyć zdolność.";
+            errorText = "Dla kredytu hipotecznego minimalny możliwy wkład własny wynosi 1000.";
             isErr = true;
+            return false;
         }
 
         if (oprocentowanie < 0.5) {
             errorText = "Minimalne możliwe oprocentowanie wynosi 0.5%. Podaj inną wartość.";
             isErr = true;
+            return false;
         }
         if (oprocentowanie > 15) {
             errorText = "Maksymalne możliwe oprocentowanie wynosi 15%. Podaj inną wartość.";
             isErr = true;
+            return false;
         }
 
         if (ratyInne < 0) {
             errorText = "Podaj prawidłową wartość.";
             isErr = true;
+            return false;
         }
 
         if (staleZobowiazania < 0) {
             errorText = "Podaj prawidłową wartość.";
             isErr = true;
+            return false;
         }
 
-        if (miesiecznyDochod < 0) {
-            errorText = "Podaj prawidłową wartość";
-            isErr = true;
-        }
         if (miesiecznyDochod < 1500) {
-            errorText = "Minimalny miesięczny dochód przy którym można starać się o kredyt wynosi 1500zł. Podaj inną wartość jeśli chcesz obliczyć zdolność.";
+            errorText = "Minimalny miesięczny dochód przy którym można starać się o kredyt wynosi 1500.";
             isErr = true;
+            return false;
+        }
+        if (miesiecznyDochod > 500000) {
+            errorText = "Obsługujemy wyłącznie klientów indywidualnych, których miesięczny dochód nie przekracza 500000.";
+            isErr = true;
+            return false;
         }
 
         double laczneZobowiazania = ratyInne + staleZobowiazania;
         if (laczneZobowiazania >= miesiecznyDochod * 0.95) {
             errorText = "Dla osoby o podanych danych zdolność kredytowa nie istnieje";
             isErr = true;
+            return false;
         }
 
         int miesiaceSplaty = okresSplaty * 12;
@@ -196,12 +239,54 @@ public class GrantCredit {
         }
 
         double maksymalnaMiesiecznaRata = miesiecznyRealnyDochod * maksymalnaZajetaPensja;
-        maksymalnaKwotaKredytu = (maksymalnaMiesiecznaRata - maksymalnaMiesiecznaRata * (oprocentowanie * 0.1)) * miesiaceSplaty;
+        maksymalnaKwotaKredytu = (maksymalnaMiesiecznaRata - maksymalnaMiesiecznaRata * (oprocentowanie * 0.01)) * miesiaceSplaty;
 
-        if(wnioskowanaKwota > maksymalnaKwotaKredytu) {
-            percentageRisk = 100;
-        } else {
-            percentageRisk = (wnioskowanaKwota/maksymalnaKwotaKredytu) * 100;
+        // wyliczenia ryzyka udzielenia kredytu oraz obliczanie miesięcznej wysokości rat wykonywane jest tylko podczas wyliczania zdolności kredytowej przez pracownika dla konkretnego klienta
+        if(!publicCalculation) {
+            if(wnioskowanaKwota > maksymalnaKwotaKredytu) {
+                percentageRisk = 100;
+            } else {
+                percentageRisk = (wnioskowanaKwota/maksymalnaKwotaKredytu) * 100;
+            }
+
+            if(percentageRisk > 75) {
+                errorText = "Obliczone ryzyko udzielenia kredytu wynosi " + outputFormat.format(percentageRisk) + "%. Maksymalne dopuszczalne ryzyko wynosi 75%.";
+                isErr = true;
+                return false;
+            }
+
+            // obliczanie rat
+            iloscRat = okresSplaty * 12;
+            // przy wysokości raty uwzględniane jest oprocentowanie, mnożenie razy 0.01 przekształca oprocentowanie zapisane na postać użyteczną w obliczeniach (np. 6.5% w oblliczeniach wynosi 0,065)
+            wysokoscRaty = (wnioskowanaKwota + wnioskowanaKwota * 0.01 * oprocentowanie) / iloscRat;
+
+            if(wysokoscRaty < 50) {
+                errorText = "Wyliczona miesięczna kwota raty kredytu wynosi " + outputFormat.format(wysokoscRaty) + ". Minimalna miesięczna kwota raty kredytu wynosi 50. Dla podanych parametrów nie można udzielić kredytu.";
+                isErr = true;
+                return false;
+            }
         }
+
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        String returnedText;
+
+        if (wkladWlasny == 0) {
+            returnedText = "Dla podanych danych zdolność kredytowa dla kredytu gotówkowego wynosi: " + outputFormat.format(maksymalnaKwotaKredytu) + "zł";
+        } else {
+            double maksymalnaMozliwaKwota = wkladWlasny * 10;
+
+            if (maksymalnaMozliwaKwota < maksymalnaKwotaKredytu) {
+                returnedText = "Dla kredytów hipotecznych wymagany jest wkład własny w wysokości co najmniej 10% kwoty kredytu. Z tego powodu zdolność kredytowa dla podanych danych wynosi: " +
+                        maksymalnaMozliwaKwota + "zł. W razie zwiększania wkładu własnego zdolność kredytowa dla kredytu hipotecznego może wzrosnąć do: " + outputFormat.format(maksymalnaKwotaKredytu) + "zł.";
+            } else {
+                returnedText = "Dla podanych danych zdolność kredytowa dla kredytu hipotecznego wynosi: " + outputFormat.format(maksymalnaKwotaKredytu) + "zł";
+            }
+        }
+
+        return returnedText;
     }
 }

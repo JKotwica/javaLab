@@ -1,8 +1,12 @@
+BUGI I RZECZY DO ZROBIENIA:
 1. Przycisk resetu formularza udzielania kredytu nie działa poprawnie
 2. Pole numer konta żeby było podzielone
-3. Zdolność kredytowa może wyjść na minusie
-4. Zrobić żeby dało się spłacić wszystkie raty danego kredytu jednym kliknięciem
-5. Usuwanie konta klienta dodać
-6. Udzielanie kredytu bez podania żadnych danych i dla bardzo małych lub gigantycznych sum (nie może tak być)
+3. Zrobić żeby dało się spłacić wszystkie raty danego kredytu jednym kliknięciem
+4. Usuwanie konta klienta dodać
+5. Kwestia walut - wyświetlanie ich wszędzie oraz uwzględnianie odpowiedniej waluty np. przy udzielaniu kredytu
+6. Dodać eksport potwierdzeń transakcji i rat kredytów do PDF.
 
-7. Przy przelewach nie pobiera kasy z konta nadawcy (sprawdzić, bo nie zaobserwowałem występowania tego błędu)
+SPRAWDZIĆ:
+1. System przelewów - czy na pewno zawsze prawidłowo pobiera pieniądze z konta nadawcy.
+2. System kredytów - sprawdzić, czy w wyliczaniu zdolności kredytowej nie ma żadnych anomalii typu zdolność może wyjść ujemna itd.
+3. Sprawdzić, czy wszędzie liczby są zaokrąglane do dwóch miejsc po przecinku.

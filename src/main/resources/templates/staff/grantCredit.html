@@ -42,7 +42,7 @@
         </div>
 
         <div class="d-flex">
-            <p class="col-sm-4 mt-2 md-0">Podaj stałe łączne miesięczne zobowiązania klienta (nie licząc rat innych kredytów):</p>
+            <p class="col-sm-4 mt-2 md-0">Podaj stałe łączne miesięczne zobowiązania klienta (nie licząc rat innych kredytów w naszym banku - zostaną uwzględnione automatycznie):</p>
             <div class="col my-2"><input type="number" step="0.01" th:field="*{staleZobowiazania}"></div>
         </div>
 
@@ -58,21 +58,16 @@
         </div>
     </form>
 
-    <div th:if="${grantCreditObject.okresSplaty != 0}">
+    <div th:if="${#httpServletRequest.requestURI == '/sendGrantCreditRequest'}">
         <div th:if="${!grantCreditObject.isErr()}">
             <div class="alert alert-warning">
-                <p th:text="${grantCreditObject.printZdolnosc()}"></p>
+                <p th:text="${grantCreditObject}"></p>
                 <p th:text="'Ryzyko udzielenia kredytu wynosi: ' + ${grantCreditObject.getPercentageRisk()} + '%'"></p>
             </div>
         </div>
         <div th:if="${grantCreditObject.isErr()}">
             <div class="alert alert-danger">
                 <strong>Błąd:</strong> <p th:text="${grantCreditObject.getErrorText()}"></p>
-            </div>
-        </div>
-        <div th:if="${grantCreditObject.getPercentageRisk() > 75}">
-            <div class="alert alert-danger">
-                <strong>Błąd:</strong> <p>Za duże ryzyko udzielenia kredytu</p>
             </div>
         </div>
     </div>
