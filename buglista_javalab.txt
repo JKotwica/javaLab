@@ -1,7 +1,6 @@
 BUGI I RZECZY DO ZROBIENIA:
-1. Pole numer konta żeby było podzielone
-2. Zrobić żeby dało się spłacić wszystkie raty danego kredytu jednym kliknięciem
-3. Usuwanie konta klienta dodać
+1. Zrobić żeby dało się spłacić wszystkie raty danego kredytu jednym kliknięciem
+2. Usuwanie konta klienta dodać
 
 SPRAWDZIĆ:
 1. System przelewów - czy na pewno zawsze prawidłowo pobiera pieniądze z konta nadawcy.

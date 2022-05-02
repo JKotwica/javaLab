@@ -5,10 +5,20 @@ public class Transaction {
     private double kwota;
     private int waluta;
     private String walutaName;
+    private String tytulPrzelewu;
 
     public boolean isSucceed;
     // potrzebne przy walidacji
     public String errorText;
+
+
+    public String getTytulPrzelewu() {
+        return tytulPrzelewu;
+    }
+
+    public void setTytulPrzelewu(String tytulPrzelewu) {
+        this.tytulPrzelewu = tytulPrzelewu;
+    }
 
     public double getKwota() {
         return kwota;

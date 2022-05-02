@@ -115,8 +115,8 @@ public class ClientController {
                         transaction.isSucceed = true;
                         loggedClient.setPersonOperationIterator(loggedClient.getPersonOperationIterator() + 1);
                         client.setPersonOperationIterator(client.getPersonOperationIterator() + 1);
-                        operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 1, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() + transaction.getKwota(), transaction.getKwota(), loggedClient.getStanKonta(), client.getNrKonta(), loggedClient.getWalutaName()));
-                        operationsHistory.add(new OperationsHistory(client.getLogin(), 2, client.getPersonOperationIterator(), client.getStanKonta() - kwotaDodana, kwotaDodana, client.getStanKonta(), loggedClient.getNrKonta(), client.getWalutaName()));
+                        operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 1, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() + transaction.getKwota(), transaction.getKwota(), loggedClient.getStanKonta(), client.getNrKonta(), loggedClient.getWalutaName(), transaction.getTytulPrzelewu()));
+                        operationsHistory.add(new OperationsHistory(client.getLogin(), 2, client.getPersonOperationIterator(), client.getStanKonta() - kwotaDodana, kwotaDodana, client.getStanKonta(), loggedClient.getNrKonta(), client.getWalutaName(), transaction.getTytulPrzelewu()));
                         serializeClientsFile();
                         serializeOperationsHistoryFile();
                     }
