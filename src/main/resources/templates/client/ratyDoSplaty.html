@@ -22,7 +22,7 @@
         <tr th:each="operation: ${clientRaty}">
             <td th:text="*{operation.getCreditNumber()}"></td>
             <td th:text="*{operation.showWartoscRaty() + ' PLN'}"></td>
-            <td th:text="*{operation.getTerminSplaty()}"></td>
+            <td th:text="*{operation.getFormattedTerminSplaty()}"></td>
         </tr>
     </table>
 
