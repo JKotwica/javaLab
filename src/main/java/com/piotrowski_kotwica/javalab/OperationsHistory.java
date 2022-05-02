@@ -20,6 +20,7 @@ public class OperationsHistory implements Serializable {
 
     // dla przelewów
     private String numerKonta;
+    private String tytulPrzelewu;
 
     // dla kredytów
     private int idKredytu;
@@ -38,7 +39,7 @@ public class OperationsHistory implements Serializable {
     }
 
     // konstruktor dla przelewów
-    OperationsHistory(String accountLogin, int operationType, int operationNumber, Double stanKontaPrzed, Double kwota, Double stanKontaPo, String numerKonta, String waluta) {
+    OperationsHistory(String accountLogin, int operationType, int operationNumber, Double stanKontaPrzed, Double kwota, Double stanKontaPo, String numerKonta, String waluta, String tytulPrzelewu) {
         this.accountLogin = accountLogin;
         this.operationType = operationType;
         this.operationNumber = operationNumber;
@@ -47,6 +48,7 @@ public class OperationsHistory implements Serializable {
         this.stanKontaPo = stanKontaPo;
         this.numerKonta = numerKonta;
         this.waluta = waluta;
+        this.tytulPrzelewu = tytulPrzelewu;
     }
 
     // konstruktor dla resetu hasła, zmiany hasła, utworzenia konta
@@ -70,6 +72,14 @@ public class OperationsHistory implements Serializable {
 
     public String getWaluta() {
         return waluta;
+    }
+
+    public String getTytulPrzelewu() {
+        return tytulPrzelewu;
+    }
+
+    public void setTytulPrzelewu(String tytulPrzelewu) {
+        this.tytulPrzelewu = tytulPrzelewu;
     }
 
     public int getIdKredytu() {
@@ -151,8 +161,8 @@ public class OperationsHistory implements Serializable {
     public String getOperationDesc() {
         return switch (operationType) {
             case 0 -> "Wpłata. Wpłacono " + outputFormat.format(kwota) + " " + waluta + ". Stan konta przed wpłatą: " + outputFormat.format(stanKontaPrzed) + " " + waluta + ". Stan konta po wpłacie: " + outputFormat.format(stanKontaPo) + " " + waluta;
-            case 1 -> "Przelew wychodzący. Kwota: " + outputFormat.format(kwota) + " " + waluta + ". Numer konta odbiorcy: " + numerKonta + ". Stan konta przed wykonaniem przelewu: " + outputFormat.format(stanKontaPrzed) + " " + waluta + ". Stan konta po wykonaniu przelewu: " + outputFormat.format(stanKontaPo) + " " + waluta;
-            case 2 -> "Przelew przychodzący. Kwota: " + outputFormat.format(kwota) + " " + waluta + ". Numer konta nadawcy: " + numerKonta + ". Stan konta przed odebraniem przelewu: " + outputFormat.format(stanKontaPrzed) + " " + waluta + ". Stan konta po odebraniu przelewu: " + outputFormat.format(stanKontaPo) + " " + waluta;
+            case 1 -> "Przelew wychodzący. Kwota: " + outputFormat.format(kwota) + " " + waluta + ". Tytuł przelewu: " + tytulPrzelewu + ". Numer konta odbiorcy: " + numerKonta + ". Stan konta przed wykonaniem przelewu: " + outputFormat.format(stanKontaPrzed) + " " + waluta + ". Stan konta po wykonaniu przelewu: " + outputFormat.format(stanKontaPo) + " " + waluta;
+            case 2 -> "Przelew przychodzący. Kwota: " + outputFormat.format(kwota) + " " + waluta + ". Tytuł przelewu: " + tytulPrzelewu + ". Numer konta nadawcy: " + numerKonta + ". Stan konta przed odebraniem przelewu: " + outputFormat.format(stanKontaPrzed) + " " + waluta + ". Stan konta po odebraniu przelewu: " + outputFormat.format(stanKontaPo) + " " + waluta;
             case 3 -> "Zmieniono hasło";
             case 4 -> "Zresetowano hasło";
             case 5 -> "Utworzono konto";
@@ -162,7 +172,7 @@ public class OperationsHistory implements Serializable {
         };
     }
 
-    @Override
+    /*@Override
     public String toString() {
         return switch (operationType) {
             case 0 -> "Operacja numer: " + operationNumber + ". Data operacji: " + operationDate + ". Wpłata. Wpłacono " + outputFormat.format(kwota) + " " + waluta + ". Stan konta przed wpłatą: " + outputFormat.format(stanKontaPrzed) + " " + waluta + ". Stan konta po wpłacie: " + outputFormat.format(stanKontaPo) + " " + waluta;
@@ -175,5 +185,5 @@ public class OperationsHistory implements Serializable {
             case 7 -> "Operacja numer: " + operationNumber + ". Data operacji: " + operationDate + ". Spłacono ratę kredytu numer " + idKredytu + " w wysokości " + outputFormat.format(kwota) + " " + waluta + ". Stan konta przed spłatą raty: " + outputFormat.format(stanKontaPrzed) + " " + waluta + ". Stan konta po spłacie raty: " + outputFormat.format(stanKontaPo) + " " + waluta;
             default -> "";
         };
-    }
+    }*/
 }

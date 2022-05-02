@@ -12,6 +12,7 @@
     <p th:text="'Numer konta odbiorcy: ' + ${operation.getNumerKonta()}"></p>
     <p th:text="'Data wykonania transakcji: ' + ${operation.getOperationDate()}"></p>
     <p th:text="'Kwota transakcji: ' + ${operation.showKwota() + ' ' + operation.getWaluta()}"></p>
+    <p th:text="'Tytuł przelewu: ' + ${operation.getTytulPrzelewu()}"></p>
 
     <footer th:include="fragments/footer :: footer">
     </footer>
