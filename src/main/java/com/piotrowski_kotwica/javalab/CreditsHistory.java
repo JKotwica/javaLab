@@ -25,16 +25,8 @@ public class CreditsHistory implements Serializable {
         return accountLogin;
     }
 
-    public void setAccountLogin(String accountLogin) {
-        this.accountLogin = accountLogin;
-    }
-
     public int getCreditNumber() {
         return creditNumber;
-    }
-
-    public void setCreditNumber(int creditNumber) {
-        this.creditNumber = creditNumber;
     }
 
     public Double getWartoscRaty() {
@@ -45,21 +37,7 @@ public class CreditsHistory implements Serializable {
         return outputFormat.format(wartoscRaty);
     }
 
-    public void setWartoscRaty(Double wartoscRaty) {
-        this.wartoscRaty = wartoscRaty;
-    }
-
     public Date getTerminSplaty() {
         return terminSplaty;
     }
-
-    public void setTerminSplaty(Date terminSplaty) {
-        this.terminSplaty = terminSplaty;
-    }
-
-    /*@Override
-    public String toString() {
-        String terminSplatyString = dateFormat.format(terminSplaty);
-        return "Rata kredytu numer: " + creditNumber + ". Wysokość raty: " + wartoscRaty + ". Termin spłaty: " + terminSplatyString;
-    }*/
 }

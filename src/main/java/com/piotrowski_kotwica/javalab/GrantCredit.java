@@ -37,20 +37,8 @@ public class GrantCredit {
         return iloscRat;
     }
 
-    public void setIloscRat(int iloscRat) {
-        this.iloscRat = iloscRat;
-    }
-
     public Double getWysokoscRaty() {
         return wysokoscRaty;
-    }
-
-    public void setWysokoscRaty(Double wysokoscRaty) {
-        this.wysokoscRaty = wysokoscRaty;
-    }
-
-    public boolean isPublicCalculation() {
-        return publicCalculation;
     }
 
     public void setPublicCalculation(boolean publicCalculation) {
@@ -61,16 +49,8 @@ public class GrantCredit {
         return wnioskowanaKwota;
     }
 
-    public void setWnioskowanaKwota(double wnioskowanaKwota) {
-        this.wnioskowanaKwota = wnioskowanaKwota;
-    }
-
     public double getPercentageRisk() {
         return percentageRisk;
-    }
-
-    public void setPercentageRisk(double percentageRisk) {
-        this.percentageRisk = percentageRisk;
     }
 
     public int getWiek() {
@@ -85,24 +65,12 @@ public class GrantCredit {
         return okresSplaty;
     }
 
-    public void setOkresSplaty(int okresSplaty) {
-        this.okresSplaty = okresSplaty;
-    }
-
     public double getWkladWlasny() {
         return wkladWlasny;
     }
 
-    public void setWkladWlasny(double wkladWlasny) {
-        this.wkladWlasny = wkladWlasny;
-    }
-
     public double getOprocentowanie() {
         return oprocentowanie;
-    }
-
-    public void setOprocentowanie(double oprocentowanie) {
-        this.oprocentowanie = oprocentowanie;
     }
 
     public double getRatyInne() {
@@ -118,16 +86,8 @@ public class GrantCredit {
         return staleZobowiazania;
     }
 
-    public void setStaleZobowiazania(double staleZobowiazania) {
-        this.staleZobowiazania = staleZobowiazania;
-    }
-
     public double getMiesiecznyDochod() {
         return miesiecznyDochod;
-    }
-
-    public void setMiesiecznyDochod(double miesiecznyDochod) {
-        this.miesiecznyDochod = miesiecznyDochod;
     }
 
     public boolean isErr() {

@@ -1,8 +1,6 @@
 package com.piotrowski_kotwica.javalab;
 
 import org.springframework.format.annotation.DateTimeFormat;
-import org.thymeleaf.util.StringUtils;
-
 import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
@@ -169,10 +167,6 @@ public class Person implements Serializable {
 
     public String getErrorText() {
         return errorText;
-    }
-
-    public void setErrorText(String errorText) {
-        this.errorText = errorText;
     }
 
     public int getWaluta() {
