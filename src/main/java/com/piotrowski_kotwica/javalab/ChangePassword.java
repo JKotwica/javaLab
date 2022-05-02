@@ -14,16 +14,8 @@ public class ChangePassword {
         return isOk;
     }
 
-    public void setOk(boolean ok) {
-        isOk = ok;
-    }
-
     public String getErrorText() {
         return errorText;
-    }
-
-    public void setErrorText(String errorText) {
-        this.errorText = errorText;
     }
 
     public String getLogin() {

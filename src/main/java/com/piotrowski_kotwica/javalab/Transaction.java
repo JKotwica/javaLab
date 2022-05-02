@@ -57,10 +57,6 @@ public class Transaction {
         return walutaName;
     }
 
-    public void setWalutaName(String walutaName) {
-        this.walutaName = walutaName;
-    }
-
     public boolean validateKwota() {
         if(this.getKwota() >= 10 && this.getKwota() <= 50000) {
             return true;
