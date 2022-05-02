@@ -31,8 +31,10 @@
                 </div>
             </div>
 
-            <div class="alert alert-danger">
-                <p class="m-0" th:text="*{transactionObject.errorText}"></p>
+            <div th:if="*{!transactionObject.isSucceed}">
+                <div class="alert alert-danger">
+                    <p class="m-0" th:text="*{transactionObject.errorText}"></p>
+                </div>
             </div>
         </h3>
     </div>
