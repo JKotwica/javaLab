@@ -226,7 +226,7 @@ public class ClientController {
                 for (CreditsHistory rataKredytu : creditsHistory) {
                     if (Objects.equals(loggedClientRaty.get(0), rataKredytu)) {
                         loggedClient.setPersonOperationIterator(loggedClient.getPersonOperationIterator() + 1);
-                        operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 7, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() + loggedClientRaty.get(0).getWartoscRaty(), loggedClientRaty.get(0).getWartoscRaty(), loggedClient.getStanKonta(), loggedClient.getPersonCreditsIterator()));
+                        operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 7, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() + loggedClientRaty.get(0).getWartoscRaty(), loggedClientRaty.get(0).getWartoscRaty(), loggedClient.getStanKonta(), loggedClient.getPersonCreditsIterator(), loggedClient.getWalutaName()));
                         loggedClient.setPozostaloDoSplaty(loggedClient.getPozostaloDoSplaty() - loggedClientRaty.get(0).getWartoscRaty());
                         loggedClient.setStanKonta(loggedClient.getStanKonta() - loggedClientRaty.get(0).getWartoscRaty());
 

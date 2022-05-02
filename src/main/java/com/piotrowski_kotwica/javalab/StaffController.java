@@ -97,7 +97,7 @@ public class StaffController implements Serializable {
                     client.setStanKonta(client.getStanKonta() + kwota);
                     transaction.isSucceed = true;
                     client.setPersonOperationIterator(client.getPersonOperationIterator() + 1);
-                    operationsHistory.add(new OperationsHistory(client.getLogin(), 0, client.getPersonOperationIterator(), client.getStanKonta() - kwota, kwota, client.getStanKonta()));
+                    operationsHistory.add(new OperationsHistory(client.getLogin(), 0, client.getPersonOperationIterator(), client.getStanKonta() - kwota, kwota, client.getStanKonta(), client.getWalutaName()));
                     serializeClientsFile();
                     serializeOperationsHistoryFile();
                     break;
@@ -171,7 +171,7 @@ public class StaffController implements Serializable {
         temp.setStanKonta(temp.getStanKonta() + grantCreditObject.getWnioskowanaKwota());
         temp.setPersonCreditsIterator(temp.getPersonCreditsIterator() + 1);
         temp.setPersonOperationIterator(temp.getPersonOperationIterator() + 1);
-        operationsHistory.add(new OperationsHistory(temp.getLogin(), 6, temp.getPersonOperationIterator(), temp.getStanKonta() - grantCreditObject.getWnioskowanaKwota(), grantCreditObject.getWnioskowanaKwota(), temp.getStanKonta(), temp.getPersonCreditsIterator()));
+        operationsHistory.add(new OperationsHistory(temp.getLogin(), 6, temp.getPersonOperationIterator(), temp.getStanKonta() - grantCreditObject.getWnioskowanaKwota(), grantCreditObject.getWnioskowanaKwota(), temp.getStanKonta(), temp.getPersonCreditsIterator(), temp.getWalutaName()));
 
         // zapisywanie rat
         Date dataSplaty = new Date();
