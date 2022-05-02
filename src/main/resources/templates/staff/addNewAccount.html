@@ -47,7 +47,7 @@
     <div th:if="${#httpServletRequest.requestURI == '/sendAddRequest'}">
         <h3>
             <div th:if="*{newClient.isOk()}">
-                <div class="alert alert-success">
+                <div class="alert alert-success mt-3">
                     <p>Pomyślnie utworzono nowe konto klienta</p>
                     <p><b>Dane logowania - proszę podać klientowi i zalecić zmianę hasła:</b></p>
                     <p class="m-0" th:text="'Login: ' + *{newClient.getLogin()}">Login</p>
@@ -56,7 +56,7 @@
             </div>
 
             <div th:if="*{!newClient.isOk()}">
-                <div class="alert alert-danger">
+                <div class="alert alert-danger mt-3">
                     <p class="m-0" th:text="*{newClient.getErrorText()}"></p>
                 </div>
             </div>

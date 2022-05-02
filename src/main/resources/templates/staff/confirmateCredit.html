@@ -1,13 +1,26 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <meta charset="UTF-8">
     <title>PPJK Bank</title>
+
+    <th:block th:include="fragments/documentHeader :: documentHeader">
+    </th:block>
 </head>
 <body>
 
-<h2>Udzielono kredytu</h2>
-<button><a th:href="@{/staffOnly}">Powrót do panelu pracownika</a></button>
+<nav th:include="fragments/staffOnlyNavbar :: staffOnlyNavbar" class="navbar navbar-expand-sm bg-dark navbar-dark">
+</nav>
+
+<div class="container">
+    <div class="alert alert-success mt-3">
+        <h3>Udzielono kredytu</h3>
+    </div>
+
+    <a class="btn btn-secondary mt-3" th:href="@{/clientsList}">Powrót do listy klientów</a>
+
+    <footer th:include="fragments/footer :: footer">
+    </footer>
+</div>
 
 </body>
 </html>

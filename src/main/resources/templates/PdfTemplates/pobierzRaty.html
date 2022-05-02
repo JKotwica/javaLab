@@ -2,14 +2,18 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>PPJK Bank</title>
+    <th:block th:include="fragments/documentHeader :: documentHeader">
+    </th:block>
 </head>
 <body>
 
 <div class="container">
 
-    <h1 style="text-align:center">PPJK Bank</h1>
-    <h3>Raty kredytów:</h3>
-    <table>
+    <div class="mt-4 p-5 bg-primary text-white rounded">
+        <h1 class="text-center">PPJK Bank</h1>
+    </div>
+    <h3 class="mt-2">Raty kredytów:</h3>
+    <table class="table table-striped">
         <tr>
             <td>Nr kredytu:</td>
             <td>Wysokość raty:</td>
