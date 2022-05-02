@@ -17,7 +17,7 @@ public class ChangePassword {
     public String getErrorText() {
         return errorText;
     }
-    
+
     public String getLogin() {
         return login;
     }
