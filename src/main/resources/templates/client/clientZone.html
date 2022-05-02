@@ -15,7 +15,7 @@
 
     <div class="alert alert-info mt-4">
         <p class="m-0">Twój numer konta:</p><b th:text="${loggedClient.nrKonta}">Numer konta</b>
-        <p class="mt-2 mb-0">Twój stan konta:</p><b th:text="${loggedClient.outputFormat.format(loggedClient.stanKonta)}">Stan konta</b>
+        <p class="mt-2 mb-0">Twój stan konta:</p><b th:text="${loggedClient.outputFormat.format(loggedClient.stanKonta) + ' ' + loggedClient.getWalutaName()}">Stan konta</b>
     </div>
 
     <a class="btn btn-outline-primary" th:href="@{/sendMoney}">Wykonaj przelew</a>

@@ -2,10 +2,10 @@ BUGI I RZECZY DO ZROBIENIA:
 1. Pole numer konta żeby było podzielone
 2. Zrobić żeby dało się spłacić wszystkie raty danego kredytu jednym kliknięciem
 3. Usuwanie konta klienta dodać
-4. Kwestia walut - wyświetlanie ich wszędzie oraz uwzględnianie odpowiedniej waluty np. przy udzielaniu kredytu
 
 SPRAWDZIĆ:
 1. System przelewów - czy na pewno zawsze prawidłowo pobiera pieniądze z konta nadawcy.
 2. System kredytów - sprawdzić, czy w wyliczaniu zdolności kredytowej nie ma żadnych anomalii typu zdolność może wyjść ujemna itd.
 3. Sprawdzić, czy wszędzie liczby są zaokrąglane do dwóch miejsc po przecinku.
 4. Przetestować system generowania potwierdzeń w PDF i rozpisywania rat kredytów - czy nie ma luk pozwalających łatwo wywalić program itd.
+5. Sprawdzić, czy waluty są dobrze przeliczane - zwłaszcza przy udzielaniu i spłacaniu kredytów.

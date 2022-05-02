@@ -68,6 +68,10 @@ public class OperationsHistory implements Serializable {
         this.waluta = waluta;
     }
 
+    public String getWaluta() {
+        return waluta;
+    }
+
     public int getIdKredytu() {
         return idKredytu;
     }
@@ -118,6 +122,10 @@ public class OperationsHistory implements Serializable {
 
     public Double getKwota() {
         return kwota;
+    }
+
+    public String showKwota() {
+        return outputFormat.format(kwota);
     }
 
     public void setKwota(Double kwota) {

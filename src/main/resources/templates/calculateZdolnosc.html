@@ -8,17 +8,17 @@
 <body class="bg-light">
 
 <div class="container pt-5 pb-4 my-5 border border-2 rounded-3">
-    <h3>Witamy w formularzu służącym do obliczania zdolności kredytyowej.</h3>
-    <p>Proszę wypełnić poniższy formularz, aby poznać swoją zdolność kredytową:</p>
+    <h3>Witamy w formularzu służącym do obliczania zdolności kredytyowej</h3>
+    <p>Proszę wypełnić poniższy formularz, aby poznać swoją zdolność kredytową. Pomimo, że nasz bank umożliwia prowadzenie kont w walutach innych niż złoty, to kredytów udzielamy wyłącznie w walucie PLN i w niej obliczamy również zdolność kredytową.</p>
 
     <form th:action="@{/sendCalculateRequest}" th:object="${zdolnoscCalculator}" method="post">
-        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj swój wiek (18-100):</p> <div class="col my-2"> <input type="number" th:field="*{wiek}"></div></div>
-        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj preferowany okres spłaty kredytu (1-30 lat):</p> <div class="col my-2"> <input type="number" th:field="*{okresSplaty}"></div></div>
-        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj preferowany wkład własny dla kredytu hipotecznego, jeśli interesuje Cię kredyt gotówkowy to wpisz 0:</p> <div class="col my-2"> <input type="number" step="0.01" th:field="*{wkladWlasny}"></div></div>
-        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj preferowane oprocentowanie (0.5%-15%):</p> <div class="col my-2"> <input type="number" step="0.01" th:field="*{oprocentowanie}"></div></div>
-        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj swoje łączne miesięczne zobowiązania z innych kredytów:</p> <div class="col my-2"> <input type="number" step="0.01" th:field="*{ratyInne}"></div></div>
-        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj swoje stałe łączne miesięczne zobowiązania (nie licząc rat innych kredytów):</p> <div class="col my-2"> <input type="number" step="0.01" th:field="*{staleZobowiazania}"></div></div>
-        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj swój miesięczny dochód:</p> <div class="col my-2"> <input type="number" step="0.01" th:field="*{miesiecznyDochod}"></div></div>
+        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj swój wiek (18-100):</p> <div class="col my-2"> <input type="number" th:field="*{wiek}"> lat</div></div>
+        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj preferowany okres spłaty kredytu (1-30 lat):</p> <div class="col my-2"> <input type="number" th:field="*{okresSplaty}"> lat</div></div>
+        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj preferowany wkład własny dla kredytu hipotecznego. Jeśli interesuje Cię kredyt gotówkowy, wówczas pomiń pole:</p> <div class="col my-2"> <input type="number" step="0.01" th:field="*{wkladWlasny}"> PLN</div></div>
+        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj preferowane oprocentowanie (0.5%-15%):</p> <div class="col my-2"> <input type="number" step="0.01" th:field="*{oprocentowanie}"> %</div></div>
+        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj swoje łączne miesięczne zobowiązania z innych kredytów:</p> <div class="col my-2"> <input type="number" step="0.01" th:field="*{ratyInne}"> PLN</div></div>
+        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj swoje stałe łączne miesięczne zobowiązania (nie licząc rat innych kredytów):</p> <div class="col my-2"> <input type="number" step="0.01" th:field="*{staleZobowiazania}"> PLN</div></div>
+        <div class="d-flex"><p class="col-sm-4 mt-2 md-0">Podaj swój miesięczny dochód:</p> <div class="col my-2"> <input type="number" step="0.01" th:field="*{miesiecznyDochod}"> PLN</div></div>
 
         <input class="btn btn-primary" type="submit" value="Oblicz zdolność">
         <button class="btn btn-secondary"><a class="text-light link-none-decoration" th:href="@{/calculateZdolnosc}">Resetuj</a></button>

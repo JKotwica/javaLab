@@ -161,17 +161,20 @@ public class StaffController implements Serializable {
 
         grantCreditObject.setWiek(years);
         grantCreditObject.setRatyInne(temp.getPozostaloDoSplaty());
+        grantCreditObject.setWalutaKlienta(temp.getWaluta());
 
         grantCreditObject.calculate();
     }
 
     public void authorizeCredit(GrantCredit grantCreditObject) {
         // zapisz kredyt, wydaj pieniądze
+        Double kwota = walutaConverter.convertWalutaToAnother(0, grantCreditObject.getWnioskowanaKwota(), temp.getWaluta());
+
         temp.setPozostaloDoSplaty(temp.getPozostaloDoSplaty() + grantCreditObject.getWnioskowanaKwota());
-        temp.setStanKonta(temp.getStanKonta() + grantCreditObject.getWnioskowanaKwota());
+        temp.setStanKonta(temp.getStanKonta() + kwota);
         temp.setPersonCreditsIterator(temp.getPersonCreditsIterator() + 1);
         temp.setPersonOperationIterator(temp.getPersonOperationIterator() + 1);
-        operationsHistory.add(new OperationsHistory(temp.getLogin(), 6, temp.getPersonOperationIterator(), temp.getStanKonta() - grantCreditObject.getWnioskowanaKwota(), grantCreditObject.getWnioskowanaKwota(), temp.getStanKonta(), temp.getPersonCreditsIterator(), temp.getWalutaName()));
+        operationsHistory.add(new OperationsHistory(temp.getLogin(), 6, temp.getPersonOperationIterator(), temp.getStanKonta() - kwota, kwota, temp.getStanKonta() + kwota, temp.getPersonCreditsIterator(), temp.getWalutaName()));
 
         // zapisywanie rat
         Date dataSplaty = new Date();

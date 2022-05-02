@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -114,8 +115,8 @@ public class ClientController {
                         transaction.isSucceed = true;
                         loggedClient.setPersonOperationIterator(loggedClient.getPersonOperationIterator() + 1);
                         client.setPersonOperationIterator(client.getPersonOperationIterator() + 1);
-                        operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 1, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() - kwotaDodana, kwotaDodana, loggedClient.getStanKonta(), client.getNrKonta()));
-                        operationsHistory.add(new OperationsHistory(client.getLogin(), 2, client.getPersonOperationIterator(), client.getStanKonta() - kwotaDodana, kwotaDodana, client.getStanKonta(), loggedClient.getNrKonta()));
+                        operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 1, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() + transaction.getKwota(), transaction.getKwota(), loggedClient.getStanKonta(), client.getNrKonta(), loggedClient.getWalutaName()));
+                        operationsHistory.add(new OperationsHistory(client.getLogin(), 2, client.getPersonOperationIterator(), client.getStanKonta() - kwotaDodana, kwotaDodana, client.getStanKonta(), loggedClient.getNrKonta(), client.getWalutaName()));
                         serializeClientsFile();
                         serializeOperationsHistoryFile();
                     }
@@ -222,13 +223,15 @@ public class ClientController {
         }
 
         if(!loggedClientRaty.isEmpty()) {
-            if(loggedClientRaty.get(0).getWartoscRaty() <= loggedClient.getStanKonta()) {
+            Double kwota = walutaConverter.convertWalutaToAnother(0, loggedClientRaty.get(0).getWartoscRaty(), loggedClient.getWaluta());
+
+            if(kwota <= loggedClient.getStanKonta()) {
                 for (CreditsHistory rataKredytu : creditsHistory) {
                     if (Objects.equals(loggedClientRaty.get(0), rataKredytu)) {
                         loggedClient.setPersonOperationIterator(loggedClient.getPersonOperationIterator() + 1);
-                        operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 7, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() + loggedClientRaty.get(0).getWartoscRaty(), loggedClientRaty.get(0).getWartoscRaty(), loggedClient.getStanKonta(), loggedClient.getPersonCreditsIterator(), loggedClient.getWalutaName()));
+                        operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 7, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() + kwota, kwota, loggedClient.getStanKonta(), loggedClient.getPersonCreditsIterator(), loggedClient.getWalutaName()));
                         loggedClient.setPozostaloDoSplaty(loggedClient.getPozostaloDoSplaty() - loggedClientRaty.get(0).getWartoscRaty());
-                        loggedClient.setStanKonta(loggedClient.getStanKonta() - loggedClientRaty.get(0).getWartoscRaty());
+                        loggedClient.setStanKonta(loggedClient.getStanKonta() - kwota);
 
                         creditsHistory.remove(rataKredytu);
                         loggedClientRaty.remove(0);

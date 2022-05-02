@@ -36,7 +36,7 @@ public class Transaction {
         walutaName = switch (waluta) {
             case 0 -> "PLN";
             case 1 -> "EUR";
-            case 3 -> "USD";
+            case 2 -> "USD";
             default -> "";
         };
 
