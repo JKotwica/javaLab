@@ -22,7 +22,7 @@
         </tr>
         <tr th:each="operation: ${accountHistory}">
             <td th:text="*{operation.getOperationNumber()}"></td>
-            <td th:text="*{operation.getOperationDate()}"></td>
+            <td th:text="*{operation.getFormattedOperationDate()}"></td>
             <td th:text="*{operation.getOperationDesc()}"></td>
             <td>
                 <a th:if="*{operation.getOperationType() == 1}" th:href="@{'/downloadPotwierdzenieTransakcji?operationNumber=' + ${operation.getOperationNumber()}}" class="btn btn-light">Pobierz potwierdzenie</a>

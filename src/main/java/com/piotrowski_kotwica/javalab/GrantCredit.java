@@ -98,6 +98,30 @@ public class GrantCredit {
         return errorText;
     }
 
+    public void setOkresSplaty(int okresSplaty) {
+        this.okresSplaty = okresSplaty;
+    }
+
+    public void setWkladWlasny(double wkladWlasny) {
+        this.wkladWlasny = wkladWlasny;
+    }
+
+    public void setOprocentowanie(double oprocentowanie) {
+        this.oprocentowanie = oprocentowanie;
+    }
+
+    public void setStaleZobowiazania(double staleZobowiazania) {
+        this.staleZobowiazania = staleZobowiazania;
+    }
+
+    public void setMiesiecznyDochod(double miesiecznyDochod) {
+        this.miesiecznyDochod = miesiecznyDochod;
+    }
+
+    public void setWnioskowanaKwota(double wnioskowanaKwota) {
+        this.wnioskowanaKwota = wnioskowanaKwota;
+    }
+
     public boolean calculate() {
         isErr = false;
 

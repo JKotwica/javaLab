@@ -21,7 +21,7 @@
         </tr>
         <tr th:each="operation: ${personHistory}">
             <td th:text="*{operation.getOperationNumber()}"></td>
-            <td th:text="*{operation.getOperationDate()}"></td>
+            <td th:text="*{operation.getFormattedOperationDate()}"></td>
             <td th:text="*{operation.getOperationDesc()}"></td>
         </tr>
     </table>

@@ -2,15 +2,16 @@ package com.piotrowski_kotwica.javalab;
 
 import java.io.Serializable;
 import java.text.DecimalFormat;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class OperationsHistory implements Serializable {
     // 0-wpłata z banku, 1-przelew wychodzący, 2-przelew przychodzący, 3-zmiana hasła, 4-zresetowanie hasła, 5-utworzenie konta, 6-wzięcie kredytu, 7-spłata raty
-    private int operationType;
+    private final int operationType;
 
-    private String accountLogin;
-    private int operationNumber;
-    private Date operationDate = new Date();
+    private final String accountLogin;
+    private final int operationNumber;
+    private final Date operationDate = new Date();
 
     // dla operacji: wpłata, przelewy i kredyty
     private Double stanKontaPrzed;
@@ -25,7 +26,8 @@ public class OperationsHistory implements Serializable {
     // dla kredytów
     private int idKredytu;
 
-    public final DecimalFormat outputFormat = new DecimalFormat("0.00");
+    final DecimalFormat outputFormat = new DecimalFormat("0.00");
+    final SimpleDateFormat pattern = new SimpleDateFormat("dd.MM.yyyy HH:m");
 
     // konstruktor dla wpłaty
     OperationsHistory(String accountLogin, int operationType, int operationNumber, Double stanKontaPrzed, Double kwota, Double stanKontaPo, String waluta) {
@@ -82,8 +84,8 @@ public class OperationsHistory implements Serializable {
         this.tytulPrzelewu = tytulPrzelewu;
     }
 
-    public Date getOperationDate() {
-        return operationDate;
+    public String getFormattedOperationDate() {
+        return pattern.format(operationDate);
     }
 
     public int getOperationNumber() {

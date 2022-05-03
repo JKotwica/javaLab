@@ -10,7 +10,7 @@
     <h1 style="text-align:center">PPJK Bank</h1>
     <h3 th:text="'Potwierdzenie transakcji numer ' + ${operation.getOperationNumber()}"></h3>
     <p th:text="'Numer konta odbiorcy: ' + ${operation.getNumerKonta()}"></p>
-    <p th:text="'Data wykonania transakcji: ' + ${operation.getOperationDate()}"></p>
+    <p th:text="'Data wykonania transakcji: ' + ${operation.getFormattedOperationDate()}"></p>
     <p th:text="'Kwota transakcji: ' + ${operation.showKwota() + ' ' + operation.getWaluta()}"></p>
     <p th:text="'Tytuł przelewu: ' + ${operation.getTytulPrzelewu()}"></p>
 
