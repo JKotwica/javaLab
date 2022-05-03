@@ -182,7 +182,7 @@ public class StaffController implements Serializable {
         tempCalendar.setTime(dataSplaty);
 
         for(int i = 0; i < grantCreditObject.getIloscRat(); i++) {
-            creditsHistory.add(new CreditsHistory(temp.getLogin(), temp.getPersonCreditsIterator(), grantCreditObject.getWysokoscRaty(), dataSplaty));
+            creditsHistory.add(new CreditsHistory(temp.getLogin(), temp.getPersonCreditsIterator(), i + 1, grantCreditObject.getWysokoscRaty(), dataSplaty));
 
             tempCalendar.add(Calendar.MONTH, 1);
             dataSplaty = tempCalendar.getTime();

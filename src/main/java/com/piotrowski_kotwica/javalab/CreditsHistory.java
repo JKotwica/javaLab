@@ -8,15 +8,17 @@ import java.util.Date;
 public class CreditsHistory implements Serializable {
     private final String accountLogin;
     private final int creditNumber;
+    private final int rataNumber;
     private final Double wartoscRaty;
     private final Date terminSplaty;
 
     final SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy");
     final DecimalFormat outputFormat = new DecimalFormat("0.00");
 
-    public CreditsHistory(String accountLogin, int creditNumber, Double wartoscRaty, Date terminSplaty) {
+    public CreditsHistory(String accountLogin, int creditNumber, int rataNumber, Double wartoscRaty, Date terminSplaty) {
         this.accountLogin = accountLogin;
         this.creditNumber = creditNumber;
+        this.rataNumber = rataNumber;
         this.wartoscRaty = wartoscRaty;
         this.terminSplaty = terminSplaty;
     }
@@ -27,6 +29,10 @@ public class CreditsHistory implements Serializable {
 
     public int getCreditNumber() {
         return creditNumber;
+    }
+
+    public int getRataNumber() {
+        return rataNumber;
     }
 
     public Double getWartoscRaty() {

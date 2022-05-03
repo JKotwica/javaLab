@@ -5,6 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.ArrayList;
@@ -214,37 +215,38 @@ public class ClientController {
         return "client/ratyDoSplaty";
     }
 
-    @RequestMapping("/splataNajbliszejRaty")
-    public String splacRate(Model model) {
+    @RequestMapping("/splataRaty")
+    public String splacRate(@RequestParam("creditId") int creditId, @RequestParam("rataId") int rataId, Model model) {
 
         if(loggedClient == null) {
             return goClientLoginPanel(model);
         }
 
         if(!loggedClientRaty.isEmpty()) {
-            Double kwota = walutaConverter.convertWalutaToAnother(0, loggedClientRaty.get(0).getWartoscRaty(), loggedClient.getWaluta());
+            for (CreditsHistory rataKredytu : loggedClientRaty) {
+                if (rataKredytu.getCreditNumber() == creditId && rataKredytu.getRataNumber() == rataId) {
+                    Double kwota = walutaConverter.convertWalutaToAnother(0, rataKredytu.getWartoscRaty(), loggedClient.getWaluta());
 
-            if(kwota <= loggedClient.getStanKonta()) {
-                for (CreditsHistory rataKredytu : creditsHistory) {
-                    if (Objects.equals(loggedClientRaty.get(0), rataKredytu)) {
+                    if(kwota <= loggedClient.getStanKonta()) {
                         loggedClient.setPersonOperationIterator(loggedClient.getPersonOperationIterator() + 1);
                         operationsHistory.add(new OperationsHistory(loggedClient.getLogin(), 7, loggedClient.getPersonOperationIterator(), loggedClient.getStanKonta() + kwota, kwota, loggedClient.getStanKonta(), loggedClient.getPersonCreditsIterator(), loggedClient.getWalutaName()));
-                        loggedClient.setPozostaloDoSplaty(loggedClient.getPozostaloDoSplaty() - loggedClientRaty.get(0).getWartoscRaty());
+                        loggedClient.setPozostaloDoSplaty(loggedClient.getPozostaloDoSplaty() - rataKredytu.getWartoscRaty());
                         loggedClient.setStanKonta(loggedClient.getStanKonta() - kwota);
 
                         creditsHistory.remove(rataKredytu);
-                        loggedClientRaty.remove(0);
+                        loggedClientRaty.remove(rataKredytu);
+
+                        serializeCreditsFile();
+                        serializeClientsFile();
+                        serializeOperationsHistoryFile();
+
                         break;
                     }
                 }
             }
+
+            model.addAttribute("clientRaty", loggedClientRaty);
         }
-
-        serializeCreditsFile();
-        serializeClientsFile();
-        serializeOperationsHistoryFile();
-
-        model.addAttribute("clientRaty", loggedClientRaty);
 
         return "client/ratyDoSplaty";
     }
