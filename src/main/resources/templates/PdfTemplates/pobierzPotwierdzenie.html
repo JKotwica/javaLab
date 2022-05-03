@@ -2,19 +2,59 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>PPJK Bank</title>
+
+    <style>
+        .serif-font {
+            font-family: sans-serif;
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem 0;
+            margin: 2rem 0;
+            color: #fff;
+            background-color: #007bff;
+            border-radius: 10px ;
+        }
+
+        .footer {
+            margin-top: 42rem;
+            text-align: center;
+            color: #4d4d4d;
+        }
+    </style>
+
 </head>
 <body>
 
 <div class="container">
 
-    <h1 style="text-align:center">PPJK Bank</h1>
+    <h1 class="header serif-font">PPJK Bank</h1>
     <h3 th:text="'Potwierdzenie transakcji numer ' + ${operation.getOperationNumber()}"></h3>
-    <p th:text="'Numer konta odbiorcy: ' + ${operation.getNumerKonta()}"></p>
-    <p th:text="'Data wykonania transakcji: ' + ${operation.getFormattedOperationDate()}"></p>
-    <p th:text="'Kwota transakcji: ' + ${operation.showKwota() + ' ' + operation.getWaluta()}"></p>
-    <p th:text="'Tytuł przelewu: ' + ${operation.getTytulPrzelewu()}"></p>
 
-    <footer th:include="fragments/footer :: footer">
+    <table class="serif-font">
+        <tr>
+            <td>Numer konta odbiorcy:</td>
+            <td><b th:text="${operation.getNumerKonta()}"></b></td>
+        </tr>
+
+        <tr>
+            <td>Data wykonania transakcji:</td>
+            <td><b th:text="${operation.getFormattedOperationDate()}"></b></td>
+        </tr>
+
+        <tr>
+            <td>Kwota transakcji:</td>
+            <td><b th:text="${operation.showKwota() + ' ' + operation.getWaluta()}"></b></td>
+        </tr>
+
+        <tr>
+            <td>Tytuł przelewu:</td>
+            <td><b th:text="${operation.getTytulPrzelewu()}"></b></td>
+        </tr>
+    </table>
+
+    <footer class="footer serif-font" th:include="fragments/footer :: footer">
     </footer>
 </div>
 
