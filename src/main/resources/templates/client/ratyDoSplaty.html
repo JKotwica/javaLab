@@ -28,7 +28,7 @@
                 <td th:text="*{operation.showWartoscRaty() + ' PLN'}"></td>
                 <td th:text="*{operation.getFormattedTerminSplaty()}"></td>
                 <td>
-                    <a th:href="@{'/splataRaty?creditId=' + ${operation.getCreditNumber()} + '&rataId=' + ${operation.getRataNumber()}}" class="btn btn-light">Spłać ratę</a>
+                    <a th:href="@{'/splataRaty?creditId=' + ${operation.getCreditNumber()} + '&rataId=' + ${operation.getRataNumber()}}" class="btn btn-light btn-sm">Spłać ratę</a>
                 </td>
             </tr>
         </table>
