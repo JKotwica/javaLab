@@ -328,7 +328,7 @@ public class Person implements Serializable {
     }
 
     public String getAdres() {
-        if(nrMieszkania != null) {
+        if(!nrMieszkania.isEmpty()) {
             return miasto + ", ul. " + ulica + " " + nrDomu + "/" + nrMieszkania;
         }
 

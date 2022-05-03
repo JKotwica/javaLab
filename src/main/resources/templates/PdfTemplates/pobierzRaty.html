@@ -15,12 +15,14 @@
     <h3 class="mt-2">Raty kredytów:</h3>
     <table class="table table-striped">
         <tr>
-            <td>Nr kredytu:</td>
+            <td>Numer kredytu:</td>
+            <td>Numer raty:</td>
             <td>Wysokość raty:</td>
             <td>Termin spłaty:</td>
         </tr>
         <tr th:each="operation: ${clientRaty}">
             <td th:text="*{operation.getCreditNumber()}"></td>
+            <td th:text="*{operation.getRataNumber()}"></td>
             <td th:text="*{operation.showWartoscRaty() + ' PLN'}"></td>
             <td th:text="*{operation.getFormattedTerminSplaty()}"></td>
         </tr>
