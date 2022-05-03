@@ -4,12 +4,14 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Base64;
 
 @SpringBootApplication
 public class JavaLabApplication {
 
-    private static final String pathToListFile = "data\\clients.data";
+    private static final String pathToClientListFile = "data\\clients.data";
     private static final String pathToHistoryFile = "data\\history.data";
     private static final String pathToCreditsFile = "data\\credits.data";
     public static ArrayList<Person> clients = new ArrayList<>();
@@ -17,179 +19,94 @@ public class JavaLabApplication {
     public static ArrayList<CreditsHistory> creditsHistory = new ArrayList<>();
     public static WalutaConverter walutaConverter = new WalutaConverter();
 
-    public static boolean serializeClientsFile() {
-        try {
-            FileOutputStream fos = new FileOutputStream(pathToListFile);
-            ObjectOutputStream oos = new ObjectOutputStream(fos);
-            oos.writeObject(clients);
-            oos.close();
-            fos.close();
-        }
-        catch (IOException ioe) {
-            ioe.printStackTrace();
-        }
-
-        return true;
-    }
-
-    public static boolean deserializeClientsFile() {
-        try {
-            FileInputStream fis = new FileInputStream(pathToListFile);
-            ObjectInputStream ois = new ObjectInputStream(fis);
-
-            clients = (ArrayList) ois.readObject();
-
-            ois.close();
-            fis.close();
-        }
-        catch (EOFException eof) {
-            System.out.println("Plik z danymi klientów jest pusty");
-            return false;
-        }
-        catch (FileNotFoundException fnf) {
-            System.out.println("Plik z danymi klientów nie istnieje. Zostanie utworzony");
-
+    public static boolean serializeObjectToFile(Serializable object, String pathToFile) {
+        if (object != null) {
             try {
-                File file = new File(pathToListFile);
-                file.createNewFile();
+                FileOutputStream fos = new FileOutputStream(pathToFile);
+                final ByteArrayOutputStream byteArrayOS = new ByteArrayOutputStream();
+                ObjectOutputStream oos = new ObjectOutputStream(byteArrayOS);
+
+                oos.writeObject(object);
+
+                fos.write(Base64.getEncoder().encodeToString(byteArrayOS.toByteArray()).getBytes(StandardCharsets.UTF_8));
+
+                oos.close();
+                fos.close();
+                return true;
             }
             catch (IOException ioe) {
                 ioe.printStackTrace();
                 return false;
             }
+        }
 
-            return false;
+        return false;
+    }
+
+    public static Object deserializeObjectFromFile(String pathToFile) {
+        try {
+            FileInputStream fis = new FileInputStream(pathToFile);
+            ByteArrayInputStream byteArrayIS = new ByteArrayInputStream(fis.readAllBytes());
+            String text = new String(byteArrayIS.readAllBytes(), StandardCharsets.UTF_8);
+
+            byte[] data = Base64.getDecoder().decode(text);
+
+            ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(data));
+            Object object = ois.readObject();
+
+            ois.close();
+            byteArrayIS.close();
+            fis.close();
+
+            return object;
+        }
+        catch (EOFException eof) {
+            System.out.printf("Plik: \"%s\" jest pusty.\r\n", pathToFile);
+            return null;
+        }
+        catch (FileNotFoundException fnf) {
+            System.out.printf("Plik: \"%s\" nie istnieje.\n", pathToFile);
+            return null;
         }
         catch (IOException ioe) {
             ioe.printStackTrace();
-            return false;
+            return null;
         }
         catch (ClassNotFoundException c) {
             System.out.println("Class not found");
             c.printStackTrace();
-            return false;
+            return null;
         }
+    }
 
-        return true;
+    public static boolean serializeClientsFile() {
+        return serializeObjectToFile(clients, pathToClientListFile);
     }
 
     public static boolean serializeOperationsHistoryFile() {
-        try {
-            FileOutputStream fos = new FileOutputStream(pathToHistoryFile);
-            ObjectOutputStream oos = new ObjectOutputStream(fos);
-            oos.writeObject(operationsHistory);
-            oos.close();
-            fos.close();
-        }
-        catch (IOException ioe) {
-            ioe.printStackTrace();
-        }
-
-        return true;
-    }
-
-    public static boolean deserializeOperationsHistoryFile() {
-        try {
-            FileInputStream fis = new FileInputStream(pathToHistoryFile);
-            ObjectInputStream ois = new ObjectInputStream(fis);
-
-            operationsHistory = (ArrayList) ois.readObject();
-
-            ois.close();
-            fis.close();
-        }
-        catch (EOFException eof) {
-            System.out.println("Plik z historią klienta operacji jest pusty");
-            return false;
-        }
-        catch (FileNotFoundException fnf) {
-            System.out.println("Plik z historią operacji nie istnieje. Zostanie utworzony");
-
-            try {
-                File file = new File(pathToHistoryFile);
-                file.createNewFile();
-            }
-            catch (IOException ioe) {
-                ioe.printStackTrace();
-                return false;
-            }
-
-            return false;
-        }
-        catch (IOException ioe) {
-            ioe.printStackTrace();
-            return false;
-        }
-        catch (ClassNotFoundException c) {
-            System.out.println("Class not found");
-            c.printStackTrace();
-            return false;
-        }
-
-        return true;
+        return serializeObjectToFile(operationsHistory, pathToHistoryFile);
     }
 
     public static boolean serializeCreditsFile() {
-        try {
-            FileOutputStream fos = new FileOutputStream(pathToCreditsFile);
-            ObjectOutputStream oos = new ObjectOutputStream(fos);
-            oos.writeObject(creditsHistory);
-            oos.close();
-            fos.close();
-        }
-        catch (IOException ioe) {
-            ioe.printStackTrace();
-        }
-
-        return true;
-    }
-
-    public static boolean deserializeCreditsFile() {
-        try {
-            FileInputStream fis = new FileInputStream(pathToCreditsFile);
-            ObjectInputStream ois = new ObjectInputStream(fis);
-
-            creditsHistory = (ArrayList) ois.readObject();
-
-            ois.close();
-            fis.close();
-        }
-        catch (EOFException eof) {
-            System.out.println("Plik z ratami kredytów jest pusty");
-            return false;
-        }
-        catch (FileNotFoundException fnf) {
-            System.out.println("Plik z ratami kredytów nie istnieje. Zostanie utworzony");
-
-            try {
-                File file = new File(pathToCreditsFile);
-                file.createNewFile();
-            }
-            catch (IOException ioe) {
-                ioe.printStackTrace();
-                return false;
-            }
-
-            return false;
-        }
-        catch (IOException ioe) {
-            ioe.printStackTrace();
-            return false;
-        }
-        catch (ClassNotFoundException c) {
-            System.out.println("Class not found");
-            c.printStackTrace();
-            return false;
-        }
-
-        return true;
+        return serializeObjectToFile(creditsHistory, pathToCreditsFile);
     }
 
     public static void main(String[] args) {
         SpringApplication.run(JavaLabApplication.class, args);
 
-        deserializeClientsFile();
-        deserializeOperationsHistoryFile();
-        deserializeCreditsFile();
+        Object readedObject = deserializeObjectFromFile(pathToClientListFile);
+        if (readedObject != null) {
+            clients = (ArrayList) readedObject;
+        }
+
+        readedObject = deserializeObjectFromFile(pathToHistoryFile);
+        if (readedObject != null) {
+            operationsHistory = (ArrayList) readedObject;
+        }
+
+        readedObject = deserializeObjectFromFile(pathToCreditsFile);
+        if (readedObject != null) {
+            creditsHistory = (ArrayList) readedObject;
+        }
     }
 }
