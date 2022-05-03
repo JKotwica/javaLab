@@ -25,9 +25,10 @@ public class OperationsHistory implements Serializable {
 
     // dla kredytów
     private int idKredytu;
+    private int numerRaty;
 
     final DecimalFormat outputFormat = new DecimalFormat("0.00");
-    final SimpleDateFormat pattern = new SimpleDateFormat("dd.MM.yyyy HH:m");
+    final SimpleDateFormat pattern = new SimpleDateFormat("dd.MM.yyyy HH:mm");
 
     // konstruktor dla wpłaty
     OperationsHistory(String accountLogin, int operationType, int operationNumber, Double stanKontaPrzed, Double kwota, Double stanKontaPo, String waluta) {
@@ -60,7 +61,7 @@ public class OperationsHistory implements Serializable {
         this.operationNumber = operationNumber;
     }
 
-    // konstruktor dla kredytów
+    // konstruktor dla udzielania kredytów
     OperationsHistory(String accountLogin, int operationType, int operationNumber, Double stanKontaPrzed, Double kwota, Double stanKontaPo, int idKredytu, String waluta) {
         this.accountLogin = accountLogin;
         this.operationType = operationType;
@@ -69,6 +70,19 @@ public class OperationsHistory implements Serializable {
         this.kwota = kwota;
         this.stanKontaPo = stanKontaPo;
         this.idKredytu = idKredytu;
+        this.waluta = waluta;
+    }
+
+    // konstruktor dla spłaty raty kredytu
+    OperationsHistory(String accountLogin, int operationType, int operationNumber, Double stanKontaPrzed, Double kwota, Double stanKontaPo, int idKredytu, int numerRaty, String waluta) {
+        this.accountLogin = accountLogin;
+        this.operationType = operationType;
+        this.operationNumber = operationNumber;
+        this.stanKontaPrzed = stanKontaPrzed;
+        this.kwota = kwota;
+        this.stanKontaPo = stanKontaPo;
+        this.idKredytu = idKredytu;
+        this.numerRaty = numerRaty;
         this.waluta = waluta;
     }
 
@@ -116,8 +130,8 @@ public class OperationsHistory implements Serializable {
             case 3 -> "Zmieniono hasło";
             case 4 -> "Zresetowano hasło";
             case 5 -> "Utworzono konto";
-            case 6 -> "Udzielono kredytu w wysokości " + outputFormat.format(kwota) + " " + waluta + ". Stan konta przed udzieleniem kredytu: " + outputFormat.format(stanKontaPrzed) + " " + waluta + ". Stan konta po udzieleniu kredytu: " + outputFormat.format(stanKontaPo) + " " + waluta;
-            case 7 -> "Spłacono ratę kredytu numer " + idKredytu + " w wysokości " + outputFormat.format(kwota) + " " + waluta + ". Stan konta przed spłatą raty: " + outputFormat.format(stanKontaPrzed) + " " + waluta + ". Stan konta po spłacie raty: " + outputFormat.format(stanKontaPo) + " " + waluta;
+            case 6 -> "Udzielono kredytu w wysokości: " + outputFormat.format(kwota) + " " + waluta + ". Stan konta przed udzieleniem kredytu: " + outputFormat.format(stanKontaPrzed) + " " + waluta + ". Stan konta po udzieleniu kredytu: " + outputFormat.format(stanKontaPo) + " " + waluta;
+            case 7 -> "Spłacono ratę numer: " + numerRaty + " kredytu numer: " + idKredytu + " w wysokości: " + outputFormat.format(kwota) + " " + waluta + ". Stan konta przed spłatą raty: " + outputFormat.format(stanKontaPrzed) + " " + waluta + ". Stan konta po spłacie raty: " + outputFormat.format(stanKontaPo) + " " + waluta;
             default -> "";
         };
     }

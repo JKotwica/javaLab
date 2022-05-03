@@ -49,8 +49,8 @@ public class GrantCredit {
         return wnioskowanaKwota;
     }
 
-    public double getPercentageRisk() {
-        return percentageRisk;
+    public String getFormattedPercentageRisk() {
+        return outputFormat.format(percentageRisk);
     }
 
     public int getWiek() {
@@ -73,8 +73,8 @@ public class GrantCredit {
         return oprocentowanie;
     }
 
-    public double getRatyInne() {
-        return ratyInne;
+    public String getFormattedRatyInne() {
+        return outputFormat.format(ratyInne);
     }
 
     public void setRatyInne(double ratyInne) {
@@ -251,7 +251,7 @@ public class GrantCredit {
             wysokoscRaty = (wnioskowanaKwota + wnioskowanaKwota * 0.01 * oprocentowanie) / iloscRat;
 
             if(wysokoscRaty < 50) {
-                errorText = "Wyliczona miesięczna kwota raty kredytu wynosi " + outputFormat.format(wysokoscRaty) + ". Minimalna miesięczna kwota raty kredytu wynosi 50 PLN. Dla podanych parametrów nie można udzielić kredytu";
+                errorText = "Wyliczona miesięczna kwota raty kredytu wynosi " + outputFormat.format(wysokoscRaty) + " PLN. Minimalna miesięczna kwota raty kredytu wynosi 50 PLN. Dla podanych parametrów nie można udzielić kredytu";
                 isErr = true;
                 return false;
             }
