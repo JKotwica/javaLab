@@ -289,6 +289,47 @@ public class StaffController implements Serializable {
         return new ModelAndView("staff/resetUserPassword", "client", temp);
     }
 
+    @RequestMapping("/deleteUserAccount")
+    public String deleteUserAccount(@RequestParam("id") String id, Model model) {
+
+        if(!staffLogged) {
+            return goStaffLoginPanel(model);
+        }
+
+        for (Person client : clients) {
+            if (Objects.equals(id, client.getLogin())) {
+                temp = client;
+                model.addAttribute("client", temp);
+                break;
+            }
+        }
+
+        return "staff/deleteUserAccount";
+    }
+
+    @RequestMapping("/sendDeleteUserAccountRequest")
+    public ModelAndView sendDeleteUserAccountRequest(Model model) {
+
+        if(!staffLogged) {
+            goStaffLoginPanel(model);
+            return new ModelAndView ("staff/staffLoginScreen");
+        }
+
+        if(temp.getStanKonta() > 0 || temp.getPozostaloDoSplaty() > 0) {
+            return new ModelAndView("staff/deleteUserAccount", "client", temp);
+        }
+
+        operationsHistory.removeIf(operation -> Objects.equals(temp.getLogin(), operation.getAccountLogin()));
+        creditsHistory.removeIf(credit -> Objects.equals(temp.getLogin(), credit.getAccountLogin()));
+        clients.remove(temp);
+
+        serializeClientsFile();
+        serializeOperationsHistoryFile();
+        serializeCreditsFile();
+
+        return new ModelAndView("staff/deleteUserAccountSucced");
+    }
+
     @RequestMapping("/logoutStaff")
     public String logoutStaff() {
 

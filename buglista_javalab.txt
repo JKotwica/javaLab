@@ -1,7 +1,3 @@
-BUGI I RZECZY DO ZROBIENIA:
-1. Zrobić żeby dało się spłacić wszystkie raty danego kredytu jednym kliknięciem
-2. Usuwanie konta klienta dodać
-
 SPRAWDZIĆ:
 1. System przelewów - czy na pewno zawsze prawidłowo pobiera pieniądze z konta nadawcy.
 2. System kredytów - sprawdzić, czy w wyliczaniu zdolności kredytowej nie ma żadnych anomalii typu zdolność może wyjść ujemna itd.

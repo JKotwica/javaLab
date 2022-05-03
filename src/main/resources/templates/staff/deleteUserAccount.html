@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PPJK Bank</title>
+    <th:block th:include="fragments/documentHeader :: documentHeader">
+    </th:block>
+</head>
+<body>
+
+<div class="container">
+    <h3 class="mt-3">Witamy na ekranie służącym do usuwania konta klienta:</h3>
+    <p>UWAGA: Usunięcie konta możliwe jest tylko, jeśli zostały spłacone wszelkie kredyty zaciągnięte w naszym banku oraz wypłacone lub przelane na inne konto wszystkie pieniądze</p>
+    <p>Usuwanie konta dla klienta:</p>
+    <p th:text="'Imię: ' + ${client.imie}">Imię:</p>
+    <p th:text="'Nazwisko: ' + ${client.nazwisko}">Nazwisko:</p>
+    <p th:text="'Numer konta: ' + ${client.nrKonta}">Numer konta:</p>
+    <p th:text="'Login: ' + ${client.login}">Login:</p>
+    <div class="alert alert-info">
+        <p>Proszę zachęcić klienta do pozostawienia konta u nas i zaproponować korzystnie oprocentowany kredyt. Jeśli mimo wszystko klient zdecydował o usunięciu konta można to zrobić przyciskiem dostępnym poniżej.</p>
+    </div>
+
+    <a class="btn btn-primary" th:href="@{/sendDeleteUserAccountRequest}">Usuń konto</a><br />
+    <a class="btn btn-secondary mt-3" th:href="@{/clientsList}">Powrót do listy klientów</a>
+
+    <div th:if="${#httpServletRequest.requestURI == '/sendDeleteUserAccountRequest'}">
+        <div class="alert alert-warning mt-3">
+            <h4 class="m-0">Nie można usunąć konta, ponieważ pozostały na nim pieniądze lub niespłacone kredyty</h4>
+        </div>
+    </div>
+
+    <footer th:include="fragments/footer :: footer">
+    </footer>
+</div>
+
+</body>
+</html>

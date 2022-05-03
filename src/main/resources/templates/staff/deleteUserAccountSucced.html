@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PPJK Bank</title>
+    <th:block th:include="fragments/documentHeader :: documentHeader">
+    </th:block>
+</head>
+<body>
+
+<div class="container">
+    <h3 class="mt-3">Pomyślnie usunięto konto klienta</h3>
+
+    <a class="btn btn-secondary mt-3" th:href="@{/clientsList}">Powrót do listy klientów</a>
+
+    <footer th:include="fragments/footer :: footer">
+    </footer>
+</div>
+
+</body>
+</html>
