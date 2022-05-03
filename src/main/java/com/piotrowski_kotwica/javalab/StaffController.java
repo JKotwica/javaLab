@@ -214,6 +214,31 @@ public class StaffController implements Serializable {
         return new ModelAndView ("staff/grantCredit", "grantCreditObject", grantCreditObject);
     }
 
+    @RequestMapping("/kursyWalut")
+    public ModelAndView kursyWalut(Model model) {
+
+        if(!staffLogged) {
+            goStaffLoginPanel(model);
+            return new ModelAndView ("staff/staffLoginScreen");
+        }
+
+        return new ModelAndView ("staff/kursyWalut", "walutaConverter", walutaConverter);
+    }
+
+    @RequestMapping("/sendZmienKursyRequest")
+    public ModelAndView sendZmienKursyRequest(@ModelAttribute WalutaConverter walutaConverterObject, Model model) {
+
+        if(!staffLogged) {
+            goStaffLoginPanel(model);
+            return new ModelAndView ("staff/staffLoginScreen");
+        }
+
+        walutaConverter = walutaConverterObject;
+        serializeCoursesFile();
+
+        return new ModelAndView ("staff/kursyWalut", "walutaConverter", walutaConverter);
+    }
+
     @RequestMapping(value = "/sendGrantCreditRequest", params = "grantCredit")
     public ModelAndView sendGrantCreditRequest(@ModelAttribute GrantCredit grantCreditObject, Model model) {
 

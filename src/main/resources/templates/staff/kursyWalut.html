@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>PPJK Bank</title>
+    <th:block th:include="fragments/documentHeader :: documentHeader">
+    </th:block>
+</head>
+<body>
+
+<nav th:include="fragments/staffOnlyNavbar :: staffOnlyNavbar" class="navbar navbar-expand-sm bg-dark navbar-dark">
+</nav>
+
+<div class="container">
+
+    <h3 class="mt-3">Witamy w panelu modyfikacji kursów walut</h3>
+    <p>Tutaj należy regularnie dostosowywać obowiązujące w naszym banku kursy walut do kursów ustalonych przez NBP.</p>
+
+    <form th:action="@{/sendZmienKursyRequest}" th:object="${walutaConverter}" method="post">
+        <div class="d-flex">
+            <p class="col-sm-4 mt-2 md-0">Kurs złotego do euro:</p>
+            <div class="col my-2">1 PLN = <input type="number" min="0.01" max="100" step="0.01" required th:field="*{PLNtoEUR}"> EUR</div>
+        </div>
+
+        <div class="d-flex">
+            <p class="col-sm-4 mt-2 md-0">Kurs złotego do dolara amerykańskiego:</p>
+            <div class="col my-2">1 PLN = <input type="number" min="0.01" max="100" step="0.01" required th:field="*{PLNtoUSD}"> USD</div>
+        </div>
+
+        <div class="d-flex">
+            <p class="col-sm-4 mt-2 md-0">Kurs euro do złotego:</p>
+            <div class="col my-2">1 EUR = <input type="number" min="0.01" max="100" step="0.01" required th:field="*{EURtoPLN}"> PLN</div>
+        </div>
+
+        <div class="d-flex">
+            <p class="col-sm-4 mt-2 md-0">Kurs euro do dolara amerykańskiego:</p>
+            <div class="col my-2">1 EUR = <input type="number" min="0.01" max="100" step="0.01" required th:field="*{EURtoUSD}"> USD</div>
+        </div>
+
+        <div class="d-flex">
+            <p class="col-sm-4 mt-2 md-0">Kurs dolara amerykańskiego do złotego:</p>
+            <div class="col my-2">1 USD = <input type="number" min="0.01" max="100" step="0.01" required th:field="*{USDtoPLN}"> PLN</div>
+        </div>
+
+        <div class="d-flex">
+            <p class="col-sm-4 mt-2 md-0">Kurs dolara amerykańskiego do euro:</p>
+            <div class="col my-2">1 USD = <input type="number" min="0.01" max="100" step="0.01" required th:field="*{USDtoEUR}"> EUR</div>
+        </div>
+
+        <div class="d-flex mb-4">
+            <a class="btn btn-primary ms-2" th:href="@{/kursyWalut}">Resetuj do zapisanego kursu</a>
+            <input class="btn btn-primary ms-2" type="submit" name="zmienKurs" value="Zmień kursy walut">
+        </div>
+    </form>
+
+    <div th:if="${#httpServletRequest.requestURI == '/sendZmienKursyRequest'}">
+        <div class="alert alert-warning mt-3">
+            <p>Zapisano zaktualizowane kursy walut</p>
+        </div>
+    </div>
+
+    <a class="btn btn-secondary" th:href="@{/staffOnly}">Powrót do panelu pracownika</a>
+
+    <footer th:include="fragments/footer :: footer">
+    </footer>
+</div>
+
+</body>
+</html>

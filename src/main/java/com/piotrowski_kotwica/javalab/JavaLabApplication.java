@@ -14,6 +14,7 @@ public class JavaLabApplication {
     private static final String pathToClientListFile = "data\\clients.data";
     private static final String pathToHistoryFile = "data\\history.data";
     private static final String pathToCreditsFile = "data\\credits.data";
+    private static final String pathToCoursesFile = "data\\courses.data";
     public static ArrayList<Person> clients = new ArrayList<>();
     public static ArrayList<OperationsHistory> operationsHistory = new ArrayList<>();
     public static ArrayList<CreditsHistory> creditsHistory = new ArrayList<>();
@@ -91,6 +92,10 @@ public class JavaLabApplication {
         return serializeObjectToFile(creditsHistory, pathToCreditsFile);
     }
 
+    public static boolean serializeCoursesFile() {
+        return serializeObjectToFile(walutaConverter, pathToCoursesFile);
+    }
+
     public static void main(String[] args) {
         SpringApplication.run(JavaLabApplication.class, args);
 
@@ -107,6 +112,11 @@ public class JavaLabApplication {
         readedObject = deserializeObjectFromFile(pathToCreditsFile);
         if (readedObject != null) {
             creditsHistory = (ArrayList) readedObject;
+        }
+
+        readedObject = deserializeObjectFromFile(pathToCoursesFile);
+        if (readedObject != null) {
+            walutaConverter = (WalutaConverter) readedObject;
         }
     }
 }

@@ -2,6 +2,8 @@ package com.piotrowski_kotwica.javalab;
 
 import java.text.DecimalFormat;
 
+import static com.piotrowski_kotwica.javalab.JavaLabApplication.walutaConverter;
+
 public class GrantCredit {
     private boolean publicCalculation = false;
     private int wiek;
@@ -78,8 +80,7 @@ public class GrantCredit {
     }
 
     public void setRatyInne(double ratyInne) {
-        WalutaConverter converter = new WalutaConverter();
-        this.ratyInne = converter.convertWalutaToAnother(walutaKlienta, ratyInne, 0);
+        this.ratyInne = walutaConverter.convertWalutaToAnother(walutaKlienta, ratyInne, 0);
     }
 
     public double getStaleZobowiazania() {
