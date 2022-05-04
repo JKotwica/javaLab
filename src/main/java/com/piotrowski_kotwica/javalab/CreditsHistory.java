@@ -44,7 +44,7 @@ public class CreditsHistory implements Serializable {
     }
 
     public String getFormattedTerminSplaty() {
-        SimpleDateFormat pattern = new SimpleDateFormat("dd.MM.yyyy");
-        return pattern.format(terminSplaty);
+        //SimpleDateFormat pattern = new SimpleDateFormat("dd.MM.yyyy");
+        return dateFormat.format(terminSplaty);
     }
 }

@@ -11,7 +11,6 @@ public class Transaction {
     // potrzebne przy walidacji
     public String errorText;
 
-
     public String getTytulPrzelewu() {
         return tytulPrzelewu;
     }
@@ -73,11 +72,10 @@ public class Transaction {
     }
 
     public boolean checkAccountState(Double senderClientState) {
-
         if(senderClientState < this.getKwota()) {
             return false;
-        } else {
-            return true;
         }
+
+        return true;
     }
 }

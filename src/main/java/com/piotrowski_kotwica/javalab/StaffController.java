@@ -357,7 +357,6 @@ public class StaffController implements Serializable {
 
     @RequestMapping("/logoutStaff")
     public String logoutStaff() {
-
         staffLogged = false;
         temp = null;
 

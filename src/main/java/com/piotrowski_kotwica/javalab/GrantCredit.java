@@ -27,9 +27,7 @@ public class GrantCredit {
 
     public final DecimalFormat outputFormat = new DecimalFormat("0.00");
 
-    public GrantCredit(){
-
-    }
+    public GrantCredit() {}
 
     public void setWalutaKlienta(int walutaKlienta) {
         this.walutaKlienta = walutaKlienta;
@@ -123,7 +121,7 @@ public class GrantCredit {
         this.wnioskowanaKwota = wnioskowanaKwota;
     }
 
-    public boolean calculate() {
+    public void calculate() {
         isErr = false;
 
         // walidacja wieku służy obliczaniu zdolności kredytowej w kalkulatorze dostępnym dla każdego na głównej stronie banku
@@ -131,12 +129,12 @@ public class GrantCredit {
         if (wiek < 18) {
             errorText = "Za młody wiek na wzięcie kredytu";
             isErr = true;
-            return false;
+            return;
         }
         if (wiek > 100) {
             errorText = "Podaj prawidłowy wiek";
             isErr = true;
-            return false;
+            return;
         }
 
         // walidacja wnioskowanej kwoty kredytu wykonywana jest tylko podczas wyliczania zdolności kredytowej przez pracownika dla konkretnego klienta
@@ -144,77 +142,77 @@ public class GrantCredit {
             if(wnioskowanaKwota < 500) {
                 errorText = "Minimalna możliwa kwota udzielanego kredytu wynosi 500 PLN";
                 isErr = true;
-                return false;
+                return;
             }
 
             if(wnioskowanaKwota > 1000000) {
                 errorText = "Maksymalna możliwa kwota udzielanego kredytu wynosi 1000000 PLN";
                 isErr = true;
-                return false;
+                return;
             }
         }
 
         if (okresSplaty < 1) {
             errorText = "Minimalny okres spłaty kredytu wynosi jeden rok. Podaj inną wartość";
             isErr = true;
-            return false;
+            return;
         }
         if (okresSplaty > 30) {
             errorText = "Maksymalny okres spłaty kredytu wynosi 30 lat. Podaj inną wartość";
             isErr = true;
-            return false;
+            return;
         }
 
         if (wkladWlasny < 0) {
             errorText = "Podaj prawidłową kwotę wkładu własnego";
             isErr = true;
-            return false;
+            return;
         }
         if (wkladWlasny > 0 && wkladWlasny < 1000) {
             errorText = "Dla kredytu hipotecznego minimalny możliwy wkład własny wynosi 1000 PLN";
             isErr = true;
-            return false;
+            return;
         }
 
         if (oprocentowanie < 0.5) {
             errorText = "Minimalne możliwe oprocentowanie wynosi 0.5%. Podaj inną wartość";
             isErr = true;
-            return false;
+            return;
         }
         if (oprocentowanie > 15) {
             errorText = "Maksymalne możliwe oprocentowanie wynosi 15%. Podaj inną wartość";
             isErr = true;
-            return false;
+            return;
         }
 
         if (ratyInne < 0) {
             errorText = "Podaj prawidłową miesięczną kwotę rat aktualnie spłacanych kredytów";
             isErr = true;
-            return false;
+            return;
         }
 
         if (staleZobowiazania < 0) {
             errorText = "Podaj prawidłową kwotę miesięcznych stałych zobowiązań finansowych";
             isErr = true;
-            return false;
+            return;
         }
 
         if (miesiecznyDochod < 1500) {
             errorText = "Minimalny miesięczny dochód przy którym można starać się o kredyt wynosi 1500 PLN";
             isErr = true;
-            return false;
+            return;
         }
         if (miesiecznyDochod > 500000) {
             errorText = "Obsługujemy wyłącznie klientów indywidualnych, których miesięczny dochód nie przekracza 500000 PLN";
             isErr = true;
-            return false;
+            return;
         }
 
         double laczneZobowiazania = ratyInne + staleZobowiazania;
         if (laczneZobowiazania >= miesiecznyDochod * 0.95) {
             errorText = "Dla osoby o podanych danych zdolność kredytowa nie istnieje";
             isErr = true;
-            return false;
+            return;
         }
 
         int miesiaceSplaty = okresSplaty * 12;
@@ -243,7 +241,7 @@ public class GrantCredit {
             if(percentageRisk > 75) {
                 errorText = "Obliczone ryzyko udzielenia kredytu wynosi " + outputFormat.format(percentageRisk) + "%. Maksymalne dopuszczalne ryzyko wynosi 75%";
                 isErr = true;
-                return false;
+                return;
             }
 
             // obliczanie rat
@@ -254,11 +252,8 @@ public class GrantCredit {
             if(wysokoscRaty < 50) {
                 errorText = "Wyliczona miesięczna kwota raty kredytu wynosi " + outputFormat.format(wysokoscRaty) + " PLN. Minimalna miesięczna kwota raty kredytu wynosi 50 PLN. Dla podanych parametrów nie można udzielić kredytu";
                 isErr = true;
-                return false;
             }
         }
-
-        return true;
     }
 
     @Override

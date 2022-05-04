@@ -80,20 +80,28 @@ public class JavaLabApplication {
         }
     }
 
-    public static boolean serializeClientsFile() {
-        return serializeObjectToFile(clients, pathToClientListFile);
+    public static void serializeClientsFile() {
+        if (!serializeObjectToFile(clients, pathToClientListFile)) {
+            System.err.println("Błąd podczas serializacji danych klientów.");
+        }
     }
 
-    public static boolean serializeOperationsHistoryFile() {
-        return serializeObjectToFile(operationsHistory, pathToHistoryFile);
+    public static void serializeOperationsHistoryFile() {
+        if (!serializeObjectToFile(operationsHistory, pathToHistoryFile)) {
+            System.err.println("Błąd podczas serializacji historii operacji.");
+        }
     }
 
-    public static boolean serializeCreditsFile() {
-        return serializeObjectToFile(creditsHistory, pathToCreditsFile);
+    public static void serializeCreditsFile() {
+        if (!serializeObjectToFile(creditsHistory, pathToCreditsFile)) {
+            System.err.println("Błąd podczas serializacji danych o kredytach.");
+        }
     }
 
-    public static boolean serializeCoursesFile() {
-        return serializeObjectToFile(walutaConverter, pathToCoursesFile);
+    public static void serializeCoursesFile() {
+        if (!serializeObjectToFile(walutaConverter, pathToCoursesFile)) {
+            System.err.println("Błąd podczas serializacji danych o kursach walut.");
+        }
     }
 
     public static void main(String[] args) {
@@ -101,17 +109,17 @@ public class JavaLabApplication {
 
         Object readedObject = deserializeObjectFromFile(pathToClientListFile);
         if (readedObject != null) {
-            clients = (ArrayList) readedObject;
+            clients = (ArrayList<Person>) readedObject;
         }
 
         readedObject = deserializeObjectFromFile(pathToHistoryFile);
         if (readedObject != null) {
-            operationsHistory = (ArrayList) readedObject;
+            operationsHistory = (ArrayList<OperationsHistory>) readedObject;
         }
 
         readedObject = deserializeObjectFromFile(pathToCreditsFile);
         if (readedObject != null) {
-            creditsHistory = (ArrayList) readedObject;
+            creditsHistory = (ArrayList<CreditsHistory>) readedObject;
         }
 
         readedObject = deserializeObjectFromFile(pathToCoursesFile);

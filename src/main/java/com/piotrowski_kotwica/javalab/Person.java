@@ -11,6 +11,7 @@ import static com.piotrowski_kotwica.javalab.JavaLabApplication.clients;
 public class Person implements Serializable {
     private String imie;
     private String nazwisko;
+
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date dataUrodzenia;
     private String pesel;
@@ -187,7 +188,6 @@ public class Person implements Serializable {
     }
 
     public boolean validatePerson() {
-
         if(imie.length()<2 || imie.matches(".*[0-9].*")) {
             errorText = "Należy podać prawidłowe imię";
             return false;
