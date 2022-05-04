@@ -259,7 +259,7 @@ public class StaffController implements Serializable {
     }
 
     @RequestMapping(value = "/sendGrantCreditRequest", params = "calculateRisk")
-    public ModelAndView analizeRiskcResult(@ModelAttribute GrantCredit grantCreditObject, Model model) {
+    public ModelAndView analizeRisksResult(@ModelAttribute GrantCredit grantCreditObject, Model model) {
 
         if(!staffLogged) {
             goStaffLoginPanel(model);
