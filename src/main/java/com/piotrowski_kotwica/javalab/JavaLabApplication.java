@@ -105,8 +105,6 @@ public class JavaLabApplication {
     }
 
     public static void main(String[] args) {
-        SpringApplication.run(JavaLabApplication.class, args);
-
         Object readedObject = deserializeObjectFromFile(pathToClientListFile);
         if (readedObject != null) {
             clients = (ArrayList<Person>) readedObject;
@@ -126,5 +124,7 @@ public class JavaLabApplication {
         if (readedObject != null) {
             walutaConverter = (WalutaConverter) readedObject;
         }
+
+        SpringApplication.run(JavaLabApplication.class, args);
     }
 }
