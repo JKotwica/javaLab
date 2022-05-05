@@ -73,7 +73,7 @@ public class ClientController {
     }
 
     @RequestMapping("/sendMoney")
-    public ModelAndView chargeAccount(Model model) {
+    public ModelAndView sendMoney(Model model) {
 
         if(loggedClient == null) {
             goClientLoginPanel(model);
@@ -88,9 +88,8 @@ public class ClientController {
         return new ModelAndView("client/sendMoney", "transactionObject", transaction);
     }
 
-    // tu ewidentnie potrzebny refactor
     @RequestMapping("/sendMoneyRequest")
-    public ModelAndView requestChargeAccount(@ModelAttribute("transactionObject") Transaction transaction, Model model) {
+    public ModelAndView requestSendMoney(@ModelAttribute("transactionObject") Transaction transaction, Model model) {
 
         if(loggedClient == null) {
             goClientLoginPanel(model);
