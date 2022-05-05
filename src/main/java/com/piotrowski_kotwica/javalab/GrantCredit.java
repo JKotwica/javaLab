@@ -73,6 +73,10 @@ public class GrantCredit {
         return oprocentowanie;
     }
 
+    public Double getRatyInne() {
+        return ratyInne;
+    }
+
     public String getFormattedRatyInne() {
         return outputFormat.format(ratyInne);
     }
