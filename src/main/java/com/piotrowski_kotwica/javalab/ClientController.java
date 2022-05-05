@@ -33,6 +33,7 @@ public class ClientController {
         }
         if(!Objects.equals(loginData.getPassword(), loggedClient.getPassword())) {
             loginData.errorInfo = "Błędne dane logowania.";
+            loggedClient = null;
             return false;
         } else {
             return true;
