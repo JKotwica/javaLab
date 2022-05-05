@@ -42,8 +42,10 @@ public class ClientController {
     @GetMapping("/clientLoginScreen")
     public String goClientLoginPanel(Model model) {
 
-        // tutaj można coś wymyślić, bo będąc zalogowanym można wejść na ekran logowania i de facto się wylogować
-        // ale czy to bug?
+        if(loggedClient != null) {
+            model.addAttribute("loggedClient", loggedClient);
+            return "client/clientZone";
+        }
 
         LoginData loginData = new LoginData();
         model.addAttribute("loginData", loginData);

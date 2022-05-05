@@ -22,6 +22,11 @@ public class StaffController implements Serializable {
 
     @GetMapping("/staffLoginScreen")
     public String goStaffLoginPanel(Model model) {
+
+        if(staffLogged) {
+            return "staff/staffOnly";
+        }
+
         LoginData loginData = new LoginData();
         model.addAttribute("loginData", loginData);
         return "staff/staffLoginScreen";
@@ -174,7 +179,7 @@ public class StaffController implements Serializable {
         temp.setStanKonta(temp.getStanKonta() + kwota);
         temp.setPersonCreditsIterator(temp.getPersonCreditsIterator() + 1);
         temp.setPersonOperationIterator(temp.getPersonOperationIterator() + 1);
-        operationsHistory.add(new OperationsHistory(temp.getLogin(), 6, temp.getPersonOperationIterator(), temp.getStanKonta() - kwota, kwota, temp.getStanKonta() + kwota, temp.getPersonCreditsIterator(), temp.getWalutaName()));
+        operationsHistory.add(new OperationsHistory(temp.getLogin(), 6, temp.getPersonOperationIterator(), temp.getStanKonta() - kwota, kwota, temp.getStanKonta(), temp.getPersonCreditsIterator(), temp.getWalutaName()));
 
         // zapisywanie rat
         Date dataSplaty = new Date();
