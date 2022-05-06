@@ -34,7 +34,7 @@
                 <a class="btn btn-sm btn-secondary" th:href="@{'/userHistory?id=' + ${client.login}}">Historia transakcji</a>
                 <a class="btn btn-sm btn-secondary" th:href="@{'/grantCredit?id=' + ${client.login}}">Udziel kredytu</a>
                 <a class="btn btn-sm btn-secondary" th:href="@{'/resetUserPassword?id=' + ${client.login}}">Zmiana hasła</a>
-                <a class="btn btn-sm btn-danger" th:href="@{'/deleteUserAccount?id=' + ${client.login}}">Usuwanie konta</a>
+                <a class="btn btn-sm btn-danger mt-1" th:href="@{'/deleteUserAccount?id=' + ${client.login}}">Usuwanie konta</a>
             </td>
         </tr>
     </table>
