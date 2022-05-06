@@ -25,7 +25,7 @@
             <td th:text="*{operation.getFormattedOperationDate()}"></td>
             <td th:text="*{operation.getOperationDesc()}"></td>
             <td>
-                <a th:if="*{operation.getOperationType() == 1}" th:href="@{'/downloadPotwierdzenieTransakcji?operationNumber=' + ${operation.getOperationNumber()}}" class="btn btn-light">Pobierz potwierdzenie</a>
+                <a th:if="*{operation.getOperationType() == 1}" th:href="@{'/downloadPotwierdzenieTransakcji?operationNumber=' + ${operation.getOperationNumber()}}" class="btn btn-light" target="_blank">Pobierz potwierdzenie</a>
             </td>
         </tr>
     </table>
